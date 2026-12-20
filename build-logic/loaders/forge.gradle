@@ -1,0 +1,28 @@
+apply from: new File(rootProject.file('../..').canonicalFile, 'build-logic/common-target.gradle')
+minecraft {
+    mappings channel: 'official', version: pet.minecraftVersion
+    runs {
+        configureEach {
+            workingDirectory new File(pet.repo, "run/${pet.target}/${name}")
+            mods {
+                buildcraftpetroleum { source sourceSets.main }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+if (pet.localJar) {
+    repositories { flatDir { dirs pet.localJar.parentFile } }
+}
+dependencies {
+    minecraft "net.minecraftforge:forge:${pet.minecraftVersion}-${pet.required('deps.forge')}"
+    // ForgeGradle remaps distribution jars before using them in development.
+    def bcceModule = pet.localJar ? "petroleum.dev:${pet.localJar.name.replaceFirst(/\.jar$/, '')}:local" : pet.bcce
+    if (bcceModule) {
+        compileOnly fg.deobf(bcceModule)
+        runtimeOnly fg.deobf(bcceModule)
+    }
+}
+tasks.named('jar') { finalizedBy 'reobfJar' }
+collectPetroleum('jar')

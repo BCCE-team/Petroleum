@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Materialize BCCE-style ordered layers; no Gradle or network needed."""
+import argparse
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOKEN = re.compile(r"\$\{([a-z_]+)\}")
+METADATA = {"fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml"}
+
+
+def properties(name):
+    result = {}
+    for line in (ROOT / "build-config" / name).read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.lstrip().startswith("#"):
+            key, value = line.split("=", 1)
+            if key.strip() in result:
+                raise ValueError(f"duplicate property: {key}")
+            result[key.strip()] = value.strip()
+    return result
+
+
+def registry():
+    shared = properties("common.properties")
+    config = properties("targets.properties")
+    rows = config.pop("targets").split(",")
+    if len(set(rows)) != len(rows):
+        raise ValueError("duplicate target")
+    return {name: {
+        **{k.removeprefix("common."): v for k, v in shared.items() if k.startswith("common.")},
+        **{k.removeprefix(f"target.{name}."): v for k, v in config.items() if k.startswith(f"target.{name}.")},
+    } for name in rows}
+
+
+def layers(name, row):
+    family, loader = row["source.family"], row["source.platform"]
+    paths = ["source-shared", f"source-families/{family}", f"source-platforms/{loader}",
+             f"source-family-platforms/{family}/{loader}"]
+    if downport := row.get("source.downport"):
+        paths += [f"source-downports/{family}/{downport}"]
+    return [ROOT / p for p in paths + [f"version-src/{name}"]]
+
+
+def artifact_version(name, row):
+    return f"{row['mod.version']}+{name.replace('-', '+')}"
+
+
+def variables(name, row):
+    return {
+        "mod_id": row["mod.id"], "mod_name": row["mod.name"], "mod_version": artifact_version(name, row),
+        "mod_license": row["mod.license"], "mod_description": row["mod.description"],
+        "minecraft_range": row["minecraft.version_range"], "minecraft": row["deps.minecraft"],
+        "loader_range": row["loader.version_range"], "forge_range": row.get("forge.version_range", ""),
+        "neoforge_range": row.get("neoforge.version_range", ""), "fabric_loader": row.get("deps.fabric_loader", ""),
+        "bcce_version": row["bcce.version"], "java_version": row["java.version"],
+    }
+
+
+def materialize(name, output):
+    targets = registry()
+    row = targets[name]
+    sources = layers(name, row)
+    variables_ = variables(name, row)
+    output = output.resolve()
+    # Restrict deletion to outputs this script owns, and never write inside source layers.
+    marker = output / ".petroleum-effective-source"
+    if output.exists():
+        if marker.is_file() and marker.read_text(encoding="utf-8").strip() == name:
+            shutil.rmtree(output)
+        elif any(output.iterdir()):
+            raise ValueError(f"refusing to overwrite an unrelated directory: {output}")
+    output.mkdir(parents=True, exist_ok=True)
+    marker.write_text(name + "\n", encoding="utf-8")
+    for layer in sources:
+        if not layer.is_dir():
+            raise ValueError(f"missing source layer: {layer.relative_to(ROOT)}")
+        for source in sorted((layer / "src").rglob("*")):
+            if source.is_file() and source.name != ".gitkeep":
+                dest = output / source.relative_to(layer)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, dest)
+    resources = output / "src/main/resources"
+    for path in METADATA:
+        file = resources / path
+        if file.is_file():
+            file.write_text(TOKEN.sub(lambda match: variables_[match[1]], file.read_text(encoding="utf-8")), encoding="utf-8")
+    # Keep one resource descriptor even on modern targets with fractional formats.
+    fmt = json.loads(row["pack.resource_format"])
+    pack = {"description": row["mod.name"] + " resources", "pack_format": fmt}
+    if row["build.generation"] == "26.X" or row["deps.minecraft"] == "1.21.11":
+        pack.update(min_format=fmt, max_format=fmt)
+    (resources / "pack.mcmeta").write_text(json.dumps({"pack": pack}, indent=2) + "\n", encoding="utf-8")
+    return output
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", choices=registry())
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    materialize(args.target, args.output)

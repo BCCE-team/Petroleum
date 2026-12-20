@@ -1,0 +1,6 @@
+plugins {
+    id 'java-library'
+    id 'fabric-loom' version '1.8.13'
+}
+ext.petroleumGeneration = 'old'
+apply from: new File(rootProject.file('../..').canonicalFile, 'build-logic/loaders/fabric.gradle')

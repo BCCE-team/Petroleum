@@ -1,0 +1,39 @@
+apply from: new File(rootProject.file('../..').canonicalFile, 'build-logic/common-target.gradle')
+def remapping = pet.family != '26.X'
+// Loom 1.8 appends the run directory to the project path for legacy resources.
+def loomRunDirectory = { String side ->
+    def directory = new File(pet.repo, "run/${pet.target}/${side}")
+    if (pet.family != 'old') return directory.absolutePath
+    return project.projectDir.toPath().toAbsolutePath().normalize()
+            .relativize(directory.toPath().toAbsolutePath().normalize())
+            .toString().replace(File.separator, '/')
+}
+repositories {
+    maven { url = uri('https://maven.fabricmc.net/') }
+}
+loom {
+    runs {
+        client {
+            client()
+            runDir(loomRunDirectory('client'))
+        }
+        server {
+            server()
+            runDir(loomRunDirectory('server'))
+            programArgs('--nogui')
+        }
+    }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${pet.minecraftVersion}"
+    if (remapping) mappings loom.officialMojangMappings()
+    def mod = remapping ? 'modImplementation' : 'implementation'
+    add(mod, "net.fabricmc:fabric-loader:${pet.required('deps.fabric_loader')}")
+    add(mod, "net.fabricmc.fabric-api:fabric-api:${pet.required('deps.fabric_api')}")
+    add(mod, "teamreborn:energy:${pet.required('deps.energy')}")
+    if (pet.bcce) {
+        add(remapping ? 'modCompileOnly' : 'compileOnly', pet.bcce)
+        add(remapping ? 'modRuntimeOnly' : 'runtimeOnly', pet.bcce)
+    }
+}
+collectPetroleum(remapping ? 'remapJar' : 'jar')

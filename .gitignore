@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+*.iml
+**/build/
+**/versions/
+artifacts/
+run/
+local-deps/
+__pycache__/
+logs/
+build/

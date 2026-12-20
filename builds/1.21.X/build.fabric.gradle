@@ -1,0 +1,6 @@
+plugins {
+    id 'java-library'
+    id 'net.fabricmc.fabric-loom-remap' version '1.18.4'
+}
+ext.petroleumGeneration = '1.21.X'
+apply from: new File(rootProject.file('../..').canonicalFile, 'build-logic/loaders/fabric.gradle')

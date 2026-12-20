@@ -1,0 +1,68 @@
+name: Build Petroleum
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/run-ci-local.py --validate-only
+      - id: matrix
+        run: echo "value=$(python scripts/validate_targets.py --ci-matrix)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: source
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.source.outputs.matrix) }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: vars.PETROLEUM_LOCALIZATIONS_REF != ''
+        with:
+          repository: BCCE-team/Localizations
+          ref: ${{ vars.PETROLEUM_LOCALIZATIONS_REF }}
+          path: build/external/localizations
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        if: matrix.generation == '1.21.X'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - if: matrix.generation == '1.21.X'
+        run: echo "PETROLEUM_MINECRAFT_21_JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./build-all.sh --target "$TARGET" buildAndCollect --no-daemon
+      - run: python scripts/verify_jar.py "$TARGET"
+      - name: Verify packaged locales
+        run: |
+          set -euo pipefail
+          jar="$(find artifacts -maxdepth 1 -name '*.jar' -print -quit)"
+          if [[ -d build/external/localizations ]]; then
+            python scripts/embed_localizations.py verify-jar --source build/external/localizations --jar "$jar"
+          else
+            python scripts/embed_localizations.py verify-jar --jar "$jar"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: petroleum-${{ matrix.target }}
+          path: artifacts/BuildCraft-Petroleum-*.jar
+          if-no-files-found: error

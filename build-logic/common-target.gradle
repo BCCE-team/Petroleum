@@ -1,0 +1,114 @@
+def repo = rootProject.file('../..').canonicalFile
+def common = new Properties()
+['common', 'targets'].each { key ->
+    new File(repo, "build-config/${key}.properties").withInputStream { common.load(it) }
+}
+def target = project.name
+def value = { key -> common.getProperty("target.${target}.${key}", common.getProperty("common.${key}")) }
+def required = { key -> value(key) ?: { throw new GradleException("Missing ${key} for ${target}") }() }
+if (required('build.generation') != petroleumGeneration) throw new GradleException("Wrong build generation for ${target}")
+def loader = required('source.platform')
+def family = required('source.family')
+def minecraftVersion = required('deps.minecraft')
+def javaVersion = required('java.version') as int
+def archiveDir = new File(repo, 'artifacts')
+def effective = layout.buildDirectory.dir("effective-source/${target}")
+def materializer = new File(repo, 'scripts/materialize_sources.py')
+def python = providers.environmentVariable('PYTHON').getOrElse(System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3')
+group = required('mod.group')
+version = "${required('mod.version')}+${target.replace('-', '+')}"
+base.archivesName = 'BuildCraft-Petroleum'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+    withSourcesJar()
+}
+def materialize = tasks.register('prepareEffectiveSource', Exec) {
+    group = 'build setup'
+    workingDir repo
+    inputs.files(fileTree(repo) {
+        include 'source-*/**/src/**', 'version-src/**/src/**', 'build-config/*.properties'
+    }, materializer)
+    outputs.dir effective
+    commandLine python, materializer, target, '--output', effective.get().asFile
+}
+sourceSets.main.java.setSrcDirs([effective.map { it.dir('src/main/java') }])
+sourceSets.main.resources.setSrcDirs([effective.map { it.dir('src/main/resources') }])
+tasks.withType(JavaCompile).configureEach {
+    dependsOn materialize
+    options.encoding = 'UTF-8'
+}
+def localizationScript = new File(repo, 'scripts/embed_localizations.py')
+def english = new File(repo, 'source-shared/src/main/resources/assets/buildcraftpetroleum/lang/en_us.json')
+def localizationOutput = layout.buildDirectory.dir('generated-resources/external-localizations')
+def localizationCache = layout.buildDirectory.dir('external-localizations/checkout')
+def localizationDir = providers.gradleProperty('bcceLocalizationsDir')
+    .orElse(providers.environmentVariable('BCCE_LOCALIZATIONS_DIR'))
+def localizationRef = providers.gradleProperty('bcceLocalizationsRef')
+    .orElse(providers.environmentVariable('BCCE_LOCALIZATIONS_REF')).getOrElse('main')
+def localizationRemote = providers.gradleProperty('bcceLocalizationsRemote')
+    .getOrElse('https://github.com/BCCE-team/Localizations.git')
+def localizationFetch = providers.gradleProperty('bcceLocalizations')
+    .orElse(providers.environmentVariable('BCCE_LOCALIZATIONS')).getOrElse('false').toBoolean()
+def stageLocalizations = tasks.register('stagePetroleumLocalizations', Exec) {
+    group = 'build setup'
+    description = 'Import optional Petroleum translations into generated resources.'
+    workingDir repo
+    inputs.files(localizationScript, english)
+    inputs.property('localizationsDir', localizationDir.getOrElse(''))
+    inputs.property('localizationsRef', localizationRef)
+    inputs.property('localizationsRemote', localizationRemote)
+    inputs.property('localizationsFetch', localizationFetch)
+    outputs.dir localizationOutput
+    // A sibling checkout can change without changes to the Petroleum sources.
+    outputs.upToDateWhen { false }
+    commandLine python, localizationScript, 'stage', '--root', repo, '--english', english,
+        '--output', localizationOutput.get().asFile, '--cache', localizationCache.get().asFile,
+        '--ref', localizationRef, '--remote', localizationRemote
+    if (localizationDir.getOrElse('').trim()) args '--source', localizationDir.get()
+    if (localizationFetch) args '--fetch'
+    if (gradle.startParameter.offline) args '--offline'
+}
+tasks.withType(ProcessResources).configureEach { dependsOn materialize }
+tasks.named('processResources', ProcessResources) {
+    dependsOn stageLocalizations
+    from(localizationOutput) { exclude '.petroleum-localizations-stage' }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.named('sourcesJar') { dependsOn materialize }
+tasks.withType(Jar).configureEach {
+    from(new File(repo, 'LICENSE')) { into 'META-INF' }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = uri('https://api.modrinth.com/maven')
+        content { includeGroup('maven.modrinth') }
+    }
+}
+
+def localPath = providers.gradleProperty("bcceJar.${target}").orElse(providers.gradleProperty('bcceJar')).orNull
+def localJar = localPath ? repo.toPath().resolve(localPath).toFile() : null
+def bcceVersion = providers.gradleProperty('bcceVersion').getOrElse(required('bcce.version'))
+def localRequired = value('bcce.local_required') == 'true' && !providers.gradleProperty('bcceVersion').isPresent()
+def bcce = localJar ? files(localJar) :
+        localRequired ? null : "maven.modrinth:${required('bcce.project')}:${bcceVersion}+${minecraftVersion}+${loader}"
+def checkBcce = tasks.register('checkBcceDevelopmentRuntime') {
+    group = 'verification'
+    doLast {
+        if (localJar && !localJar.isFile()) throw new GradleException("BCCE jar not found for ${target}: ${localJar}")
+        if (bcce == null) throw new GradleException("${target} requires BCCE ${bcceVersion}; pass -PbcceJar=<path> or -PbcceVersion=<published-version>.")
+    }
+}
+tasks.matching { it.name in ['runClient','runServer'] }.configureEach { dependsOn checkBcce }
+
+ext.pet = [repo:repo, target:target, family:family, javaVersion:javaVersion, minecraftVersion:minecraftVersion,
+           bcce:bcce, localJar:localJar, required:required, archiveDir:archiveDir]
+ext.collectPetroleum = { String jarTask ->
+    tasks.register('buildAndCollect', Copy) {
+        group = 'build'
+        dependsOn tasks.named('build'), tasks.named(jarTask)
+        from tasks.named(jarTask).flatMap { it.archiveFile }
+        into archiveDir
+    }
+}

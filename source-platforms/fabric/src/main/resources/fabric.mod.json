@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": { "main": ["buildcraft.petroleum.PetroleumFabric"] },
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "minecraft": "=${minecraft}",
+    "java": ">=${java_version}",
+    "buildcraft": ">=${bcce_version}"
+  }
+}
