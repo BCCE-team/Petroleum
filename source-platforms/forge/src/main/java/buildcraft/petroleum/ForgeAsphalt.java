@@ -16,11 +16,14 @@ final class ForgeAsphalt {
 
     static void register(IEventBus bus) {
         var asphalt = BLOCKS.register(AsphaltBlocks.SMOOTH, () -> new AsphaltSurface(ForgeAsphaltProperties.create(AsphaltBlocks.SMOOTH)));
-        var cracked = BLOCKS.register(AsphaltBlocks.CRACKED, () -> new Block(ForgeAsphaltProperties.create(AsphaltBlocks.CRACKED)));
+        var cracked = AsphaltBlocks.CRACKED_VARIANTS.stream()
+                .map(name -> BLOCKS.register(name, () -> new Block(ForgeAsphaltProperties.create(name))))
+                .toList();
         var hot = BLOCKS.register(AsphaltBlocks.HOT,
-                () -> new HotAsphaltBlock(ForgeAsphaltProperties.create(AsphaltBlocks.HOT), asphalt, cracked));
+                () -> new HotAsphaltBlock(ForgeAsphaltProperties.create(AsphaltBlocks.HOT), asphalt,
+                        variant -> cracked.get(variant).get()));
         item(AsphaltBlocks.SMOOTH, asphalt);
-        item(AsphaltBlocks.CRACKED, cracked);
+        cracked.forEach(block -> item(block.getId().getPath(), block));
         item(AsphaltBlocks.HOT, hot);
         BLOCKS.register(bus);
         ITEMS.register(bus);

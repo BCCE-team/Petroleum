@@ -27,7 +27,7 @@ final class ForgePetroleumTab {
                     output.accept(item(Bitumen.HOT_ID + "_bucket"));
                     output.accept(item(Bitumen.BOILING_ID + "_bucket"));
                     output.accept(item(AsphaltBlocks.SMOOTH));
-                    output.accept(item(AsphaltBlocks.CRACKED));
+                    AsphaltBlocks.CRACKED_VARIANTS.forEach(name -> output.accept(item(name)));
                     output.accept(item(AsphaltBlocks.HOT));
                 }).build());
         TABS.register(bus);

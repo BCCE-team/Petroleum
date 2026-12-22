@@ -6,7 +6,7 @@ import struct
 import tempfile
 from pathlib import Path
 from zipfile import ZipFile
-from materialize_sources import ROOT, artifact_version, registry
+from materialize_sources import CRACKED_ASPHALT_VARIANTS, ROOT, artifact_version, registry
 from validate_targets import require, verify_metadata
 
 
@@ -41,7 +41,7 @@ def verify(target, jar):
         }
         require(expected_assets <= names, target, "bitumen recipe or textures missing")
         loot_dir = "loot_tables" if row["source.family"] == "old" else "loot_table"
-        asphalt_blocks = ("hot_asphalt", "asphalt", "cracked_asphalt")
+        asphalt_blocks = ("hot_asphalt", "asphalt", *CRACKED_ASPHALT_VARIANTS)
         heat_dir = f"data/buildcraftpetroleum/{recipe_dir}/heat_exchanger"
         heat_files = {
             f"{heat_dir}/heating/bitumen_to_bitumen_heat_1.json",
@@ -61,6 +61,7 @@ def verify(target, jar):
             f"data/buildcraftpetroleum/{recipe_dir}/hot_asphalt.json",
             *(f"data/buildcraftpetroleum/{loot_dir}/blocks/{block}.json" for block in asphalt_blocks),
             *(f"assets/buildcraftpetroleum/blockstates/{block}.json" for block in asphalt_blocks),
+            *(f"assets/buildcraftpetroleum/textures/block/{block}.png" for block in asphalt_blocks),
         }
         require(asphalt_files <= names, target, "asphalt recipe, drops, or blocks missing")
         obsolete_asphalt_files = {prefix + "AsphaltGround.class", prefix + "mixin/AsphaltWalkingMixin.class",

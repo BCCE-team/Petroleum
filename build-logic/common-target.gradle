@@ -39,7 +39,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 def localizationScript = new File(repo, 'scripts/embed_localizations.py')
 def english = new File(repo, 'source-shared/src/main/resources/assets/buildcraftpetroleum/lang/en_us.json')
-def localizationOutput = layout.buildDirectory.dir('generated-resources/external-localizations')
+def localizationOutput = layout.buildDirectory.dir('generated-resources/petroleum-localizations')
 def localizationCache = layout.buildDirectory.dir('external-localizations/checkout')
 def localizationDir = providers.gradleProperty('bcceLocalizationsDir')
     .orElse(providers.environmentVariable('BCCE_LOCALIZATIONS_DIR'))

@@ -25,11 +25,14 @@ class CreativeTabTest(unittest.TestCase):
                 for bucket in ("bitumen_bucket", "bitumen_heat_1_bucket", "bitumen_heat_2_bucket"):
                     self.assertIn(f"item.buildcraftpetroleum.{bucket}", lang)
                     self.assertTrue((assets / f"models/item/{bucket}.json").is_file())
-                for block in ("asphalt", "cracked_asphalt", "hot_asphalt"):
+                variants = ("cracked_asphalt", *(f"cracked_asphalt_{number}" for number in range(2, 10)))
+                for block in ("asphalt", *variants, "hot_asphalt"):
                     self.assertIn(f"block.buildcraftpetroleum.{block}", lang)
                     self.assertTrue((assets / f"models/item/{block}.json").is_file())
 
                 loader = row["source.platform"]
+                registrar = {"fabric": "FabricAsphalt", "neoforge": "NeoAsphalt", "forge": "ForgeAsphalt"}[loader]
+                self.assertIn("AsphaltBlocks.CRACKED_VARIANTS", source(registrar))
                 if loader == "fabric":
                     self.assertIn("FabricPetroleumTab.register(FabricAsphalt.register())", source("PetroleumFabric"))
                     tab = source("FabricPetroleumTab")
@@ -49,3 +52,4 @@ class CreativeTabTest(unittest.TestCase):
                             self.assertIn("ForgePetroleumTab.itemProperties", source(registrar))
                     else:
                         self.assertIn("Registries.CREATIVE_MODE_TAB", tab)
+                        self.assertIn("AsphaltBlocks.CRACKED_VARIANTS.forEach", tab)

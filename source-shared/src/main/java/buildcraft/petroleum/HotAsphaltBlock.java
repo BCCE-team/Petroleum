@@ -1,5 +1,6 @@
 package buildcraft.petroleum;
 
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
@@ -21,9 +22,9 @@ final class HotAsphaltBlock extends AsphaltNeighborBlock {
     private static final BooleanProperty RAIN_EXPOSED = BooleanProperty.create("rain_exposed");
 
     private final Supplier<? extends Block> asphalt;
-    private final Supplier<? extends Block> cracked;
+    private final IntFunction<? extends Block> cracked;
 
-    HotAsphaltBlock(Properties properties, Supplier<? extends Block> asphalt, Supplier<? extends Block> cracked) {
+    HotAsphaltBlock(Properties properties, Supplier<? extends Block> asphalt, IntFunction<? extends Block> cracked) {
         super(properties);
         this.asphalt = asphalt;
         this.cracked = cracked;
@@ -91,7 +92,9 @@ final class HotAsphaltBlock extends AsphaltNeighborBlock {
     }
 
     private void finish(ServerLevel level, BlockPos pos, float crackChance) {
-        boolean cracks = crackChance > 0 && level.getRandom().nextFloat() < crackChance;
-        level.setBlockAndUpdate(pos, (cracks ? cracked : asphalt).get().defaultBlockState());
+        var random = level.getRandom();
+        boolean cracks = crackChance > 0 && random.nextFloat() < crackChance;
+        Block result = cracks ? cracked.apply(random.nextInt(AsphaltBlocks.CRACKED_VARIANTS.size())) : asphalt.get();
+        level.setBlockAndUpdate(pos, result.defaultBlockState());
     }
 }

@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from uuid import uuid4
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,9 +169,9 @@ def stage(args: argparse.Namespace) -> None:
         raise LocalizationError(f"refusing to overwrite an unrelated output directory: {output}")
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="petroleum-localizations-stage-", dir=output.parent) as tmp:
-        temporary = Path(tmp) / "resources"
-        temporary.mkdir()
+    temporary = output.parent / f"petroleum-localizations-stage-{uuid4().hex}"
+    temporary.mkdir()
+    try:
         (temporary / MARKER).touch()
         for resource, original in resources.items():
             dest = temporary / resource
@@ -179,6 +180,9 @@ def stage(args: argparse.Namespace) -> None:
         if output.exists():
             shutil.rmtree(output)
         temporary.rename(output)
+    finally:
+        if temporary.exists():
+            shutil.rmtree(temporary)
     print(f"Petroleum localizations: staged {len(resources)} external language file(s)")
 
 

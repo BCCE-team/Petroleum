@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = re.compile(r"\$\{([a-z_]+)\}")
 METADATA = {"fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml"}
+CRACKED_ASPHALT = "cracked_asphalt"
+CRACKED_ASPHALT_VARIANTS = (CRACKED_ASPHALT, *(f"{CRACKED_ASPHALT}_{number}" for number in range(2, 10)))
 
 
 def properties(name):
@@ -58,6 +60,41 @@ def variables(name, row):
     }
 
 
+def add_cracked_asphalt_variants(resources, old):
+    namespace = "buildcraftpetroleum"
+    assets = resources / "assets" / namespace
+    data = resources / "data" / namespace / ("loot_tables" if old else "loot_table") / "blocks"
+    tag_dir = "blocks" if old else "block"
+    pickaxe_path = resources / f"data/minecraft/tags/{tag_dir}/mineable/pickaxe.json"
+
+    def read(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def write(path, payload):
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    templates = (assets / "blockstates", assets / "models/block", assets / "models/item", assets / "items", data)
+    pickaxe = read(pickaxe_path)
+    for variant in CRACKED_ASPHALT_VARIANTS[1:]:
+        for directory in templates:
+            template = directory / f"{CRACKED_ASPHALT}.json"
+            if directory == assets / "items" and not template.is_file():
+                continue
+            text = template.read_text(encoding="utf-8")
+            (directory / f"{variant}.json").write_text(text.replace(CRACKED_ASPHALT, variant), encoding="utf-8")
+        pickaxe["values"].append(f"{namespace}:{variant}")
+    write(pickaxe_path, pickaxe)
+
+    smooth_path = data / "asphalt.json"
+    smooth = read(smooth_path)
+    ordinary = smooth["pools"][0]["entries"][0]["children"][1]
+    ordinary.pop("name")
+    ordinary["type"] = "minecraft:group"
+    ordinary["children"] = [{"type": "minecraft:item", "name": f"{namespace}:{variant}"}
+                            for variant in CRACKED_ASPHALT_VARIANTS]
+    write(smooth_path, smooth)
+
+
 def materialize(name, output):
     targets = registry()
     row = targets[name]
@@ -82,6 +119,7 @@ def materialize(name, output):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, dest)
     resources = output / "src/main/resources"
+    add_cracked_asphalt_variants(resources, row["source.family"] == "old")
     for path in METADATA:
         file = resources / path
         if file.is_file():

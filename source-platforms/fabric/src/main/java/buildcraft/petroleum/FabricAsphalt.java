@@ -1,5 +1,6 @@
 package buildcraft.petroleum;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.core.Registry;
@@ -14,12 +15,18 @@ final class FabricAsphalt {
     static List<Item> register() {
         var asphalt = registerBlock(AsphaltBlocks.SMOOTH,
                 new AsphaltSurface(FabricAsphaltIds.block(AsphaltBlocks.SMOOTH)));
-        var cracked = registerBlock(AsphaltBlocks.CRACKED,
-                new Block(FabricAsphaltIds.block(AsphaltBlocks.CRACKED)));
+        List<Block> cracked = new ArrayList<>();
+        List<Item> items = new ArrayList<>();
+        items.add(registerItem(AsphaltBlocks.SMOOTH, asphalt));
+        for (String name : AsphaltBlocks.CRACKED_VARIANTS) {
+            Block variant = registerBlock(name, new Block(FabricAsphaltIds.block(name)));
+            cracked.add(variant);
+            items.add(registerItem(name, variant));
+        }
         var hot = registerBlock(AsphaltBlocks.HOT,
-                new HotAsphaltBlock(FabricAsphaltIds.block(AsphaltBlocks.HOT), () -> asphalt, () -> cracked));
-        return List.of(registerItem(AsphaltBlocks.SMOOTH, asphalt),
-                registerItem(AsphaltBlocks.CRACKED, cracked), registerItem(AsphaltBlocks.HOT, hot));
+                new HotAsphaltBlock(FabricAsphaltIds.block(AsphaltBlocks.HOT), () -> asphalt, cracked::get));
+        items.add(registerItem(AsphaltBlocks.HOT, hot));
+        return List.copyOf(items);
     }
 
     private static Block registerBlock(String name, Block block) {

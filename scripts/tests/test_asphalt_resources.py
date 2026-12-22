@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from materialize_sources import materialize, registry
 
 NAMESPACE = "buildcraftpetroleum"
-ASPHALT_BLOCKS = ("hot_asphalt", "asphalt", "cracked_asphalt")
+CRACKED_VARIANTS = ("cracked_asphalt", *(f"cracked_asphalt_{number}" for number in range(2, 10)))
+ASPHALT_BLOCKS = ("hot_asphalt", "asphalt", *CRACKED_VARIANTS)
 BOILING_BITUMEN = f"{NAMESPACE}:bitumen_heat_2_bucket"
 
 
@@ -56,6 +57,7 @@ class AsphaltResourcesTest(unittest.TestCase):
                 pickaxe = read(resources / f"data/minecraft/tags/{block_tags}/mineable/pickaxe.json")
                 self.assertFalse(pickaxe["replace"])
                 lang = read(assets / "lang/en_us.json")
+                cracked_textures = set()
 
                 for block in ASPHALT_BLOCKS:
                     block_id = f"{NAMESPACE}:{block}"
@@ -68,6 +70,8 @@ class AsphaltResourcesTest(unittest.TestCase):
                     png = (assets / f"textures/block/{block}.png").read_bytes()
                     self.assertEqual(png[:16], b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
                     self.assertEqual(struct.unpack_from(">II", png, 16), (16, 16))
+                    if block in CRACKED_VARIANTS:
+                        cracked_textures.add(png)
                     self.assertEqual(read(assets / f"models/item/{block}.json")["parent"], model)
                     if modern_ingredient:
                         self.assertEqual(read(assets / f"items/{block}.json")["model"]["model"], model)
@@ -92,7 +96,11 @@ class AsphaltResourcesTest(unittest.TestCase):
                             })
                             self.assertEqual(ordinary["conditions"], [{"condition": "minecraft:survives_explosion"}])
                         self.assertEqual(silk["name"], block_id)
-                        self.assertEqual(ordinary["name"], f"{NAMESPACE}:cracked_asphalt")
+                        self.assertEqual(ordinary["type"], "minecraft:group")
+                        self.assertEqual(ordinary["children"], [
+                            {"type": "minecraft:item", "name": f"{NAMESPACE}:{variant}"}
+                            for variant in CRACKED_VARIANTS])
                     else:
                         self.assertEqual(entry["type"], "minecraft:item")
                         self.assertEqual(entry["name"], block_id)
+                self.assertEqual(len(cracked_textures), len(CRACKED_VARIANTS))
