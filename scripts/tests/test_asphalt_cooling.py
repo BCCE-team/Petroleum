@@ -19,14 +19,16 @@ public final class AsphaltCoolingChecks {
             float temp = t / 10F;
             int dry = AsphaltCooling.stepTicks(temp, false);
             int wet = AsphaltCooling.stepTicks(temp, true);
-            check(dry == 2 * wet && wet >= 10 && dry <= 80);
+            check(dry == 2 * wet && wet >= 30 && dry <= 240);
             if (t > -20) check(dry >= AsphaltCooling.stepTicks((t - 1) / 10F, false));
         }
-        check(AsphaltCooling.stepTicks(0F, false) < AsphaltCooling.stepTicks(0.8F, false));
-        check(AsphaltCooling.stepTicks(0.8F, false) == 40);
-        check(AsphaltCooling.stepTicks(2F, false) > AsphaltCooling.stepTicks(0.8F, false));
+        int baseline = AsphaltCooling.stepTicks(0.8F, false);
+        check(baseline * AsphaltCooling.STEPS == 90 * 20);
+        check(AsphaltCooling.stepTicks(0.8F, true) * AsphaltCooling.STEPS == 45 * 20);
+        check(AsphaltCooling.stepTicks(0F, false) < baseline);
+        check(AsphaltCooling.stepTicks(2F, false) > baseline);
         check(AsphaltCooling.airTemperature(0.8F, 65, 63) == 0.8F);
-        check(AsphaltCooling.stepTicks(AsphaltCooling.airTemperature(0.8F, 220, 63), false) < 40);
+        check(AsphaltCooling.stepTicks(AsphaltCooling.airTemperature(0.8F, 220, 63), false) < baseline);
         check(AsphaltCooling.crackChance(false, false) == 0F);
         check(AsphaltCooling.crackChance(false, true) == 0.05F);
         check(AsphaltCooling.crackChance(true, false) == 0.30F);

@@ -1,5 +1,6 @@
 """Verify the assembled asphalt resources for every supported loader and game version."""
 import json
+import struct
 import sys
 import tempfile
 import unittest
@@ -10,11 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from materialize_sources import materialize, registry
 
 NAMESPACE = "buildcraftpetroleum"
-BLOCK_TEXTURES = {
-    "hot_asphalt": "magma",
-    "asphalt": "stone",
-    "cracked_asphalt": "cracked_stone_bricks",
-}
+ASPHALT_BLOCKS = ("hot_asphalt", "asphalt", "cracked_asphalt")
 BOILING_BITUMEN = f"{NAMESPACE}:bitumen_heat_2_bucket"
 
 
@@ -60,14 +57,17 @@ class AsphaltResourcesTest(unittest.TestCase):
                 self.assertFalse(pickaxe["replace"])
                 lang = read(assets / "lang/en_us.json")
 
-                for block, texture in BLOCK_TEXTURES.items():
+                for block in ASPHALT_BLOCKS:
                     block_id = f"{NAMESPACE}:{block}"
                     model = f"{NAMESPACE}:block/{block}"
                     self.assertIn(block_id, pickaxe["values"])
                     self.assertTrue(lang[f"block.{NAMESPACE}.{block}"])
                     self.assertEqual(read(assets / f"blockstates/{block}.json")["variants"][""]["model"], model)
                     self.assertEqual(read(assets / f"models/block/{block}.json"), {
-                        "parent": "minecraft:block/cube_all", "textures": {"all": f"minecraft:block/{texture}"}})
+                        "parent": "minecraft:block/cube_all", "textures": {"all": model}})
+                    png = (assets / f"textures/block/{block}.png").read_bytes()
+                    self.assertEqual(png[:16], b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+                    self.assertEqual(struct.unpack_from(">II", png, 16), (16, 16))
                     self.assertEqual(read(assets / f"models/item/{block}.json")["parent"], model)
                     if modern_ingredient:
                         self.assertEqual(read(assets / f"items/{block}.json")["model"]["model"], model)
