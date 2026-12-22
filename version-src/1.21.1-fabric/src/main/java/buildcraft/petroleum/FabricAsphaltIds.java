@@ -13,4 +13,8 @@ final class FabricAsphaltIds {
     static Item.Properties item(String name) {
         return new Item.Properties();
     }
+
+    static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {
+        return properties;
+    }
 }

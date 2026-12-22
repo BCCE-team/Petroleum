@@ -6,6 +6,8 @@ import re
 import shutil
 from pathlib import Path
 
+from plastic_resources import generate as generate_plastic_resources
+
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = re.compile(r"\$\{([a-z_]+)\}")
 METADATA = {"fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml"}
@@ -120,6 +122,7 @@ def materialize(name, output):
                 shutil.copyfile(source, dest)
     resources = output / "src/main/resources"
     add_cracked_asphalt_variants(resources, row["source.family"] == "old")
+    generate_plastic_resources(resources, row)
     for path in METADATA:
         file = resources / path
         if file.is_file():

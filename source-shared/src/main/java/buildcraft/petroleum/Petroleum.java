@@ -10,6 +10,7 @@ public final class Petroleum {
     private Petroleum() {}
 
     public static void initialize() {
+        PlasticPaintRegistration.register();
         LOGGER.info("BuildCraft Petroleum initialized");
     }
 }

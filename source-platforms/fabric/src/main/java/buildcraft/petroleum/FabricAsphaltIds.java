@@ -9,7 +9,11 @@ final class FabricAsphaltIds {
     private FabricAsphaltIds() {}
 
     static BlockBehaviour.Properties block(String name) {
-        return AsphaltBlocks.configure(name, BlockBehaviour.Properties.of()).setId(ResourceKey.create(Registries.BLOCK, FabricBitumenPlatform.id(name)));
+        return blockProperties(name, AsphaltBlocks.configure(name, BlockBehaviour.Properties.of()));
+    }
+
+    static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {
+        return properties.setId(ResourceKey.create(Registries.BLOCK, FabricBitumenPlatform.id(name)));
     }
 
     static Item.Properties item(String name) {

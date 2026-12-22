@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 public final class PetroleumFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        PlasticBlocks.forEachTransparent(block -> BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent()));
         var handler = new SimpleFluidRenderHandler(
                 FabricBitumenPlatform.id(Bitumen.STILL_SPRITE),
                 FabricBitumenPlatform.id(Bitumen.FLOW_SPRITE));
