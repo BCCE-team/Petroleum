@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/bitumen/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/bitumen/flow"
+    }
+  ]
+}

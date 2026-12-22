@@ -81,10 +81,6 @@ tasks.withType(Jar).configureEach {
 
 repositories {
     mavenCentral()
-    maven {
-        url = uri('https://api.modrinth.com/maven')
-        content { includeGroup('maven.modrinth') }
-    }
 }
 
 def localPath = providers.gradleProperty("bcceJar.${target}").orElse(providers.gradleProperty('bcceJar')).orNull
@@ -104,6 +100,7 @@ tasks.matching { it.name in ['runClient','runServer'] }.configureEach { dependsO
 
 ext.pet = [repo:repo, target:target, family:family, javaVersion:javaVersion, minecraftVersion:minecraftVersion,
            bcce:bcce, localJar:localJar, required:required, archiveDir:archiveDir]
+apply from: new File(repo, 'build-logic/bcce-runtime.gradle')
 ext.collectPetroleum = { String jarTask ->
     tasks.register('buildAndCollect', Copy) {
         group = 'build'

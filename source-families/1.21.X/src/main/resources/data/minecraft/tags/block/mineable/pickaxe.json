@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "buildcraftpetroleum:hot_asphalt",
+    "buildcraftpetroleum:asphalt",
+    "buildcraftpetroleum:cracked_asphalt"
+  ]
+}

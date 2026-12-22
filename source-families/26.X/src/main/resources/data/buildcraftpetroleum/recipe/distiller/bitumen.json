@@ -1,0 +1,16 @@
+{
+  "type": "buildcraftfactory:distillation",
+  "input": {
+    "fluid": "buildcraftenergy:oil_residue_heat_1",
+    "amount_mb": 1000
+  },
+  "outputs": {
+    "liquid": {
+      "fluid": "buildcraftpetroleum:bitumen",
+      "amount_mb": 750
+    }
+  },
+  "energy": {
+    "mj": 1200
+  }
+}

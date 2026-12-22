@@ -1,9 +1,13 @@
 apply from: new File(rootProject.file('../..').canonicalFile, 'build-logic/common-target.gradle')
+def devRefmapMappings = layout.buildDirectory.file('createSrgToMcp/output.srg').get().asFile
 minecraft {
     mappings channel: 'official', version: pet.minecraftVersion
     runs {
         configureEach {
             workingDirectory new File(pet.repo, "run/${pet.target}/${name}")
+            // Third-party refmaps still name SRG members in the ForgeGradle dev runtime.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', devRefmapMappings.absolutePath
             mods {
                 buildcraftpetroleum { source sourceSets.main }
             }

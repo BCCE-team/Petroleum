@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the exact distribution artifact without launching Minecraft."""
 import argparse
+import json
 import struct
 import tempfile
 from pathlib import Path
@@ -16,17 +17,73 @@ def verify(target, jar):
         names = set(z.namelist())
         prefix = "buildcraft/petroleum/"
         main = prefix + "Petroleum.class"
-        loader = prefix + {
-            "forge": "PetroleumForge.class",
-            "neoforge": "PetroleumNeoForge.class",
-            "fabric": "PetroleumFabric.class",
-        }[row["source.platform"]]
-        require(main in names and loader in names, target, "loader bootstrap missing")
-        require(not {prefix + n for n in ("PetroleumForge.class", "PetroleumNeoForge.class", "PetroleumFabric.class")} & (names - {loader}),
-                target, "foreign loader bootstrap in jar")
+        loader_classes = {
+            "forge": {"PetroleumForge.class"},
+            "neoforge": {"PetroleumNeoForge.class"},
+            "fabric": {"PetroleumFabric.class", "PetroleumFabricClient.class"},
+        }
+        expected_loaders = {prefix + item for item in loader_classes[row["source.platform"]]}
+        known_loaders = {prefix + item for group in loader_classes.values() for item in group}
+        require({main, prefix + "Bitumen.class"} <= names, target, "Petroleum or bitumen code missing")
+        require(names & known_loaders == expected_loaders, target, "missing or foreign loader bootstrap in jar")
+        loader_tab = {"forge": "ForgePetroleumTab", "neoforge": "NeoPetroleumTab", "fabric": "FabricPetroleumTab"}
+        require({prefix + "CreativeTabInfo.class", prefix + loader_tab[row["source.platform"]] + ".class"} <= names,
+                target, "Petroleum creative tab code missing")
+        english_locale = "assets/buildcraftpetroleum/lang/en_us.json"
+        require(english_locale in names and bool(json.loads(z.read(english_locale)).get("itemGroup.buildcraftpetroleum.main")),
+                target, "Petroleum creative tab title missing")
+        recipe_dir = "recipes" if row["source.family"] == "old" else "recipe"
+        expected_assets = {
+            f"data/buildcraftpetroleum/{recipe_dir}/distiller/bitumen.json",
+            "assets/buildcraftpetroleum/textures/blocks/fluids/bitumen/still.png",
+            "assets/buildcraftpetroleum/textures/blocks/fluids/bitumen/flow.png",
+            "assets/buildcraftpetroleum/textures/item/bitumen_bucket_contents.png",
+        }
+        require(expected_assets <= names, target, "bitumen recipe or textures missing")
+        loot_dir = "loot_tables" if row["source.family"] == "old" else "loot_table"
+        asphalt_blocks = ("hot_asphalt", "asphalt", "cracked_asphalt")
+        heat_dir = f"data/buildcraftpetroleum/{recipe_dir}/heat_exchanger"
+        heat_files = {
+            f"{heat_dir}/heating/bitumen_to_bitumen_heat_1.json",
+            f"{heat_dir}/heating/bitumen_heat_1_to_bitumen_heat_2.json",
+            f"{heat_dir}/cooling/bitumen_heat_2_to_bitumen_heat_1.json",
+            f"{heat_dir}/cooling/bitumen_heat_1_to_bitumen.json",
+            "assets/buildcraftpetroleum/blockstates/bitumen_heat_1.json",
+            "assets/buildcraftpetroleum/models/item/bitumen_heat_1_bucket.json",
+        }
+        require(heat_files <= names, target, "bitumen temperature tiers, recipes or bucket missing")
+        require(not names & {f"{heat_dir}/heating/bitumen_to_bitumen_heat_2.json",
+                             f"{heat_dir}/cooling/bitumen_heat_2_to_bitumen.json"},
+                target, "obsolete direct bitumen conversion packaged")
+        asphalt_files = {
+            prefix + "HotAsphaltBlock.class",
+            prefix + "AsphaltSurface.class",
+            f"data/buildcraftpetroleum/{recipe_dir}/hot_asphalt.json",
+            *(f"data/buildcraftpetroleum/{loot_dir}/blocks/{block}.json" for block in asphalt_blocks),
+            *(f"assets/buildcraftpetroleum/blockstates/{block}.json" for block in asphalt_blocks),
+        }
+        require(asphalt_files <= names, target, "asphalt recipe, drops, or blocks missing")
+        obsolete_asphalt_files = {prefix + "AsphaltGround.class", prefix + "mixin/AsphaltWalkingMixin.class",
+                                  "petroleum.asphalt.mixins.json", "petroleum.asphalt.refmap.json"}
+        require(not names & obsolete_asphalt_files, target, "obsolete asphalt mixin packaged")
+        manifest = z.read("META-INF/MANIFEST.MF").decode("utf-8")
+        require("petroleum.asphalt.mixins.json" not in manifest, target, "obsolete asphalt mixin in manifest")
+        require(prefix + "BitumenFog.class" in names, target, "bitumen fog palette missing")
+        if row["source.platform"] == "fabric":
+            mixin = "buildcraftpetroleum.fog.mixins.json"
+            require({mixin, prefix + "mixin/BitumenFogMixin.class",
+                     prefix + "FabricBitumenFog.class"} <= names, target, "bitumen fog mixin missing")
+            require(mixin in json.loads(z.read("fabric.mod.json")).get("mixins", []),
+                    target, "bitumen fog mixin not registered")
+            if row["source.family"] != "26.X":
+                require("Fabric-Loom-Mixin-Remap-Type: static" in manifest,
+                        target, "bitumen fog mixin was not statically remapped")
+        else:
+            extension = {"forge": "ForgeBitumenClient", "neoforge": "NeoBitumenClient"}[row["source.platform"]]
+            require(prefix + extension + ".class" in names, target, "bitumen fog extension missing")
         require(not any(n.endswith(".jar") or n.startswith("buildcraft/") and n.endswith(".class") and not n.startswith(prefix) for n in names),
                 target, "external mod or dependency bundled")
-        for clazz in (main, loader):
+        for clazz in {main, prefix + "Bitumen.class"} | expected_loaders:
             _, _, version = struct.unpack(">IHH", z.read(clazz)[:8])
             require(version == int(row["java.version"]) + 44, target, "incorrect JVM class-file version")
         res = Path(tmp)

@@ -1,10 +1,15 @@
 package buildcraft.petroleum;
 
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(Petroleum.ID)
 public final class PetroleumForge {
     public PetroleumForge() {
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ForgeBitumen.register(bus);
+        ForgeAsphalt.register(bus);
+        ForgePetroleumTab.register(bus);
         Petroleum.initialize();
     }
 }

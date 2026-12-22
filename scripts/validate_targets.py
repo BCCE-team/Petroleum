@@ -34,8 +34,12 @@ def validate():
             res = src / "resources"
             require((src / "java/buildcraft/petroleum/Petroleum.java").is_file(), name, "common bootstrap missing")
             platforms = {p.stem for p in (src / "java/buildcraft/petroleum").glob("Petroleum*.java")} - {"Petroleum"}
-            expected = {"fabric": "PetroleumFabric", "forge": "PetroleumForge", "neoforge": "PetroleumNeoForge"}[loader]
-            require(platforms == {expected}, name, "wrong loader source isolation")
+            expected = {
+                "fabric": {"PetroleumFabric", "PetroleumFabricClient"},
+                "forge": {"PetroleumForge"},
+                "neoforge": {"PetroleumNeoForge"},
+            }[loader]
+            require(platforms == expected, name, "wrong loader source isolation")
             verify_metadata(name, row, res)
     return rows
 
@@ -49,15 +53,20 @@ def verify_metadata(name, row, resources):
     if loader == "fabric":
         meta = json.loads(text)
         require("buildcraft.petroleum.PetroleumFabric" in meta["entrypoints"]["main"], name, "Fabric entry point missing")
+        require("buildcraft.petroleum.PetroleumFabricClient" in meta["entrypoints"].get("client", ()),
+                name, "Fabric fluid renderer entry point missing")
+        require("petroleum.asphalt.mixins.json" not in meta.get("mixins", ()), name, "obsolete asphalt mixin in Fabric descriptor")
         require(meta["id"] == row["mod.id"] and meta["version"] == artifact_version(name, row), name, "wrong identity")
-        require(meta["depends"]["buildcraft"] == ">=" + row["bcce.version"], name, "BCCE dependency not mandatory")
+        require(meta["depends"]["buildcraftlib"] == ">=" + row["bcce.version"], name, "BCCE dependency not mandatory")
         require(meta["depends"]["minecraft"] == "=" + row["deps.minecraft"], name, "wrong Minecraft version")
     else:
         meta = tomllib.loads(text)
         require(meta["mods"][0]["modId"] == row["mod.id"] and meta["mods"][0]["version"] == artifact_version(name, row), name, "wrong identity")
+        require(not any(mixin.get("config") == "petroleum.asphalt.mixins.json" for mixin in meta.get("mixins", ())),
+                name, "obsolete asphalt mixin in loader descriptor")
         deps = {d["modId"]: d for d in meta["dependencies"][row["mod.id"]]}
-        require(deps["buildcraft"]["versionRange"] == "[" + row["bcce.version"] + ",)", name, "wrong BCCE range")
-        d = deps["buildcraft"]
+        require(deps["buildcraftlib"]["versionRange"] == "[" + row["bcce.version"] + ",)", name, "wrong BCCE range")
+        d = deps["buildcraftlib"]
         require(d.get("mandatory") is True or d.get("type") == "required", name, "BCCE dependency not mandatory")
         require(deps["minecraft"]["versionRange"] == row["minecraft.version_range"], name, "wrong Minecraft range")
     pack = json.loads((resources / "pack.mcmeta").read_text())

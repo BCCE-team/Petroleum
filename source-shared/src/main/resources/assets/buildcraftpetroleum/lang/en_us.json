@@ -1,1 +1,18 @@
-{"itemGroup.buildcraftpetroleum.main": "BuildCraft Petroleum"}
+{
+  "itemGroup.buildcraftpetroleum.main": "BuildCraft Petroleum",
+  "block.buildcraftpetroleum.bitumen": "Bitumen (§bCool§r)",
+  "fluid.buildcraftpetroleum.bitumen": "Bitumen (§bCool§r)",
+  "fluid_type.buildcraftpetroleum.bitumen": "Bitumen (§bCool§r)",
+  "item.buildcraftpetroleum.bitumen_bucket": "Bitumen (§bCool§r) Bucket",
+  "block.buildcraftpetroleum.hot_asphalt": "Hot Asphalt",
+  "block.buildcraftpetroleum.asphalt": "Asphalt",
+  "block.buildcraftpetroleum.cracked_asphalt": "Cracked Asphalt",
+  "block.buildcraftpetroleum.bitumen_heat_2": "Bitumen (§cSearing§r)",
+  "fluid.buildcraftpetroleum.bitumen_heat_2": "Bitumen (§cSearing§r)",
+  "fluid_type.buildcraftpetroleum.bitumen_heat_2": "Bitumen (§cSearing§r)",
+  "item.buildcraftpetroleum.bitumen_heat_2_bucket": "Bitumen (§cSearing§r) Bucket",
+  "block.buildcraftpetroleum.bitumen_heat_1": "Bitumen (§6Hot§r)",
+  "fluid.buildcraftpetroleum.bitumen_heat_1": "Bitumen (§6Hot§r)",
+  "fluid_type.buildcraftpetroleum.bitumen_heat_1": "Bitumen (§6Hot§r)",
+  "item.buildcraftpetroleum.bitumen_heat_1_bucket": "Bitumen (§6Hot§r) Bucket"
+}

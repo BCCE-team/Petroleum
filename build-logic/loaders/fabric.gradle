@@ -12,6 +12,10 @@ repositories {
     maven { url = uri('https://maven.fabricmc.net/') }
 }
 loom {
+    // Loom 1.8 defaults to the legacy annotation processor. Inline remapping
+    // writes camera/fog member names into the mixin itself, even on a clean build
+    // where prepareEffectiveSource has not created the Mixin config at configuration time.
+    if (pet.family == 'old') mixin { useLegacyMixinAp = false }
     runs {
         client {
             client()

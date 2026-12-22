@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "minecraft:sand",
+    "G": "minecraft:gravel",
+    "B": "buildcraftpetroleum:bitumen_heat_2_bucket"
+  },
+  "pattern": [
+    "SGS",
+    "GBG",
+    "SGS"
+  ],
+  "result": {
+    "id": "buildcraftpetroleum:hot_asphalt",
+    "count": 8
+  }
+}

@@ -1,0 +1,106 @@
+// Keep optional development mods out of Petroleum's Minecraft metadata and JAR.
+def pins = new Properties()
+new File(pet.repo, 'build-config/bcce-runtime.properties').withInputStream { pins.load(it) }
+def targetPins = { String key ->
+    pins.getProperty("target.${pet.target}.${key}", '').split(';').findAll { !it.isBlank() }
+}
+def flag = { String key, boolean fallback ->
+    providers.gradleProperty(key).map { it.toBoolean() }.getOrElse(fallback)
+}
+def loader = pet.target.tokenize('-').last()
+def viewer = providers.gradleProperty('recipe_viewer_mod').getOrElse('jei').trim().toLowerCase(Locale.ROOT)
+if (!(viewer in ['jei', 'rei', 'emi'])) {
+    throw new GradleException("Unknown recipe_viewer_mod '${viewer}'; use jei, rei or emi.")
+}
+def enabled = flag('petroleumDevMods', true)
+def viewerPins = targetPins("viewer.${viewer}")
+if (enabled && viewerPins.isEmpty()) {
+    // All siblings in this build generation are configured; reject only an actual run.
+    tasks.matching { it.name in ['runClient', 'runServer'] }.configureEach {
+        doFirst {
+            throw new GradleException("No verified ${viewer.toUpperCase(Locale.ROOT)} runtime for ${pet.target}; use -Precipe_viewer_mod=jei.")
+        }
+    }
+}
+
+def selected = enabled ? ["viewer.${viewer}", 'jade'] : []
+if (enabled) {
+    if (flag('dev_classic_pipes', true)) selected.add('classic_pipes')
+    if (flag('dev_pneumaticcraft', true) && targetPins('pneumaticcraft')) {
+        selected.addAll(['pneumaticcraft', 'pneumaticcraft_patchouli'])
+    }
+    selected.add('forestry')
+    if (flag('bcceProjecteDev', true)) selected.add('projecte')
+    if (flag('enable_create_runtime', true)) selected.add('create')
+    if (flag('enable_ic2_runtime', false)) selected.add('ic2')
+}
+def mods = selected.collectMany { targetPins(it) }.unique()
+def libraries = selected.collectMany { targetPins("${it}.libraries") }.unique()
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        if (loader == 'forge') forRepositories(fg.repository)
+        filter { includeGroup 'maven.modrinth' }
+    }
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        if (loader == 'forge') forRepositories(fg.repository)
+        filter { includeGroup 'curse.maven' }
+    }
+    if (loader == 'fabric') {
+        maven {
+            name = 'JEI'
+            url = 'https://maven.blamejared.com/'
+            content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
+        }
+        maven {
+            name = 'ClothConfig'
+            url = 'https://maven.shedaniel.me/'
+            content { includeModule 'me.shedaniel.cloth', 'basic-math' }
+        }
+    }
+    if (pet.target == '1.20.1-forge') {
+        maven {
+            name = 'Create'
+            url = 'https://maven.createmod.net'
+            content {
+                includeGroup 'com.simibubi.create'
+                includeGroup 'net.createmod.ponder'
+                includeGroup 'dev.engine-room.flywheel'
+            }
+        }
+        maven {
+            name = 'Registrate'
+            url = 'https://maven.ithundxr.dev/mirror'
+            content { includeGroup 'com.tterrag.registrate' }
+        }
+    }
+}
+
+def modRuntime = loader == 'neoforge' ? 'localRuntime' :
+        (loader == 'fabric' && pet.family != '26.X' ? 'modRuntimeOnly' : 'runtimeOnly')
+if (loader == 'neoforge') {
+    configurations.runtimeClasspath.extendsFrom(configurations.localRuntime)
+}
+def libraryRuntime = loader == 'neoforge' ? 'localRuntime' : 'runtimeOnly'
+dependencies {
+    mods.each { String pin ->
+        def transitivePin = !pin.startsWith('!')
+        def coordinate = transitivePin ? pin : pin.substring(1)
+        add(modRuntime, loader == 'forge' ? fg.deobf(coordinate) : coordinate) {
+            transitive = transitivePin
+        }
+    }
+    libraries.each { String coordinate -> add(libraryRuntime, coordinate) }
+}
+
+tasks.register('printPetroleumDevRuntime') {
+    group = 'help'
+    description = 'Print the optional development runtime coordinates without resolving them.'
+    doLast {
+        println "${pet.target}: ${enabled ? viewer : 'optional dev mods disabled'}"
+        mods.each { println "  mod ${it.startsWith('!') ? it.substring(1) : it}" }
+        libraries.each { println "  library ${it}" }
+    }
+}

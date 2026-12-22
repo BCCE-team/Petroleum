@@ -23,7 +23,7 @@ ordering="NONE"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
-modId="buildcraft"
+modId="buildcraftlib"
 type="required"
 versionRange="[${bcce_version},)"
 ordering="AFTER"

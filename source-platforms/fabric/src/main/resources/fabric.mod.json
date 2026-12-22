@@ -6,11 +6,16 @@
   "description": "${mod_description}",
   "license": "${mod_license}",
   "environment": "*",
-  "entrypoints": { "main": ["buildcraft.petroleum.PetroleumFabric"] },
+  "entrypoints": {
+    "main": ["buildcraft.petroleum.PetroleumFabric"],
+    "client": ["buildcraft.petroleum.PetroleumFabricClient"]
+  },
+  "mixins": ["buildcraftpetroleum.fog.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader}",
+    "fabric-api": "*",
     "minecraft": "=${minecraft}",
     "java": ">=${java_version}",
-    "buildcraft": ">=${bcce_version}"
+    "buildcraftlib": ">=${bcce_version}"
   }
 }
