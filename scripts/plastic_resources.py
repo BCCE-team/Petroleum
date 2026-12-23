@@ -6,7 +6,7 @@ from pathlib import Path
 
 NAMESPACE = "buildcraftpetroleum"
 MATERIALS = ("transparent_plastic", "corrugated_transparent_plastic", "lightweight_plastic",
-             "strong_plastic", "obsidian_plastic")
+             "packed_plastic", "obsidian_plastic")
 DYES = dict(zip(
     ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray",
      "cyan", "purple", "blue", "brown", "green", "red", "black"),
@@ -32,21 +32,33 @@ def variants():
                 yield material, shape, color, base, base + shape
 
 
-def colored_palette(png, rgb, translucent):
-    pos = 8
-    while pos + 12 <= len(png):
-        size, kind = struct.unpack_from(">I4s", png, pos)
+def colored_palette(png, rgb, translucent, *, brightness=1.0):
+    colors = ((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255)
+    if not translucent and max(colors) - min(colors) >= 16:
+        shade_weight, dye_shade_scale, dye_offset = 0.08, 320, 0.22
+    else:
+        shade_weight, dye_shade_scale = 0.42, 440
+        dye_offset = 0.39 if translucent else 0.18
+    chunks = [png[:8]]
+    palette_found = False
+    for kind, content in png_chunks(png):
         if kind == b"PLTE":
-            start = pos + 8
-            colors = ((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255)
-            palette = bytes(
-                min(255, round(shade * (0.42 + component / 440) + component * (0.39 if translucent else 0.18)))
-                for shade, component in zip(png[start:start + size], colors * (size // 3))
+            content = bytes(
+                min(255, round(brightness * (shade * (shade_weight + component / dye_shade_scale)
+                                             + component * dye_offset)))
+                for shade, component in zip(content, colors * (len(content) // 3))
             )
-            crc = struct.pack(">I", zlib.crc32(kind + palette))
-            return png[:start] + palette + crc + png[start + size + 4:]
-        pos += size + 12
-    raise ValueError("plastic base textures must be indexed PNGs")
+            palette_found = True
+        elif translucent and kind == b"tRNS":
+            fill_min, fill_cutoff = 72, 96
+            content = bytes(
+                fill_min + alpha * (fill_cutoff - fill_min) // fill_cutoff if 0 < alpha < fill_cutoff else alpha
+                for alpha in content
+            )
+        chunks.append(png_chunk(kind, content))
+    if not palette_found:
+        raise ValueError("plastic base textures must be indexed PNGs")
+    return b"".join(chunks)
 
 
 def write(path, value):
@@ -303,7 +315,8 @@ def generate(resources: Path, row):
         if color and shape in ("", "_pane"):
             suffix = "_edge" if shape == "_pane" else ""
             (textures / (base + suffix + ".png")).write_bytes(colored_palette(
-                (textures / (material + suffix + ".png")).read_bytes(), DYES[color], transparent))
+                (textures / (material + suffix + ".png")).read_bytes(), DYES[color], transparent,
+                brightness=1.8 if material == "obsidian_plastic" else 1.0))
 
         def sprite(name):
             return {"force_translucent": True, "sprite": ref(name)} if transparent and family == "26.X" else ref(name)

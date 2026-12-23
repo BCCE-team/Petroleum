@@ -10,7 +10,7 @@ final class ForgePlasticProperties {
         return BlockBehaviour.Properties.of(switch (material) {
             case TRANSPARENT, CORRUGATED -> Material.GLASS;
             case LIGHTWEIGHT -> Material.WOOD;
-            case STRONG, OBSIDIAN -> Material.STONE;
+            case PACKED, OBSIDIAN -> Material.STONE;
         });
     }
 }

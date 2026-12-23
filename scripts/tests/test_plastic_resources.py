@@ -40,7 +40,7 @@ class PlasticResourcesTest(unittest.TestCase):
                                 self.assertEqual(result[row][col], source[8][8])
                     self.assertNotEqual(result, source)
 
-    def test_transparent_textures_keep_alpha_when_painted(self):
+    def test_painting_strengthens_transparent_fill_without_changing_details(self):
         textures = Path(__file__).resolve().parents[2] / 'source-shared/src/main/resources/assets/buildcraftpetroleum/textures/block'
         for material in MATERIALS[:2]:
             for suffix in ("", "_edge"):
@@ -54,8 +54,32 @@ class PlasticResourcesTest(unittest.TestCase):
                     for dye in DYES.values():
                         painted = self.png_chunks(colored_palette(texture, dye, True))
                         self.assertNotEqual(chunks[b"PLTE"], painted[b"PLTE"])
-                        self.assertEqual(alpha, painted[b"tRNS"])
+                        painted_alpha = painted[b"tRNS"]
+                        if suffix:
+                            self.assertEqual(painted_alpha, alpha)
+                        else:
+                            self.assertEqual(len(painted_alpha), len(alpha))
+                            self.assertTrue(all(72 <= value < min(alpha[2:]) for value in painted_alpha[:2]))
+                            self.assertEqual(painted_alpha[2:], alpha[2:])
                         self.assertEqual(chunks[b"IDAT"], painted[b"IDAT"])
+
+    def test_opaque_paint_keeps_dye_saturation_and_texture_detail(self):
+        textures = Path(__file__).resolve().parents[2] / 'source-shared/src/main/resources/assets/buildcraftpetroleum/textures/block'
+        for material in MATERIALS[2:]:
+            texture = (textures / f"{material}.png").read_bytes()
+            original = self.png_chunks(texture)
+            for color in ("orange", "lime", "purple", "blue", "red"):
+                with self.subTest(material=material, color=color):
+                    dye = DYES[color].to_bytes(3, "big")
+                    dye_saturation = (max(dye) - min(dye)) / max(dye)
+                    painted = self.png_chunks(colored_palette(texture, DYES[color], False))
+                    self.assertEqual(painted[b"IDAT"], original[b"IDAT"])
+                    palette = painted[b"PLTE"]
+                    shades = {palette[offset:offset + 3] for offset in range(0, len(palette), 3)}
+                    self.assertEqual(len(shades), len(original[b"PLTE"]) // 3)
+                    for shade in shades:
+                        saturation = (max(shade) - min(shade)) / max(shade)
+                        self.assertGreaterEqual(saturation, 0.75 * dye_saturation)
 
     def test_surface_atlas_preserves_full_tiles_and_frames_half_height(self):
         textures = Path(__file__).resolve().parents[2] / 'source-shared/src/main/resources/assets/buildcraftpetroleum/textures/block'
@@ -132,18 +156,35 @@ class PlasticResourcesTest(unittest.TestCase):
                             surface = (assets / f"textures/block/{base}_surface.png").read_bytes()
                             self.assertEqual(struct.unpack_from(">II", surface, 16), (128, 128))
                             self.assertEqual(self.png_chunks(surface)[b"PLTE"], self.png_chunks(texture)[b"PLTE"])
+                            self.assertEqual(self.png_chunks(surface)[b"tRNS"], self.png_chunks(texture)[b"tRNS"])
                             carrier = self.read(assets / f"models/block/{base}_surface.json")
                             self.assertEqual(carrier["textures"]["particle"], f"buildcraftpetroleum:block/{base}_surface")
                         if color:
-                            self.assertNotEqual(texture, (assets / f"textures/block/{material}.png").read_bytes())
+                            original = (assets / f"textures/block/{material}.png").read_bytes()
+                            self.assertNotEqual(texture, original)
+                            if material == "obsidian_plastic":
+                                standard = self.png_chunks(colored_palette(original, DYES[color], False))
+                                painted = self.png_chunks(texture)
+                                self.assertEqual(painted[b"IDAT"], standard[b"IDAT"])
+                                self.assertTrue(all(bright >= normal * 1.5 for bright, normal in
+                                                    zip(painted[b"PLTE"], standard[b"PLTE"])))
+                            if material in MATERIALS[:2]:
+                                alpha = self.png_chunks(texture)[b"tRNS"]
+                                self.assertGreaterEqual(min(alpha), 72)
+                                joined = (assets / f"textures/block/{base}_joined_15.png").read_bytes()
+                                self.assertEqual(self.png_chunks(joined)[b"tRNS"], alpha)
                     pool, = self.read(data / ("loot_tables" if old else "loot_table") / f"blocks/{block}.json")["pools"]
                     entry, = pool["entries"]
                     self.assertEqual(entry["name"], f"buildcraftpetroleum:{block}")
                     if "transparent" in material:
                         self.assertIn("silk_touch", json.dumps(pool))
-                    if material in ("strong_plastic", "obsidian_plastic"):
+                    if material in ("packed_plastic", "obsidian_plastic"):
                         self.assertIn(f"buildcraftpetroleum:{block}", pickaxe["values"])
                 self.assertEqual(len(block_ids), 289)
+                expected_packed = {f'{prefix}packed_plastic{shape}'
+                                   for prefix in ('', *(f'{color}_' for color in DYES))
+                                   for shape in ('', '_slab', '_stairs')}
+                self.assertSetEqual({block for block in block_ids if 'packed_plastic' in block}, expected_packed)
 
     def check_glass_models(self, assets):
         block = MATERIALS[0]

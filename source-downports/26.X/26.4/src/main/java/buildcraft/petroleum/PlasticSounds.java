@@ -10,7 +10,7 @@ final class PlasticSounds {
         props.sound(switch (material) {
             case TRANSPARENT, CORRUGATED -> BlockSoundSets.GLASS;
             case LIGHTWEIGHT -> BlockSoundSets.WOOD;
-            case STRONG, OBSIDIAN -> BlockSoundSets.STONE;
+            case PACKED, OBSIDIAN -> BlockSoundSets.STONE;
         });
     }
 }

@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 final class PlasticBlocks {
     enum Material {
         TRANSPARENT("transparent_plastic", true), CORRUGATED("corrugated_transparent_plastic", true),
-        LIGHTWEIGHT("lightweight_plastic", false), STRONG("strong_plastic", false), OBSIDIAN("obsidian_plastic", false);
+        LIGHTWEIGHT("lightweight_plastic", false), PACKED("packed_plastic", false), OBSIDIAN("obsidian_plastic", false);
 
         final String id;
         final boolean transparent;
@@ -42,7 +42,7 @@ final class PlasticBlocks {
                         .isSuffocating((state, level, pos) -> false)
                         .isViewBlocking(PlasticBlocks::neverBlocksView);
                 case LIGHTWEIGHT -> props.strength(2F, 3F);
-                case STRONG -> props.strength(1.5F, 6F).requiresCorrectToolForDrops();
+                case PACKED -> props.strength(1.5F, 6F).requiresCorrectToolForDrops();
                 case OBSIDIAN -> props.strength(50F, 1200F).requiresCorrectToolForDrops();
             }
         }
