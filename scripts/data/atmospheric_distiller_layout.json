@@ -1,0 +1,6965 @@
+{
+  "dimensions_xyz": [
+    4,
+    8,
+    4
+  ],
+  "model_units_per_block": 16,
+  "part_index": "x + 4*z + 16*y",
+  "facing_reference": "north",
+  "rotation_about_4x4_base": {
+    "north": "(x,z)",
+    "east": "(3-z,x)",
+    "south": "(3-x,3-z)",
+    "west": "(z,3-x)"
+  },
+  "port_positions": [
+    {
+      "id": "oil_input",
+      "mode": "input",
+      "side": "west",
+      "center": [
+        0,
+        8,
+        40
+      ],
+      "element": "9f0761af-6245-58c0-953d-ef82d4c7b728",
+      "block": [
+        0,
+        0,
+        2
+      ],
+      "pipe_block": [
+        -1,
+        0,
+        2
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "block_face": "west",
+      "part": 8
+    },
+    {
+      "id": "fraction_1",
+      "mode": "output",
+      "side": "east",
+      "center": [
+        64,
+        40,
+        40
+      ],
+      "element": "672e0653-570e-5a4a-a521-6e2919af1948",
+      "block": [
+        3,
+        2,
+        2
+      ],
+      "pipe_block": [
+        4,
+        2,
+        2
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "block_face": "east",
+      "part": 43
+    },
+    {
+      "id": "fraction_2",
+      "mode": "output",
+      "side": "west",
+      "center": [
+        0,
+        56,
+        40
+      ],
+      "element": "31984abe-7dce-513f-b991-7e6b480484da",
+      "block": [
+        0,
+        3,
+        2
+      ],
+      "pipe_block": [
+        -1,
+        3,
+        2
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "block_face": "west",
+      "part": 56
+    },
+    {
+      "id": "fraction_3",
+      "mode": "output",
+      "side": "east",
+      "center": [
+        64,
+        72,
+        40
+      ],
+      "element": "853bba65-247e-561f-aab8-349ff206b732",
+      "block": [
+        3,
+        4,
+        2
+      ],
+      "pipe_block": [
+        4,
+        4,
+        2
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "block_face": "east",
+      "part": 75
+    },
+    {
+      "id": "fraction_4",
+      "mode": "output",
+      "side": "west",
+      "center": [
+        0,
+        88,
+        40
+      ],
+      "element": "ffa2b32f-39c6-5b64-989b-2ebcc255c93b",
+      "block": [
+        0,
+        5,
+        2
+      ],
+      "pipe_block": [
+        -1,
+        5,
+        2
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "block_face": "west",
+      "part": 88
+    },
+    {
+      "id": "fraction_5",
+      "mode": "output",
+      "side": "east",
+      "center": [
+        64,
+        104,
+        40
+      ],
+      "element": "bae26be6-42c7-5d9d-8de0-99d8a8d63ba4",
+      "block": [
+        3,
+        6,
+        2
+      ],
+      "pipe_block": [
+        4,
+        6,
+        2
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "block_face": "east",
+      "part": 107
+    },
+    {
+      "id": "mj_input",
+      "mode": "energy_input",
+      "side": "north",
+      "center": [
+        24,
+        8,
+        0
+      ],
+      "block": [
+        1,
+        0,
+        0
+      ],
+      "pipe_block": [
+        1,
+        0,
+        -1
+      ],
+      "flange_size_pixels": [
+        8,
+        8
+      ],
+      "element": "MJ inlet socket",
+      "part": 1
+    }
+  ],
+  "terminal_part": 17,
+  "parts": [
+    {
+      "part": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.03,
+          3.0,
+          0.03,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          2.0,
+          5.0,
+          2.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          1.97,
+          0.0,
+          1.97,
+          10.0,
+          7.0,
+          10.0
+        ],
+        [
+          13.0,
+          8.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          9.0,
+          6.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ],
+        [
+          8.0,
+          6.0,
+          10.0,
+          14.0,
+          9.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 1,
+      "pos": [
+        1,
+        0,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.03,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          2.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          4.0,
+          4.0,
+          0.0,
+          12.0,
+          12.0,
+          3.0
+        ],
+        [
+          5.0,
+          5.0,
+          3.0,
+          11.0,
+          11.0,
+          15.0
+        ],
+        [
+          6.0,
+          10.0,
+          10.0,
+          10.0,
+          16.0,
+          14.0
+        ]
+      ]
+    },
+    {
+      "part": 2,
+      "pos": [
+        2,
+        0,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.03,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          2.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 3,
+      "pos": [
+        3,
+        0,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.03,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          2.0,
+          14.0,
+          8.0,
+          16.0
+        ],
+        [
+          6.0,
+          0.0,
+          1.97,
+          14.03,
+          7.0,
+          10.0
+        ],
+        [
+          0.0,
+          8.0,
+          15.0,
+          2.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          6.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ],
+        [
+          2.0,
+          6.0,
+          10.0,
+          8.0,
+          9.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 4,
+      "pos": [
+        0,
+        0,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.03,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          2.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          15.0,
+          6.0,
+          1.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 5,
+      "pos": [
+        1,
+        0,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          1.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 6,
+      "pos": [
+        2,
+        0,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          1.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 7,
+      "pos": [
+        3,
+        0,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          14.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          2.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 8,
+      "pos": [
+        0,
+        0,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.03,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          2.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          15.0,
+          6.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          2.8,
+          5.0,
+          5.0,
+          14.0,
+          11.0,
+          11.0
+        ],
+        [
+          0.0,
+          4.0,
+          4.0,
+          3.0,
+          12.0,
+          12.0
+        ]
+      ]
+    },
+    {
+      "part": 9,
+      "pos": [
+        1,
+        0,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 10,
+      "pos": [
+        2,
+        0,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 11,
+      "pos": [
+        3,
+        0,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          14.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          2.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 12,
+      "pos": [
+        0,
+        0,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.03,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          2.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          14.0
+        ],
+        [
+          1.9,
+          0.0,
+          6.1,
+          9.9,
+          7.0,
+          14.1
+        ],
+        [
+          13.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          2.0
+        ],
+        [
+          9.0,
+          6.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ],
+        [
+          8.0,
+          6.0,
+          2.0,
+          14.0,
+          9.0,
+          8.0
+        ]
+      ]
+    },
+    {
+      "part": 13,
+      "pos": [
+        1,
+        0,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          14.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "part": 14,
+      "pos": [
+        2,
+        0,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          16.0,
+          8.0,
+          14.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          16.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "part": 15,
+      "pos": [
+        3,
+        0,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          3.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          14.0,
+          8.0,
+          14.0
+        ],
+        [
+          6.0,
+          0.0,
+          6.0,
+          14.03,
+          7.0,
+          14.03
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          2.0,
+          16.0,
+          2.0
+        ],
+        [
+          3.0,
+          6.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ],
+        [
+          2.0,
+          6.0,
+          2.0,
+          8.0,
+          9.0,
+          8.0
+        ]
+      ]
+    },
+    {
+      "part": 16,
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          13.0,
+          0.0,
+          15.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          9.0,
+          0.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "part": 17,
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          15.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          14.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          1.0,
+          1.0,
+          7.0,
+          15.0,
+          15.0,
+          16.0
+        ],
+        [
+          2.0,
+          2.0,
+          5.0,
+          14.0,
+          14.0,
+          7.0
+        ],
+        [
+          2.0,
+          6.0,
+          4.0,
+          14.0,
+          14.0,
+          5.0
+        ],
+        [
+          3.0,
+          7.0,
+          3.0,
+          13.0,
+          13.0,
+          4.0
+        ],
+        [
+          3.0,
+          3.0,
+          4.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        [
+          7.0,
+          3.0,
+          4.0,
+          9.0,
+          5.0,
+          5.0
+        ],
+        [
+          11.0,
+          3.0,
+          4.0,
+          13.0,
+          5.0,
+          5.0
+        ],
+        [
+          6.0,
+          0.0,
+          10.0,
+          10.0,
+          1.0,
+          14.0
+        ]
+      ]
+    },
+    {
+      "part": 18,
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          15.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          14.0,
+          14.0,
+          11.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 19,
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          15.0,
+          2.0,
+          6.03,
+          16.0
+        ],
+        [
+          3.0,
+          0.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "part": 20,
+      "pos": [
+        0,
+        1,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          1.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          13.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          12.0,
+          6.0,
+          2.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          15.0,
+          11.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 21,
+      "pos": [
+        1,
+        1,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          2.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          16.0,
+          11.0,
+          2.0
+        ],
+        [
+          0.0,
+          11.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          11.0,
+          1.0,
+          16.0,
+          16.0,
+          5.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.0,
+          15.0,
+          15.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 22,
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          2.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          14.0,
+          11.0,
+          2.0
+        ],
+        [
+          0.0,
+          11.0,
+          5.0,
+          15.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          1.0,
+          11.0,
+          16.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "part": 23,
+      "pos": [
+        3,
+        1,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          2.0,
+          2.03,
+          11.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 24,
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          13.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          12.0,
+          6.0,
+          0.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          15.0,
+          11.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 25,
+      "pos": [
+        1,
+        1,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          3.0,
+          11.0,
+          13.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 26,
+      "pos": [
+        2,
+        1,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          15.0,
+          16.0,
+          13.0
+        ],
+        [
+          0.0,
+          11.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 27,
+      "pos": [
+        3,
+        1,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          6.03,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          2.03,
+          11.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 28,
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          13.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          2.0
+        ],
+        [
+          9.0,
+          0.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "part": 29,
+      "pos": [
+        1,
+        1,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          2.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          16.0,
+          11.0,
+          4.0
+        ],
+        [
+          3.0,
+          11.0,
+          0.0,
+          16.0,
+          16.0,
+          1.0
+        ],
+        [
+          12.0,
+          13.0,
+          1.0,
+          16.0,
+          16.0,
+          10.0
+        ],
+        [
+          11.97,
+          12.97,
+          7.0,
+          16.0,
+          16.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 30,
+      "pos": [
+        2,
+        1,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          6.03,
+          2.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          14.0,
+          11.0,
+          4.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          11.0,
+          16.0,
+          1.0
+        ],
+        [
+          0.0,
+          13.0,
+          1.0,
+          2.0,
+          16.0,
+          10.0
+        ],
+        [
+          0.0,
+          12.97,
+          7.0,
+          2.03,
+          16.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 31,
+      "pos": [
+        3,
+        1,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          6.03,
+          2.0
+        ],
+        [
+          3.0,
+          0.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "part": 32,
+      "pos": [
+        0,
+        2,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ],
+        [
+          8.0,
+          8.94,
+          10.0,
+          14.0,
+          12.03,
+          16.0
+        ],
+        [
+          13.0,
+          9.0,
+          11.0,
+          16.0,
+          12.0,
+          15.0
+        ],
+        [
+          9.0,
+          8.97,
+          15.0,
+          13.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 33,
+      "pos": [
+        1,
+        2,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          8.0,
+          15.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.97,
+          14.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          9.0,
+          11.0,
+          16.0,
+          12.0,
+          15.0
+        ],
+        [
+          13.0,
+          14.0,
+          8.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          12.97,
+          13.97,
+          5.0,
+          16.0,
+          16.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 34,
+      "pos": [
+        2,
+        2,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          8.0,
+          15.0,
+          13.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.97,
+          14.0,
+          14.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          9.0,
+          11.0,
+          16.0,
+          12.0,
+          15.0
+        ],
+        [
+          0.0,
+          14.0,
+          8.0,
+          3.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.97,
+          5.0,
+          3.03,
+          16.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 35,
+      "pos": [
+        3,
+        2,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ],
+        [
+          2.0,
+          8.97,
+          10.0,
+          8.0,
+          12.03,
+          16.0
+        ],
+        [
+          0.0,
+          9.0,
+          11.0,
+          3.0,
+          12.0,
+          15.0
+        ],
+        [
+          3.0,
+          9.0,
+          15.0,
+          7.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 36,
+      "pos": [
+        0,
+        2,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          5.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          15.0,
+          11.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          8.0,
+          3.0,
+          16.0,
+          11.03,
+          16.0
+        ],
+        [
+          12.0,
+          9.0,
+          2.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          9.0,
+          8.97,
+          0.0,
+          13.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 37,
+      "pos": [
+        1,
+        2,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          3.0,
+          0.0,
+          1.0,
+          16.0,
+          8.0,
+          5.0
+        ],
+        [
+          0.0,
+          11.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          11.0,
+          1.0,
+          16.0,
+          16.0,
+          5.0
+        ],
+        [
+          0.0,
+          8.0,
+          3.0,
+          16.0,
+          11.03,
+          16.0
+        ],
+        [
+          1.0,
+          8.0,
+          0.0,
+          16.0,
+          11.0,
+          3.0
+        ],
+        [
+          0.0,
+          9.0,
+          2.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.97,
+          0.0,
+          16.0,
+          10.0,
+          2.0
+        ],
+        [
+          13.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 38,
+      "pos": [
+        2,
+        2,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          15.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          11.0,
+          8.0,
+          5.0
+        ],
+        [
+          0.0,
+          11.0,
+          5.0,
+          15.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          1.0,
+          11.0,
+          16.0,
+          5.0
+        ],
+        [
+          0.0,
+          8.0,
+          3.0,
+          16.0,
+          11.03,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          13.0,
+          11.0,
+          3.0
+        ],
+        [
+          0.0,
+          9.0,
+          2.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.97,
+          0.0,
+          14.0,
+          10.0,
+          2.0
+        ],
+        [
+          0.0,
+          14.0,
+          0.0,
+          3.0,
+          16.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 39,
+      "pos": [
+        3,
+        2,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          8.0,
+          3.0,
+          1.0,
+          11.03,
+          16.0
+        ],
+        [
+          0.0,
+          9.0,
+          2.0,
+          2.0,
+          10.0,
+          16.0
+        ],
+        [
+          3.0,
+          9.0,
+          0.0,
+          7.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 40,
+      "pos": [
+        0,
+        2,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          0.0,
+          16.0,
+          8.0,
+          13.0
+        ],
+        [
+          15.0,
+          11.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          13.0,
+          8.0,
+          0.0,
+          16.0,
+          11.03,
+          15.0
+        ],
+        [
+          12.0,
+          9.0,
+          0.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          9.0,
+          8.97,
+          0.0,
+          13.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 41,
+      "pos": [
+        1,
+        2,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          8.0,
+          13.0
+        ],
+        [
+          3.0,
+          0.0,
+          13.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          3.0,
+          11.0,
+          13.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          11.03,
+          15.0
+        ],
+        [
+          1.0,
+          8.0,
+          15.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          9.0,
+          0.0,
+          16.0,
+          10.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 42,
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          8.0,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          13.0,
+          11.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          15.0,
+          16.0,
+          13.0
+        ],
+        [
+          0.0,
+          11.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          16.0,
+          11.03,
+          15.0
+        ],
+        [
+          0.0,
+          8.0,
+          15.0,
+          13.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          9.0,
+          0.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          12.0,
+          5.0,
+          5.0,
+          16.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 43,
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          8.0,
+          0.0,
+          1.0,
+          11.03,
+          15.0
+        ],
+        [
+          0.0,
+          9.0,
+          0.0,
+          2.0,
+          10.0,
+          16.0
+        ],
+        [
+          3.0,
+          9.0,
+          0.0,
+          7.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          5.0,
+          1.03,
+          11.0,
+          11.0
+        ],
+        [
+          1.0,
+          6.0,
+          6.0,
+          14.0,
+          10.03,
+          10.0
+        ],
+        [
+          13.0,
+          4.0,
+          4.0,
+          16.0,
+          12.0,
+          12.0
+        ],
+        [
+          8.0,
+          5.0,
+          5.0,
+          12.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 44,
+      "pos": [
+        0,
+        2,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ],
+        [
+          8.0,
+          8.94,
+          2.0,
+          14.0,
+          12.03,
+          8.0
+        ],
+        [
+          13.0,
+          9.0,
+          3.0,
+          16.0,
+          12.0,
+          7.0
+        ],
+        [
+          9.0,
+          8.97,
+          0.0,
+          13.0,
+          12.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 45,
+      "pos": [
+        1,
+        2,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          0.0,
+          16.0,
+          8.0,
+          1.0
+        ],
+        [
+          3.0,
+          11.0,
+          0.0,
+          16.0,
+          16.0,
+          1.0
+        ],
+        [
+          1.0,
+          8.0,
+          0.0,
+          16.0,
+          11.0,
+          3.0
+        ],
+        [
+          0.0,
+          8.97,
+          0.0,
+          16.0,
+          10.0,
+          4.0
+        ],
+        [
+          0.0,
+          9.0,
+          3.0,
+          16.0,
+          12.0,
+          7.0
+        ],
+        [
+          12.0,
+          0.0,
+          1.0,
+          16.0,
+          3.0,
+          10.0
+        ],
+        [
+          11.97,
+          0.0,
+          7.0,
+          16.0,
+          5.0,
+          13.0
+        ],
+        [
+          13.0,
+          4.0,
+          8.0,
+          16.0,
+          16.0,
+          12.0
+        ],
+        [
+          12.0,
+          7.0,
+          7.0,
+          16.0,
+          9.0,
+          13.0
+        ],
+        [
+          12.0,
+          12.0,
+          7.0,
+          16.0,
+          14.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 46,
+      "pos": [
+        2,
+        2,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          8.0,
+          1.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          11.0,
+          16.0,
+          1.0
+        ],
+        [
+          0.0,
+          8.0,
+          0.0,
+          13.0,
+          11.0,
+          3.0
+        ],
+        [
+          0.0,
+          8.97,
+          0.0,
+          14.0,
+          10.0,
+          4.0
+        ],
+        [
+          0.0,
+          9.0,
+          3.0,
+          16.0,
+          12.0,
+          7.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          10.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.0,
+          2.03,
+          5.0,
+          13.0
+        ],
+        [
+          0.0,
+          4.0,
+          8.0,
+          1.0,
+          16.0,
+          12.0
+        ],
+        [
+          0.0,
+          7.0,
+          7.0,
+          2.0,
+          9.0,
+          13.0
+        ],
+        [
+          0.0,
+          12.0,
+          7.0,
+          2.0,
+          14.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 47,
+      "pos": [
+        3,
+        2,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ],
+        [
+          2.0,
+          8.97,
+          2.0,
+          8.0,
+          12.03,
+          8.0
+        ],
+        [
+          0.0,
+          9.0,
+          3.0,
+          3.0,
+          12.0,
+          7.0
+        ],
+        [
+          3.0,
+          9.0,
+          0.0,
+          7.0,
+          12.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 48,
+      "pos": [
+        0,
+        3,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "part": 49,
+      "pos": [
+        1,
+        3,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          10.0,
+          15.0,
+          16.0,
+          13.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          14.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          13.0,
+          0.0,
+          8.0,
+          16.0,
+          4.0,
+          16.0
+        ],
+        [
+          12.97,
+          0.0,
+          5.0,
+          16.0,
+          6.0,
+          11.0
+        ],
+        [
+          14.0,
+          5.0,
+          6.0,
+          16.0,
+          16.0,
+          10.0
+        ],
+        [
+          13.0,
+          8.0,
+          5.0,
+          16.0,
+          10.0,
+          11.0
+        ],
+        [
+          13.0,
+          13.0,
+          5.0,
+          16.0,
+          15.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 50,
+      "pos": [
+        2,
+        3,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          10.0,
+          15.0,
+          13.0,
+          13.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          14.0,
+          14.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.0,
+          3.0,
+          4.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          5.0,
+          3.03,
+          6.0,
+          11.0
+        ],
+        [
+          0.0,
+          5.0,
+          6.0,
+          2.0,
+          16.0,
+          10.0
+        ],
+        [
+          0.0,
+          8.0,
+          5.0,
+          3.0,
+          10.0,
+          11.0
+        ],
+        [
+          0.0,
+          13.0,
+          5.0,
+          3.0,
+          15.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 51,
+      "pos": [
+        3,
+        3,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "part": 52,
+      "pos": [
+        0,
+        3,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          5.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          15.0,
+          13.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          10.0,
+          3.0,
+          16.0,
+          13.0,
+          16.0
+        ],
+        [
+          12.0,
+          11.0,
+          2.0,
+          16.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 53,
+      "pos": [
+        1,
+        3,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          3.0,
+          0.0,
+          1.0,
+          16.0,
+          10.0,
+          5.0
+        ],
+        [
+          0.0,
+          13.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          13.0,
+          1.0,
+          16.0,
+          16.0,
+          5.0
+        ],
+        [
+          0.0,
+          10.0,
+          3.0,
+          16.0,
+          13.0,
+          16.0
+        ],
+        [
+          1.0,
+          10.0,
+          0.0,
+          16.0,
+          13.0,
+          3.0
+        ],
+        [
+          0.0,
+          11.0,
+          2.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          16.0,
+          12.0,
+          2.0
+        ],
+        [
+          13.0,
+          0.0,
+          0.0,
+          16.0,
+          4.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 54,
+      "pos": [
+        2,
+        3,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          15.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          11.0,
+          10.0,
+          5.0
+        ],
+        [
+          0.0,
+          13.0,
+          5.0,
+          15.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          1.0,
+          11.0,
+          16.0,
+          5.0
+        ],
+        [
+          0.0,
+          10.0,
+          3.0,
+          16.0,
+          13.0,
+          16.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0,
+          13.0,
+          13.0,
+          3.0
+        ],
+        [
+          0.0,
+          11.0,
+          2.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          14.0,
+          12.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          4.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 55,
+      "pos": [
+        3,
+        3,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          10.0,
+          3.0,
+          1.0,
+          13.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          2.0,
+          2.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 56,
+      "pos": [
+        0,
+        3,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          0.0,
+          16.0,
+          10.0,
+          13.0
+        ],
+        [
+          15.0,
+          13.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          13.0,
+          10.0,
+          0.0,
+          16.0,
+          13.0,
+          15.0
+        ],
+        [
+          12.0,
+          11.0,
+          0.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          14.97,
+          5.0,
+          5.0,
+          16.0,
+          11.0,
+          11.0
+        ],
+        [
+          2.0,
+          6.0,
+          6.0,
+          15.0,
+          10.0,
+          10.0
+        ],
+        [
+          0.0,
+          4.0,
+          4.0,
+          3.0,
+          12.0,
+          12.0
+        ],
+        [
+          7.0,
+          5.0,
+          5.0,
+          11.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 57,
+      "pos": [
+        1,
+        3,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          10.0,
+          13.0
+        ],
+        [
+          3.0,
+          0.0,
+          13.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          3.0,
+          13.0,
+          13.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0,
+          16.0,
+          13.0,
+          15.0
+        ],
+        [
+          1.0,
+          10.0,
+          15.0,
+          16.0,
+          13.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          5.0,
+          4.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 58,
+      "pos": [
+        2,
+        3,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          10.0,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          13.0,
+          11.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          0.0,
+          15.0,
+          16.0,
+          13.0
+        ],
+        [
+          0.0,
+          13.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0,
+          16.0,
+          13.0,
+          15.0
+        ],
+        [
+          0.0,
+          10.0,
+          15.0,
+          13.0,
+          13.0,
+          16.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          16.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 59,
+      "pos": [
+        3,
+        3,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          10.0,
+          0.0,
+          1.0,
+          13.0,
+          15.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          2.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 60,
+      "pos": [
+        0,
+        3,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "part": 61,
+      "pos": [
+        1,
+        3,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          0.0,
+          16.0,
+          10.0,
+          1.0
+        ],
+        [
+          3.0,
+          13.0,
+          0.0,
+          16.0,
+          16.0,
+          1.0
+        ],
+        [
+          1.0,
+          10.0,
+          0.0,
+          16.0,
+          13.0,
+          3.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          16.0,
+          12.0,
+          4.0
+        ],
+        [
+          13.0,
+          0.0,
+          8.0,
+          16.0,
+          1.0,
+          12.0
+        ],
+        [
+          12.0,
+          1.0,
+          1.0,
+          16.0,
+          7.0,
+          13.0
+        ],
+        [
+          11.0,
+          0.0,
+          0.0,
+          16.0,
+          8.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 62,
+      "pos": [
+        2,
+        3,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          10.0,
+          1.0
+        ],
+        [
+          0.0,
+          13.0,
+          0.0,
+          11.0,
+          16.0,
+          1.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0,
+          13.0,
+          13.0,
+          3.0
+        ],
+        [
+          0.0,
+          11.0,
+          0.0,
+          14.0,
+          12.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.0,
+          1.0,
+          1.0,
+          12.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.0,
+          2.0,
+          7.0,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          8.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 63,
+      "pos": [
+        3,
+        3,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "part": 64,
+      "pos": [
+        0,
+        4,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ],
+        [
+          8.0,
+          12.94,
+          10.0,
+          14.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          9.0,
+          12.97,
+          15.0,
+          13.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 65,
+      "pos": [
+        1,
+        4,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          12.0,
+          15.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.97,
+          14.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          14.0,
+          0.0,
+          6.0,
+          16.0,
+          2.0,
+          10.0
+        ],
+        [
+          13.0,
+          2.0,
+          5.0,
+          16.0,
+          8.0,
+          16.0
+        ],
+        [
+          12.0,
+          1.0,
+          15.0,
+          16.0,
+          9.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 66,
+      "pos": [
+        2,
+        4,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          12.0,
+          15.0,
+          13.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.97,
+          14.0,
+          14.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.0,
+          2.0,
+          2.0,
+          10.0
+        ],
+        [
+          0.0,
+          2.0,
+          5.0,
+          3.0,
+          8.0,
+          16.0
+        ],
+        [
+          0.0,
+          1.0,
+          15.0,
+          4.0,
+          9.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 67,
+      "pos": [
+        3,
+        4,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ],
+        [
+          2.0,
+          12.97,
+          10.0,
+          8.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          11.0,
+          3.0,
+          16.0,
+          15.0
+        ],
+        [
+          3.0,
+          13.0,
+          15.0,
+          7.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 68,
+      "pos": [
+        0,
+        4,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          5.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          14.97,
+          15.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          12.0,
+          3.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          12.0,
+          13.0,
+          2.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          9.0,
+          12.97,
+          0.0,
+          13.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 69,
+      "pos": [
+        1,
+        4,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          3.0,
+          0.0,
+          1.0,
+          16.0,
+          12.0,
+          5.0
+        ],
+        [
+          0.0,
+          15.0,
+          5.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          15.0,
+          1.0,
+          16.0,
+          16.0,
+          5.0
+        ],
+        [
+          0.0,
+          12.0,
+          3.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          1.0,
+          12.0,
+          0.0,
+          16.0,
+          15.0,
+          3.0
+        ],
+        [
+          0.0,
+          13.0,
+          2.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.97,
+          0.0,
+          16.0,
+          14.0,
+          2.0
+        ],
+        [
+          13.0,
+          2.0,
+          0.0,
+          16.0,
+          8.0,
+          1.0
+        ],
+        [
+          12.0,
+          1.0,
+          0.0,
+          16.0,
+          9.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "part": 70,
+      "pos": [
+        2,
+        4,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          15.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          11.0,
+          12.0,
+          5.0
+        ],
+        [
+          0.0,
+          15.0,
+          5.0,
+          15.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          1.0,
+          11.0,
+          16.0,
+          5.0
+        ],
+        [
+          0.0,
+          12.0,
+          3.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.0,
+          0.0,
+          13.0,
+          15.0,
+          3.0
+        ],
+        [
+          0.0,
+          13.0,
+          2.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.97,
+          0.0,
+          14.0,
+          14.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          8.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          9.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "part": 71,
+      "pos": [
+        3,
+        4,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          12.0,
+          3.0,
+          1.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          2.0,
+          2.0,
+          14.0,
+          16.0
+        ],
+        [
+          3.0,
+          13.0,
+          0.0,
+          7.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 72,
+      "pos": [
+        0,
+        4,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          0.0,
+          0.0,
+          16.0,
+          12.0,
+          13.0
+        ],
+        [
+          14.97,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          13.0,
+          12.0,
+          0.0,
+          16.0,
+          15.0,
+          15.0
+        ],
+        [
+          12.0,
+          13.0,
+          0.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          9.0,
+          12.97,
+          0.0,
+          13.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 73,
+      "pos": [
+        1,
+        4,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          12.0,
+          13.0
+        ],
+        [
+          3.0,
+          0.0,
+          13.0,
+          16.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          13.0
+        ],
+        [
+          3.0,
+          15.0,
+          13.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.0,
+          0.0,
+          16.0,
+          15.0,
+          15.0
+        ],
+        [
+          1.0,
+          12.0,
+          15.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          0.0,
+          16.0,
+          14.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 74,
+      "pos": [
+        2,
+        4,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          12.0,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          13.0,
+          11.0,
+          12.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          15.0,
+          16.0,
+          13.0
+        ],
+        [
+          0.0,
+          15.0,
+          13.0,
+          11.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.0,
+          0.0,
+          16.0,
+          15.0,
+          15.0
+        ],
+        [
+          0.0,
+          12.0,
+          15.0,
+          13.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          13.0,
+          0.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          12.0,
+          5.0,
+          5.0,
+          16.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 75,
+      "pos": [
+        3,
+        4,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          12.0,
+          0.0,
+          1.0,
+          15.0,
+          15.0
+        ],
+        [
+          0.0,
+          13.0,
+          0.0,
+          2.0,
+          14.0,
+          16.0
+        ],
+        [
+          3.0,
+          13.0,
+          0.0,
+          7.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          5.0,
+          1.0,
+          11.0,
+          11.0
+        ],
+        [
+          1.0,
+          6.0,
+          6.0,
+          14.0,
+          10.0,
+          10.0
+        ],
+        [
+          13.0,
+          4.0,
+          4.0,
+          16.0,
+          12.0,
+          12.0
+        ],
+        [
+          5.0,
+          5.0,
+          5.0,
+          9.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 76,
+      "pos": [
+        0,
+        4,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ],
+        [
+          8.0,
+          12.94,
+          2.0,
+          14.0,
+          16.0,
+          8.0
+        ],
+        [
+          13.0,
+          13.0,
+          3.0,
+          16.0,
+          16.0,
+          7.0
+        ],
+        [
+          9.0,
+          12.97,
+          0.0,
+          13.0,
+          16.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 77,
+      "pos": [
+        1,
+        4,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          0.0,
+          16.0,
+          12.0,
+          1.0
+        ],
+        [
+          3.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          1.0
+        ],
+        [
+          1.0,
+          12.0,
+          0.0,
+          16.0,
+          15.0,
+          3.0
+        ],
+        [
+          0.0,
+          12.97,
+          0.0,
+          16.0,
+          14.0,
+          4.0
+        ],
+        [
+          0.0,
+          13.0,
+          3.0,
+          16.0,
+          16.0,
+          7.0
+        ],
+        [
+          12.0,
+          1.0,
+          1.0,
+          16.0,
+          7.0,
+          10.0
+        ],
+        [
+          11.97,
+          0.97,
+          7.0,
+          16.0,
+          9.0,
+          13.0
+        ],
+        [
+          13.0,
+          8.0,
+          8.0,
+          16.0,
+          16.0,
+          12.0
+        ],
+        [
+          12.0,
+          11.0,
+          7.0,
+          16.0,
+          13.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 78,
+      "pos": [
+        2,
+        4,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          12.0,
+          1.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          11.0,
+          16.0,
+          1.0
+        ],
+        [
+          0.0,
+          12.0,
+          0.0,
+          13.0,
+          15.0,
+          3.0
+        ],
+        [
+          0.0,
+          12.97,
+          0.0,
+          14.0,
+          14.0,
+          4.0
+        ],
+        [
+          0.0,
+          13.0,
+          3.0,
+          16.0,
+          16.0,
+          7.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.0,
+          2.0,
+          7.0,
+          10.0
+        ],
+        [
+          0.0,
+          0.97,
+          7.0,
+          2.03,
+          9.0,
+          13.0
+        ],
+        [
+          0.0,
+          8.0,
+          8.0,
+          1.0,
+          16.0,
+          12.0
+        ],
+        [
+          0.0,
+          11.0,
+          7.0,
+          2.0,
+          13.0,
+          13.0
+        ]
+      ]
+    },
+    {
+      "part": 79,
+      "pos": [
+        3,
+        4,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ],
+        [
+          2.0,
+          12.97,
+          2.0,
+          8.0,
+          16.0,
+          8.0
+        ],
+        [
+          0.0,
+          13.0,
+          3.0,
+          3.0,
+          16.0,
+          7.0
+        ],
+        [
+          3.0,
+          13.0,
+          0.0,
+          7.0,
+          16.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 80,
+      "pos": [
+        0,
+        5,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ],
+        [
+          8.0,
+          0.0,
+          10.0,
+          14.0,
+          0.03,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 81,
+      "pos": [
+        1,
+        5,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          14.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          14.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          13.0,
+          4.0,
+          8.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          12.97,
+          3.97,
+          5.0,
+          16.0,
+          12.0,
+          11.0
+        ],
+        [
+          14.0,
+          11.0,
+          6.0,
+          16.0,
+          16.0,
+          10.0
+        ],
+        [
+          13.0,
+          13.0,
+          5.0,
+          16.0,
+          15.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 82,
+      "pos": [
+        2,
+        5,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          14.0,
+          15.0,
+          13.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          14.0,
+          14.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          4.0,
+          8.0,
+          3.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          3.97,
+          5.0,
+          3.03,
+          12.0,
+          11.0
+        ],
+        [
+          0.0,
+          11.0,
+          6.0,
+          2.0,
+          16.0,
+          10.0
+        ],
+        [
+          0.0,
+          13.0,
+          5.0,
+          3.0,
+          15.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 83,
+      "pos": [
+        3,
+        5,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ],
+        [
+          2.0,
+          0.0,
+          10.0,
+          8.0,
+          0.03,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 84,
+      "pos": [
+        0,
+        5,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          14.97,
+          0.0,
+          5.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          13.0,
+          14.0,
+          3.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          12.0,
+          15.0,
+          2.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 85,
+      "pos": [
+        1,
+        5,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          3.0,
+          0.0,
+          1.0,
+          16.0,
+          14.0,
+          5.0
+        ],
+        [
+          0.0,
+          14.0,
+          3.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          1.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          2.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          2.0
+        ],
+        [
+          13.0,
+          4.0,
+          0.0,
+          16.0,
+          10.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 86,
+      "pos": [
+        2,
+        5,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          5.0,
+          15.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          11.0,
+          14.0,
+          5.0
+        ],
+        [
+          0.0,
+          14.0,
+          3.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          14.0,
+          0.0,
+          13.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          2.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          14.0,
+          16.0,
+          2.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0,
+          3.0,
+          10.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "part": 87,
+      "pos": [
+        3,
+        5,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          14.0,
+          3.0,
+          1.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          2.0,
+          2.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 88,
+      "pos": [
+        0,
+        5,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          14.97,
+          0.0,
+          0.0,
+          16.0,
+          14.0,
+          13.0
+        ],
+        [
+          13.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          12.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          15.0,
+          5.0,
+          5.0,
+          16.0,
+          11.0,
+          11.0
+        ],
+        [
+          2.0,
+          6.0,
+          6.0,
+          15.0,
+          10.0,
+          10.0
+        ],
+        [
+          0.0,
+          4.0,
+          4.0,
+          3.0,
+          12.0,
+          12.0
+        ],
+        [
+          7.0,
+          5.0,
+          5.0,
+          11.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 89,
+      "pos": [
+        1,
+        5,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          14.0,
+          13.0
+        ],
+        [
+          3.0,
+          0.0,
+          13.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          1.0,
+          14.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          5.0,
+          4.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 90,
+      "pos": [
+        2,
+        5,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          15.0,
+          14.0,
+          13.0
+        ],
+        [
+          0.0,
+          0.0,
+          13.0,
+          11.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          0.0,
+          14.0,
+          15.0,
+          13.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 91,
+      "pos": [
+        3,
+        5,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          14.0,
+          0.0,
+          1.0,
+          16.0,
+          15.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          2.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 92,
+      "pos": [
+        0,
+        5,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ],
+        [
+          8.0,
+          0.0,
+          2.0,
+          14.0,
+          0.03,
+          8.0
+        ]
+      ]
+    },
+    {
+      "part": 93,
+      "pos": [
+        1,
+        5,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          0.0,
+          16.0,
+          14.0,
+          1.0
+        ],
+        [
+          1.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          4.0
+        ],
+        [
+          13.0,
+          0.0,
+          8.0,
+          16.0,
+          5.0,
+          12.0
+        ],
+        [
+          12.0,
+          0.0,
+          7.0,
+          16.0,
+          2.0,
+          13.0
+        ],
+        [
+          12.0,
+          5.0,
+          1.0,
+          16.0,
+          11.0,
+          13.0
+        ],
+        [
+          11.0,
+          4.0,
+          0.0,
+          16.0,
+          12.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 94,
+      "pos": [
+        2,
+        5,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          11.0,
+          14.0,
+          1.0
+        ],
+        [
+          0.0,
+          14.0,
+          0.0,
+          13.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          14.0,
+          16.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.0,
+          1.0,
+          5.0,
+          12.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.0,
+          2.0,
+          2.0,
+          13.0
+        ],
+        [
+          0.0,
+          5.0,
+          1.0,
+          2.0,
+          11.0,
+          13.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0,
+          3.0,
+          12.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 95,
+      "pos": [
+        3,
+        5,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ],
+        [
+          2.0,
+          0.0,
+          2.0,
+          8.0,
+          0.03,
+          8.0
+        ]
+      ]
+    },
+    {
+      "part": 96,
+      "pos": [
+        0,
+        6,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          11.0,
+          13.0,
+          16.0,
+          15.0
+        ],
+        [
+          8.0,
+          11.97,
+          10.0,
+          14.0,
+          15.03,
+          16.0
+        ],
+        [
+          13.0,
+          12.0,
+          11.0,
+          16.0,
+          15.0,
+          15.0
+        ],
+        [
+          9.0,
+          12.0,
+          15.0,
+          13.0,
+          15.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 97,
+      "pos": [
+        1,
+        6,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          0.0,
+          15.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          1.0,
+          15.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.0,
+          11.0,
+          16.0,
+          15.0,
+          15.0
+        ],
+        [
+          14.0,
+          0.0,
+          6.0,
+          16.0,
+          8.0,
+          10.0
+        ],
+        [
+          13.0,
+          1.0,
+          5.0,
+          16.0,
+          3.0,
+          11.0
+        ],
+        [
+          13.0,
+          5.0,
+          5.0,
+          16.0,
+          11.0,
+          16.0
+        ],
+        [
+          12.0,
+          4.0,
+          15.0,
+          16.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 98,
+      "pos": [
+        2,
+        6,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          15.0,
+          13.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          15.0,
+          13.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          12.0,
+          11.0,
+          16.0,
+          15.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.0,
+          2.0,
+          8.0,
+          10.0
+        ],
+        [
+          0.0,
+          1.0,
+          5.0,
+          3.0,
+          3.0,
+          11.0
+        ],
+        [
+          0.0,
+          5.0,
+          5.0,
+          3.0,
+          11.0,
+          16.0
+        ],
+        [
+          0.0,
+          4.0,
+          15.0,
+          4.0,
+          12.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 99,
+      "pos": [
+        3,
+        6,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          11.0,
+          7.0,
+          16.0,
+          15.0
+        ],
+        [
+          2.0,
+          11.97,
+          10.0,
+          8.0,
+          15.03,
+          16.0
+        ],
+        [
+          0.0,
+          12.0,
+          11.0,
+          3.0,
+          15.0,
+          15.0
+        ],
+        [
+          3.0,
+          12.0,
+          15.0,
+          7.0,
+          15.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 100,
+      "pos": [
+        0,
+        6,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          1.0,
+          5.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          13.0,
+          0.0,
+          3.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          13.0,
+          15.0,
+          3.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          9.0,
+          12.0,
+          0.0,
+          13.0,
+          15.0,
+          16.0
+        ],
+        [
+          4.0,
+          3.0,
+          11.0,
+          12.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          4.0,
+          10.0,
+          13.0,
+          6.0,
+          16.0
+        ],
+        [
+          3.0,
+          13.0,
+          10.0,
+          13.03,
+          15.03,
+          16.0
+        ],
+        [
+          7.0,
+          7.0,
+          14.0,
+          16.0,
+          11.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 101,
+      "pos": [
+        1,
+        6,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          1.0,
+          5.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          3.0,
+          1.0,
+          1.0,
+          16.0,
+          15.0,
+          5.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          3.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          1.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          7.0,
+          14.0,
+          5.0,
+          11.0,
+          16.0
+        ],
+        [
+          13.0,
+          5.0,
+          0.0,
+          16.0,
+          11.0,
+          1.0
+        ],
+        [
+          12.0,
+          4.0,
+          0.0,
+          16.0,
+          12.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "part": 102,
+      "pos": [
+        2,
+        6,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          1.0,
+          5.0,
+          15.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.0,
+          11.0,
+          15.0,
+          5.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          13.0,
+          1.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          3.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          13.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          3.0,
+          11.0,
+          1.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          12.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "part": 103,
+      "pos": [
+        3,
+        6,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          3.0,
+          1.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          3.0,
+          1.0,
+          16.0,
+          16.0
+        ],
+        [
+          3.0,
+          12.0,
+          0.0,
+          7.0,
+          15.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 104,
+      "pos": [
+        0,
+        6,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          15.0,
+          1.0,
+          0.0,
+          16.0,
+          15.0,
+          13.0
+        ],
+        [
+          13.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          15.0
+        ],
+        [
+          13.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          9.0,
+          12.0,
+          0.0,
+          13.0,
+          15.0,
+          16.0
+        ],
+        [
+          4.0,
+          3.0,
+          0.0,
+          12.0,
+          16.0,
+          7.0
+        ],
+        [
+          3.0,
+          4.0,
+          0.0,
+          13.0,
+          6.0,
+          8.0
+        ],
+        [
+          3.0,
+          13.0,
+          0.0,
+          13.03,
+          15.03,
+          8.0
+        ],
+        [
+          7.0,
+          7.0,
+          0.0,
+          16.0,
+          11.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "part": 105,
+      "pos": [
+        1,
+        6,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          16.0,
+          15.0,
+          13.0
+        ],
+        [
+          3.0,
+          1.0,
+          13.0,
+          16.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          15.0
+        ],
+        [
+          1.0,
+          0.0,
+          15.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          1.0,
+          15.0,
+          15.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          7.0,
+          0.0,
+          5.0,
+          11.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "part": 106,
+      "pos": [
+        2,
+        6,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          15.0,
+          15.0,
+          13.0
+        ],
+        [
+          0.0,
+          1.0,
+          13.0,
+          11.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0,
+          13.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          15.0
+        ],
+        [
+          0.0,
+          15.0,
+          15.0,
+          13.0,
+          16.0,
+          16.0
+        ],
+        [
+          12.0,
+          5.0,
+          5.0,
+          16.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 107,
+      "pos": [
+        3,
+        6,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          15.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          1.0,
+          16.0,
+          15.0
+        ],
+        [
+          3.0,
+          12.0,
+          0.0,
+          7.0,
+          15.0,
+          16.0
+        ],
+        [
+          0.0,
+          5.0,
+          5.0,
+          1.0,
+          11.0,
+          11.0
+        ],
+        [
+          1.0,
+          6.0,
+          6.0,
+          14.0,
+          10.0,
+          10.0
+        ],
+        [
+          13.0,
+          4.0,
+          4.0,
+          16.0,
+          12.0,
+          12.0
+        ],
+        [
+          5.0,
+          5.0,
+          5.0,
+          9.0,
+          11.0,
+          11.0
+        ]
+      ]
+    },
+    {
+      "part": 108,
+      "pos": [
+        0,
+        6,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          9.0,
+          0.0,
+          3.0,
+          13.0,
+          16.0,
+          7.0
+        ],
+        [
+          8.0,
+          11.97,
+          2.0,
+          14.0,
+          15.03,
+          8.0
+        ],
+        [
+          13.0,
+          12.0,
+          3.0,
+          16.0,
+          15.0,
+          7.0
+        ],
+        [
+          9.0,
+          12.0,
+          0.0,
+          13.0,
+          15.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 109,
+      "pos": [
+        1,
+        6,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          1.0,
+          0.0,
+          16.0,
+          15.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          3.0
+        ],
+        [
+          1.0,
+          15.0,
+          0.0,
+          16.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          12.0,
+          3.0,
+          16.0,
+          15.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "part": 110,
+      "pos": [
+        2,
+        6,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          11.0,
+          15.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          13.0,
+          1.0,
+          3.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0,
+          13.0,
+          16.0,
+          3.0
+        ],
+        [
+          0.0,
+          12.0,
+          3.0,
+          16.0,
+          15.0,
+          7.0
+        ]
+      ]
+    },
+    {
+      "part": 111,
+      "pos": [
+        3,
+        6,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          3.0,
+          0.0,
+          3.0,
+          7.0,
+          16.0,
+          7.0
+        ],
+        [
+          2.0,
+          11.97,
+          2.0,
+          8.0,
+          15.03,
+          8.0
+        ],
+        [
+          0.0,
+          12.0,
+          3.0,
+          3.0,
+          15.0,
+          7.0
+        ],
+        [
+          3.0,
+          12.0,
+          0.0,
+          7.0,
+          15.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "part": 112,
+      "pos": [
+        0,
+        7,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "has_visible_geometry": false,
+      "suggested_collision_boxes_0_to_16": []
+    },
+    {
+      "part": 113,
+      "pos": [
+        1,
+        7,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          0.0,
+          15.0,
+          16.0,
+          2.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          14.0,
+          16.0,
+          1.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 114,
+      "pos": [
+        2,
+        7,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          15.0,
+          13.0,
+          2.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          14.0,
+          14.0,
+          1.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 115,
+      "pos": [
+        3,
+        7,
+        0
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "has_visible_geometry": false,
+      "suggested_collision_boxes_0_to_16": []
+    },
+    {
+      "part": 116,
+      "pos": [
+        0,
+        7,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          13.0,
+          0.0,
+          3.0,
+          16.0,
+          2.0,
+          16.0
+        ],
+        [
+          12.0,
+          0.0,
+          2.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          8.0,
+          10.0,
+          14.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          4.0,
+          0.0,
+          11.0,
+          12.0,
+          10.0,
+          16.0
+        ],
+        [
+          3.0,
+          6.0,
+          10.0,
+          13.0,
+          8.0,
+          16.0
+        ],
+        [
+          6.0,
+          7.0,
+          13.97,
+          10.0,
+          13.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 117,
+      "pos": [
+        1,
+        7,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          3.0,
+          16.0,
+          2.0,
+          16.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          16.0,
+          2.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0,
+          6.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          4.0,
+          2.0,
+          2.0,
+          16.0,
+          6.0,
+          6.0
+        ],
+        [
+          4.0,
+          6.0,
+          10.0,
+          16.0,
+          10.0,
+          16.0
+        ],
+        [
+          8.0,
+          6.0,
+          6.0,
+          16.0,
+          10.0,
+          10.0
+        ],
+        [
+          8.0,
+          10.0,
+          12.0,
+          16.0,
+          14.0,
+          16.0
+        ],
+        [
+          10.0,
+          10.0,
+          10.0,
+          16.0,
+          14.0,
+          12.0
+        ],
+        [
+          7.0,
+          14.0,
+          9.0,
+          16.0,
+          16.0,
+          16.0
+        ],
+        [
+          0.0,
+          10.0,
+          14.0,
+          15.0,
+          14.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 118,
+      "pos": [
+        2,
+        7,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          3.0,
+          16.0,
+          2.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          13.0,
+          2.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0,
+          6.0,
+          14.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          2.0,
+          2.0,
+          10.0,
+          6.0,
+          6.0
+        ],
+        [
+          0.0,
+          6.0,
+          10.0,
+          10.0,
+          10.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          6.0,
+          6.0,
+          10.0,
+          10.0
+        ],
+        [
+          0.0,
+          10.0,
+          12.0,
+          6.0,
+          14.0,
+          16.0
+        ],
+        [
+          0.0,
+          10.0,
+          10.0,
+          4.0,
+          14.0,
+          12.0
+        ],
+        [
+          0.0,
+          14.0,
+          9.0,
+          7.0,
+          16.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 119,
+      "pos": [
+        3,
+        7,
+        1
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          3.0,
+          1.0,
+          2.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0,
+          2.0,
+          1.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 120,
+      "pos": [
+        0,
+        7,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          13.0,
+          0.0,
+          0.0,
+          16.0,
+          2.0,
+          15.0
+        ],
+        [
+          12.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          8.0,
+          10.0,
+          0.0,
+          16.0,
+          14.0,
+          4.0
+        ],
+        [
+          4.0,
+          0.0,
+          0.0,
+          12.0,
+          10.0,
+          7.0
+        ],
+        [
+          3.0,
+          6.0,
+          0.0,
+          13.0,
+          8.0,
+          8.0
+        ],
+        [
+          6.0,
+          7.0,
+          0.0,
+          10.0,
+          13.0,
+          4.03
+        ]
+      ]
+    },
+    {
+      "part": 121,
+      "pos": [
+        1,
+        7,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          2.0,
+          15.0
+        ],
+        [
+          1.0,
+          0.0,
+          15.0,
+          16.0,
+          2.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          16.0,
+          6.0,
+          12.0
+        ],
+        [
+          4.0,
+          2.0,
+          12.0,
+          16.0,
+          6.0,
+          16.0
+        ],
+        [
+          4.0,
+          6.0,
+          0.0,
+          16.0,
+          10.0,
+          8.0
+        ],
+        [
+          8.0,
+          6.0,
+          8.0,
+          16.0,
+          10.0,
+          12.0
+        ],
+        [
+          8.0,
+          10.0,
+          0.0,
+          16.0,
+          14.0,
+          6.0
+        ],
+        [
+          10.0,
+          10.0,
+          6.0,
+          16.0,
+          14.0,
+          8.0
+        ],
+        [
+          7.0,
+          14.0,
+          0.0,
+          16.0,
+          16.0,
+          9.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0,
+          15.0,
+          14.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "part": 122,
+      "pos": [
+        2,
+        7,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          2.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0,
+          13.0,
+          2.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          2.0,
+          0.0,
+          14.0,
+          6.0,
+          12.0
+        ],
+        [
+          0.0,
+          2.0,
+          12.0,
+          10.0,
+          6.0,
+          16.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        [
+          0.0,
+          6.0,
+          8.0,
+          6.0,
+          10.0,
+          12.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0,
+          6.0,
+          14.0,
+          6.0
+        ],
+        [
+          0.0,
+          10.0,
+          6.0,
+          4.0,
+          14.0,
+          8.0
+        ],
+        [
+          0.0,
+          14.0,
+          0.0,
+          7.0,
+          16.0,
+          9.0
+        ]
+      ]
+    },
+    {
+      "part": 123,
+      "pos": [
+        3,
+        7,
+        2
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0,
+          15.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          2.0,
+          1.0,
+          16.0
+        ]
+      ]
+    },
+    {
+      "part": 124,
+      "pos": [
+        0,
+        7,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "has_visible_geometry": false,
+      "suggested_collision_boxes_0_to_16": []
+    },
+    {
+      "part": 125,
+      "pos": [
+        1,
+        7,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          16.0,
+          2.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          16.0,
+          1.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "part": 126,
+      "pos": [
+        2,
+        7,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "has_visible_geometry": true,
+      "suggested_collision_boxes_0_to_16": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          13.0,
+          2.0,
+          3.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          14.0,
+          1.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "part": 127,
+      "pos": [
+        3,
+        7,
+        3
+      ],
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "has_visible_geometry": false,
+      "suggested_collision_boxes_0_to_16": []
+    }
+  ]
+}

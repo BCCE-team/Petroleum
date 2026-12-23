@@ -1,0 +1,132 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "atlas": "buildcraftpetroleum:block/atmospheric_distiller_atlas",
+    "particle": "buildcraftpetroleum:block/atmospheric_distiller_particle"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        6.0,
+        16.0
+      ],
+      "shade": true,
+      "faces": {
+        "up": {
+          "uv": [
+            1.2496482726,
+            0.4996482726,
+            1.4997655151,
+            0.7497655151
+          ],
+          "texture": "#atlas"
+        },
+        "down": {
+          "uv": [
+            1.2496482726,
+            0.7502344849,
+            1.4997655151,
+            1.0003517274
+          ],
+          "texture": "#atlas"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        8.0,
+        16.0
+      ],
+      "shade": true,
+      "faces": {
+        "up": {
+          "uv": [
+            2.71875,
+            0.46875,
+            2.96875,
+            0.71875
+          ],
+          "texture": "#atlas"
+        },
+        "down": {
+          "uv": [
+            2.71875,
+            0.71875,
+            2.96875,
+            0.96875
+          ],
+          "texture": "#atlas"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        6.0,
+        1.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            12.25,
+            2.59375,
+            12.5,
+            2.75
+          ],
+          "texture": "#atlas"
+        },
+        "down": {
+          "uv": [
+            9.765625,
+            0.5,
+            10.015625,
+            0.734375
+          ],
+          "texture": "#atlas"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ],
+      "shade": true,
+      "faces": {
+        "down": {
+          "uv": [
+            4.046875,
+            0.53125,
+            4.296875,
+            0.78125
+          ],
+          "texture": "#atlas"
+        }
+      }
+    }
+  ]
+}

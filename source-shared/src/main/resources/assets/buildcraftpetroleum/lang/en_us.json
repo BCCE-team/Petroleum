@@ -1,4 +1,13 @@
 {
+  "block.buildcraftpetroleum.atmospheric_distiller_part": "Atmospheric Distiller",
+  "message.buildcraftpetroleum.distiller.tanks_not_empty": "Empty the distiller tanks before dismantling.",
+  "container.buildcraftpetroleum.atmospheric_distiller": "Atmospheric Distiller",
+  "gui.buildcraftpetroleum.distiller.input": "Input",
+  "gui.buildcraftpetroleum.distiller.output": "Output %s",
+  "gui.buildcraftpetroleum.distiller.empty": "Empty",
+  "gui.buildcraftpetroleum.distiller.amount": "%s / %s mB",
+  "gui.buildcraftpetroleum.distiller.energy": "%s / 1000 MJ",
+  "gui.buildcraftpetroleum.distiller.progress": "Progress: %s%%",
   "item.buildcraftpetroleum.bag": "Bag",
   "item.buildcraftpetroleum.packed_bag": "Packed Bag",
   "item.buildcraftpetroleum.small_sack": "Small Sack",

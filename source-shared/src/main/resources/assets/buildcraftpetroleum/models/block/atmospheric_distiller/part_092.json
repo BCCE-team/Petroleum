@@ -1,0 +1,120 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "atlas": "buildcraftpetroleum:block/atmospheric_distiller_atlas",
+    "particle": "buildcraftpetroleum:block/atmospheric_distiller_particle"
+  },
+  "elements": [
+    {
+      "from": [
+        9.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        16.0,
+        7.0
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            0.25,
+            0.5,
+            0.3125,
+            0.75
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            0.25,
+            0.5,
+            0.3125,
+            0.75
+          ],
+          "texture": "#atlas"
+        },
+        "south": {
+          "uv": [
+            0.25,
+            0.5,
+            0.3125,
+            0.75
+          ],
+          "texture": "#atlas"
+        },
+        "west": {
+          "uv": [
+            0.25,
+            0.5,
+            0.3125,
+            0.75
+          ],
+          "texture": "#atlas"
+        }
+      }
+    },
+    {
+      "from": [
+        8.0,
+        0.0,
+        2.0
+      ],
+      "to": [
+        14.0,
+        0.03,
+        8.0
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            5.5,
+            4.09375,
+            5.5004550971
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            5.5,
+            4.09375,
+            5.5004550971
+          ],
+          "texture": "#atlas"
+        },
+        "south": {
+          "uv": [
+            4.0,
+            5.5,
+            4.09375,
+            5.5004550971
+          ],
+          "texture": "#atlas"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            5.5,
+            4.09375,
+            5.5004550971
+          ],
+          "texture": "#atlas"
+        },
+        "up": {
+          "uv": [
+            0.25,
+            5.5,
+            0.34375,
+            5.59375
+          ],
+          "texture": "#atlas"
+        }
+      }
+    }
+  ]
+}

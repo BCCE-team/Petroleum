@@ -10,6 +10,8 @@ public final class PetroleumFabric implements ModInitializer {
         FabricBagContents.register();
         FabricBagNetwork.register();
         FabricBitumen.register();
+        FabricDistiller.register();
+        DistillerHoldNetwork.register();
         FabricPetroleumTab.register(Stream.of(FabricAsphalt.register(), FabricPlastic.register(), FabricBundles.register())
                 .flatMap(java.util.Collection::stream).toList());
         Petroleum.initialize();

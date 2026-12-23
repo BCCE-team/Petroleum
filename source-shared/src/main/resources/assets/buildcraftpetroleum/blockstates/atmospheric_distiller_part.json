@@ -1,0 +1,3844 @@
+{
+  "variants": {
+    "facing=north,lit=false,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000"
+    },
+    "facing=north,lit=true,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000"
+    },
+    "facing=east,lit=false,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "y": 90
+    },
+    "facing=east,lit=true,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "y": 90
+    },
+    "facing=south,lit=false,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "y": 180
+    },
+    "facing=south,lit=true,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "y": 180
+    },
+    "facing=west,lit=false,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "y": 270
+    },
+    "facing=west,lit=true,part=0": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_000",
+      "y": 270
+    },
+    "facing=north,lit=false,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001"
+    },
+    "facing=north,lit=true,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001"
+    },
+    "facing=east,lit=false,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "y": 90
+    },
+    "facing=east,lit=true,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "y": 90
+    },
+    "facing=south,lit=false,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "y": 180
+    },
+    "facing=south,lit=true,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "y": 180
+    },
+    "facing=west,lit=false,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "y": 270
+    },
+    "facing=west,lit=true,part=1": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_001",
+      "y": 270
+    },
+    "facing=north,lit=false,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002"
+    },
+    "facing=north,lit=true,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002"
+    },
+    "facing=east,lit=false,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "y": 90
+    },
+    "facing=east,lit=true,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "y": 90
+    },
+    "facing=south,lit=false,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "y": 180
+    },
+    "facing=south,lit=true,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "y": 180
+    },
+    "facing=west,lit=false,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "y": 270
+    },
+    "facing=west,lit=true,part=2": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_002",
+      "y": 270
+    },
+    "facing=north,lit=false,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003"
+    },
+    "facing=north,lit=true,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003"
+    },
+    "facing=east,lit=false,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "y": 90
+    },
+    "facing=east,lit=true,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "y": 90
+    },
+    "facing=south,lit=false,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "y": 180
+    },
+    "facing=south,lit=true,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "y": 180
+    },
+    "facing=west,lit=false,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "y": 270
+    },
+    "facing=west,lit=true,part=3": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_003",
+      "y": 270
+    },
+    "facing=north,lit=false,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004"
+    },
+    "facing=north,lit=true,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004"
+    },
+    "facing=east,lit=false,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "y": 90
+    },
+    "facing=east,lit=true,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "y": 90
+    },
+    "facing=south,lit=false,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "y": 180
+    },
+    "facing=south,lit=true,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "y": 180
+    },
+    "facing=west,lit=false,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "y": 270
+    },
+    "facing=west,lit=true,part=4": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_004",
+      "y": 270
+    },
+    "facing=north,lit=false,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005"
+    },
+    "facing=north,lit=true,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005"
+    },
+    "facing=east,lit=false,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "y": 90
+    },
+    "facing=east,lit=true,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "y": 90
+    },
+    "facing=south,lit=false,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "y": 180
+    },
+    "facing=south,lit=true,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "y": 180
+    },
+    "facing=west,lit=false,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "y": 270
+    },
+    "facing=west,lit=true,part=5": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_005",
+      "y": 270
+    },
+    "facing=north,lit=false,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006"
+    },
+    "facing=north,lit=true,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006"
+    },
+    "facing=east,lit=false,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "y": 90
+    },
+    "facing=east,lit=true,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "y": 90
+    },
+    "facing=south,lit=false,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "y": 180
+    },
+    "facing=south,lit=true,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "y": 180
+    },
+    "facing=west,lit=false,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "y": 270
+    },
+    "facing=west,lit=true,part=6": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_006",
+      "y": 270
+    },
+    "facing=north,lit=false,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007"
+    },
+    "facing=north,lit=true,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007"
+    },
+    "facing=east,lit=false,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "y": 90
+    },
+    "facing=east,lit=true,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "y": 90
+    },
+    "facing=south,lit=false,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "y": 180
+    },
+    "facing=south,lit=true,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "y": 180
+    },
+    "facing=west,lit=false,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "y": 270
+    },
+    "facing=west,lit=true,part=7": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_007",
+      "y": 270
+    },
+    "facing=north,lit=false,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008"
+    },
+    "facing=north,lit=true,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008"
+    },
+    "facing=east,lit=false,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "y": 90
+    },
+    "facing=east,lit=true,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "y": 90
+    },
+    "facing=south,lit=false,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "y": 180
+    },
+    "facing=south,lit=true,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "y": 180
+    },
+    "facing=west,lit=false,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "y": 270
+    },
+    "facing=west,lit=true,part=8": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_008",
+      "y": 270
+    },
+    "facing=north,lit=false,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009"
+    },
+    "facing=north,lit=true,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009"
+    },
+    "facing=east,lit=false,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "y": 90
+    },
+    "facing=east,lit=true,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "y": 90
+    },
+    "facing=south,lit=false,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "y": 180
+    },
+    "facing=south,lit=true,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "y": 180
+    },
+    "facing=west,lit=false,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "y": 270
+    },
+    "facing=west,lit=true,part=9": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_009",
+      "y": 270
+    },
+    "facing=north,lit=false,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010"
+    },
+    "facing=north,lit=true,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010"
+    },
+    "facing=east,lit=false,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "y": 90
+    },
+    "facing=east,lit=true,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "y": 90
+    },
+    "facing=south,lit=false,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "y": 180
+    },
+    "facing=south,lit=true,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "y": 180
+    },
+    "facing=west,lit=false,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "y": 270
+    },
+    "facing=west,lit=true,part=10": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_010",
+      "y": 270
+    },
+    "facing=north,lit=false,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011"
+    },
+    "facing=north,lit=true,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011"
+    },
+    "facing=east,lit=false,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "y": 90
+    },
+    "facing=east,lit=true,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "y": 90
+    },
+    "facing=south,lit=false,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "y": 180
+    },
+    "facing=south,lit=true,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "y": 180
+    },
+    "facing=west,lit=false,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "y": 270
+    },
+    "facing=west,lit=true,part=11": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_011",
+      "y": 270
+    },
+    "facing=north,lit=false,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012"
+    },
+    "facing=north,lit=true,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012"
+    },
+    "facing=east,lit=false,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "y": 90
+    },
+    "facing=east,lit=true,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "y": 90
+    },
+    "facing=south,lit=false,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "y": 180
+    },
+    "facing=south,lit=true,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "y": 180
+    },
+    "facing=west,lit=false,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "y": 270
+    },
+    "facing=west,lit=true,part=12": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_012",
+      "y": 270
+    },
+    "facing=north,lit=false,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013"
+    },
+    "facing=north,lit=true,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013"
+    },
+    "facing=east,lit=false,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "y": 90
+    },
+    "facing=east,lit=true,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "y": 90
+    },
+    "facing=south,lit=false,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "y": 180
+    },
+    "facing=south,lit=true,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "y": 180
+    },
+    "facing=west,lit=false,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "y": 270
+    },
+    "facing=west,lit=true,part=13": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_013",
+      "y": 270
+    },
+    "facing=north,lit=false,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014"
+    },
+    "facing=north,lit=true,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014"
+    },
+    "facing=east,lit=false,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "y": 90
+    },
+    "facing=east,lit=true,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "y": 90
+    },
+    "facing=south,lit=false,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "y": 180
+    },
+    "facing=south,lit=true,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "y": 180
+    },
+    "facing=west,lit=false,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "y": 270
+    },
+    "facing=west,lit=true,part=14": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_014",
+      "y": 270
+    },
+    "facing=north,lit=false,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015"
+    },
+    "facing=north,lit=true,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015"
+    },
+    "facing=east,lit=false,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "y": 90
+    },
+    "facing=east,lit=true,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "y": 90
+    },
+    "facing=south,lit=false,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "y": 180
+    },
+    "facing=south,lit=true,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "y": 180
+    },
+    "facing=west,lit=false,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "y": 270
+    },
+    "facing=west,lit=true,part=15": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_015",
+      "y": 270
+    },
+    "facing=north,lit=false,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016"
+    },
+    "facing=north,lit=true,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016"
+    },
+    "facing=east,lit=false,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "y": 90
+    },
+    "facing=east,lit=true,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "y": 90
+    },
+    "facing=south,lit=false,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "y": 180
+    },
+    "facing=south,lit=true,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "y": 180
+    },
+    "facing=west,lit=false,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "y": 270
+    },
+    "facing=west,lit=true,part=16": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_016",
+      "y": 270
+    },
+    "facing=north,lit=false,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017"
+    },
+    "facing=north,lit=true,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017_active"
+    },
+    "facing=east,lit=false,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017",
+      "y": 90
+    },
+    "facing=east,lit=true,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017_active",
+      "y": 90
+    },
+    "facing=south,lit=false,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017",
+      "y": 180
+    },
+    "facing=south,lit=true,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017_active",
+      "y": 180
+    },
+    "facing=west,lit=false,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017",
+      "y": 270
+    },
+    "facing=west,lit=true,part=17": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_017_active",
+      "y": 270
+    },
+    "facing=north,lit=false,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018"
+    },
+    "facing=north,lit=true,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018"
+    },
+    "facing=east,lit=false,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "y": 90
+    },
+    "facing=east,lit=true,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "y": 90
+    },
+    "facing=south,lit=false,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "y": 180
+    },
+    "facing=south,lit=true,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "y": 180
+    },
+    "facing=west,lit=false,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "y": 270
+    },
+    "facing=west,lit=true,part=18": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_018",
+      "y": 270
+    },
+    "facing=north,lit=false,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019"
+    },
+    "facing=north,lit=true,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019"
+    },
+    "facing=east,lit=false,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "y": 90
+    },
+    "facing=east,lit=true,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "y": 90
+    },
+    "facing=south,lit=false,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "y": 180
+    },
+    "facing=south,lit=true,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "y": 180
+    },
+    "facing=west,lit=false,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "y": 270
+    },
+    "facing=west,lit=true,part=19": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_019",
+      "y": 270
+    },
+    "facing=north,lit=false,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020"
+    },
+    "facing=north,lit=true,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020"
+    },
+    "facing=east,lit=false,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "y": 90
+    },
+    "facing=east,lit=true,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "y": 90
+    },
+    "facing=south,lit=false,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "y": 180
+    },
+    "facing=south,lit=true,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "y": 180
+    },
+    "facing=west,lit=false,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "y": 270
+    },
+    "facing=west,lit=true,part=20": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_020",
+      "y": 270
+    },
+    "facing=north,lit=false,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021"
+    },
+    "facing=north,lit=true,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021"
+    },
+    "facing=east,lit=false,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "y": 90
+    },
+    "facing=east,lit=true,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "y": 90
+    },
+    "facing=south,lit=false,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "y": 180
+    },
+    "facing=south,lit=true,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "y": 180
+    },
+    "facing=west,lit=false,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "y": 270
+    },
+    "facing=west,lit=true,part=21": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_021",
+      "y": 270
+    },
+    "facing=north,lit=false,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022"
+    },
+    "facing=north,lit=true,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022"
+    },
+    "facing=east,lit=false,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "y": 90
+    },
+    "facing=east,lit=true,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "y": 90
+    },
+    "facing=south,lit=false,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "y": 180
+    },
+    "facing=south,lit=true,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "y": 180
+    },
+    "facing=west,lit=false,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "y": 270
+    },
+    "facing=west,lit=true,part=22": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_022",
+      "y": 270
+    },
+    "facing=north,lit=false,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023"
+    },
+    "facing=north,lit=true,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023"
+    },
+    "facing=east,lit=false,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "y": 90
+    },
+    "facing=east,lit=true,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "y": 90
+    },
+    "facing=south,lit=false,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "y": 180
+    },
+    "facing=south,lit=true,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "y": 180
+    },
+    "facing=west,lit=false,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "y": 270
+    },
+    "facing=west,lit=true,part=23": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_023",
+      "y": 270
+    },
+    "facing=north,lit=false,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024"
+    },
+    "facing=north,lit=true,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024"
+    },
+    "facing=east,lit=false,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "y": 90
+    },
+    "facing=east,lit=true,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "y": 90
+    },
+    "facing=south,lit=false,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "y": 180
+    },
+    "facing=south,lit=true,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "y": 180
+    },
+    "facing=west,lit=false,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "y": 270
+    },
+    "facing=west,lit=true,part=24": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_024",
+      "y": 270
+    },
+    "facing=north,lit=false,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025"
+    },
+    "facing=north,lit=true,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025"
+    },
+    "facing=east,lit=false,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "y": 90
+    },
+    "facing=east,lit=true,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "y": 90
+    },
+    "facing=south,lit=false,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "y": 180
+    },
+    "facing=south,lit=true,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "y": 180
+    },
+    "facing=west,lit=false,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "y": 270
+    },
+    "facing=west,lit=true,part=25": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_025",
+      "y": 270
+    },
+    "facing=north,lit=false,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026"
+    },
+    "facing=north,lit=true,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026"
+    },
+    "facing=east,lit=false,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "y": 90
+    },
+    "facing=east,lit=true,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "y": 90
+    },
+    "facing=south,lit=false,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "y": 180
+    },
+    "facing=south,lit=true,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "y": 180
+    },
+    "facing=west,lit=false,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "y": 270
+    },
+    "facing=west,lit=true,part=26": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_026",
+      "y": 270
+    },
+    "facing=north,lit=false,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027"
+    },
+    "facing=north,lit=true,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027"
+    },
+    "facing=east,lit=false,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "y": 90
+    },
+    "facing=east,lit=true,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "y": 90
+    },
+    "facing=south,lit=false,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "y": 180
+    },
+    "facing=south,lit=true,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "y": 180
+    },
+    "facing=west,lit=false,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "y": 270
+    },
+    "facing=west,lit=true,part=27": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_027",
+      "y": 270
+    },
+    "facing=north,lit=false,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028"
+    },
+    "facing=north,lit=true,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028"
+    },
+    "facing=east,lit=false,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "y": 90
+    },
+    "facing=east,lit=true,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "y": 90
+    },
+    "facing=south,lit=false,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "y": 180
+    },
+    "facing=south,lit=true,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "y": 180
+    },
+    "facing=west,lit=false,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "y": 270
+    },
+    "facing=west,lit=true,part=28": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_028",
+      "y": 270
+    },
+    "facing=north,lit=false,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029"
+    },
+    "facing=north,lit=true,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029"
+    },
+    "facing=east,lit=false,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "y": 90
+    },
+    "facing=east,lit=true,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "y": 90
+    },
+    "facing=south,lit=false,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "y": 180
+    },
+    "facing=south,lit=true,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "y": 180
+    },
+    "facing=west,lit=false,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "y": 270
+    },
+    "facing=west,lit=true,part=29": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_029",
+      "y": 270
+    },
+    "facing=north,lit=false,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030"
+    },
+    "facing=north,lit=true,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030"
+    },
+    "facing=east,lit=false,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "y": 90
+    },
+    "facing=east,lit=true,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "y": 90
+    },
+    "facing=south,lit=false,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "y": 180
+    },
+    "facing=south,lit=true,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "y": 180
+    },
+    "facing=west,lit=false,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "y": 270
+    },
+    "facing=west,lit=true,part=30": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_030",
+      "y": 270
+    },
+    "facing=north,lit=false,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031"
+    },
+    "facing=north,lit=true,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031"
+    },
+    "facing=east,lit=false,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "y": 90
+    },
+    "facing=east,lit=true,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "y": 90
+    },
+    "facing=south,lit=false,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "y": 180
+    },
+    "facing=south,lit=true,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "y": 180
+    },
+    "facing=west,lit=false,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "y": 270
+    },
+    "facing=west,lit=true,part=31": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_031",
+      "y": 270
+    },
+    "facing=north,lit=false,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032"
+    },
+    "facing=north,lit=true,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032"
+    },
+    "facing=east,lit=false,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "y": 90
+    },
+    "facing=east,lit=true,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "y": 90
+    },
+    "facing=south,lit=false,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "y": 180
+    },
+    "facing=south,lit=true,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "y": 180
+    },
+    "facing=west,lit=false,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "y": 270
+    },
+    "facing=west,lit=true,part=32": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_032",
+      "y": 270
+    },
+    "facing=north,lit=false,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033"
+    },
+    "facing=north,lit=true,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033"
+    },
+    "facing=east,lit=false,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "y": 90
+    },
+    "facing=east,lit=true,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "y": 90
+    },
+    "facing=south,lit=false,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "y": 180
+    },
+    "facing=south,lit=true,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "y": 180
+    },
+    "facing=west,lit=false,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "y": 270
+    },
+    "facing=west,lit=true,part=33": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_033",
+      "y": 270
+    },
+    "facing=north,lit=false,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034"
+    },
+    "facing=north,lit=true,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034"
+    },
+    "facing=east,lit=false,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "y": 90
+    },
+    "facing=east,lit=true,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "y": 90
+    },
+    "facing=south,lit=false,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "y": 180
+    },
+    "facing=south,lit=true,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "y": 180
+    },
+    "facing=west,lit=false,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "y": 270
+    },
+    "facing=west,lit=true,part=34": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_034",
+      "y": 270
+    },
+    "facing=north,lit=false,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035"
+    },
+    "facing=north,lit=true,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035"
+    },
+    "facing=east,lit=false,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "y": 90
+    },
+    "facing=east,lit=true,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "y": 90
+    },
+    "facing=south,lit=false,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "y": 180
+    },
+    "facing=south,lit=true,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "y": 180
+    },
+    "facing=west,lit=false,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "y": 270
+    },
+    "facing=west,lit=true,part=35": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_035",
+      "y": 270
+    },
+    "facing=north,lit=false,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036"
+    },
+    "facing=north,lit=true,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036"
+    },
+    "facing=east,lit=false,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "y": 90
+    },
+    "facing=east,lit=true,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "y": 90
+    },
+    "facing=south,lit=false,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "y": 180
+    },
+    "facing=south,lit=true,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "y": 180
+    },
+    "facing=west,lit=false,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "y": 270
+    },
+    "facing=west,lit=true,part=36": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_036",
+      "y": 270
+    },
+    "facing=north,lit=false,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037"
+    },
+    "facing=north,lit=true,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037"
+    },
+    "facing=east,lit=false,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "y": 90
+    },
+    "facing=east,lit=true,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "y": 90
+    },
+    "facing=south,lit=false,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "y": 180
+    },
+    "facing=south,lit=true,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "y": 180
+    },
+    "facing=west,lit=false,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "y": 270
+    },
+    "facing=west,lit=true,part=37": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_037",
+      "y": 270
+    },
+    "facing=north,lit=false,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038"
+    },
+    "facing=north,lit=true,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038"
+    },
+    "facing=east,lit=false,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "y": 90
+    },
+    "facing=east,lit=true,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "y": 90
+    },
+    "facing=south,lit=false,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "y": 180
+    },
+    "facing=south,lit=true,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "y": 180
+    },
+    "facing=west,lit=false,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "y": 270
+    },
+    "facing=west,lit=true,part=38": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_038",
+      "y": 270
+    },
+    "facing=north,lit=false,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039"
+    },
+    "facing=north,lit=true,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039"
+    },
+    "facing=east,lit=false,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "y": 90
+    },
+    "facing=east,lit=true,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "y": 90
+    },
+    "facing=south,lit=false,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "y": 180
+    },
+    "facing=south,lit=true,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "y": 180
+    },
+    "facing=west,lit=false,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "y": 270
+    },
+    "facing=west,lit=true,part=39": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_039",
+      "y": 270
+    },
+    "facing=north,lit=false,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040"
+    },
+    "facing=north,lit=true,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040"
+    },
+    "facing=east,lit=false,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "y": 90
+    },
+    "facing=east,lit=true,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "y": 90
+    },
+    "facing=south,lit=false,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "y": 180
+    },
+    "facing=south,lit=true,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "y": 180
+    },
+    "facing=west,lit=false,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "y": 270
+    },
+    "facing=west,lit=true,part=40": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_040",
+      "y": 270
+    },
+    "facing=north,lit=false,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041"
+    },
+    "facing=north,lit=true,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041"
+    },
+    "facing=east,lit=false,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "y": 90
+    },
+    "facing=east,lit=true,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "y": 90
+    },
+    "facing=south,lit=false,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "y": 180
+    },
+    "facing=south,lit=true,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "y": 180
+    },
+    "facing=west,lit=false,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "y": 270
+    },
+    "facing=west,lit=true,part=41": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_041",
+      "y": 270
+    },
+    "facing=north,lit=false,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042"
+    },
+    "facing=north,lit=true,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042"
+    },
+    "facing=east,lit=false,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "y": 90
+    },
+    "facing=east,lit=true,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "y": 90
+    },
+    "facing=south,lit=false,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "y": 180
+    },
+    "facing=south,lit=true,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "y": 180
+    },
+    "facing=west,lit=false,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "y": 270
+    },
+    "facing=west,lit=true,part=42": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_042",
+      "y": 270
+    },
+    "facing=north,lit=false,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043"
+    },
+    "facing=north,lit=true,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043"
+    },
+    "facing=east,lit=false,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "y": 90
+    },
+    "facing=east,lit=true,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "y": 90
+    },
+    "facing=south,lit=false,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "y": 180
+    },
+    "facing=south,lit=true,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "y": 180
+    },
+    "facing=west,lit=false,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "y": 270
+    },
+    "facing=west,lit=true,part=43": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_043",
+      "y": 270
+    },
+    "facing=north,lit=false,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044"
+    },
+    "facing=north,lit=true,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044"
+    },
+    "facing=east,lit=false,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "y": 90
+    },
+    "facing=east,lit=true,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "y": 90
+    },
+    "facing=south,lit=false,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "y": 180
+    },
+    "facing=south,lit=true,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "y": 180
+    },
+    "facing=west,lit=false,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "y": 270
+    },
+    "facing=west,lit=true,part=44": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_044",
+      "y": 270
+    },
+    "facing=north,lit=false,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045"
+    },
+    "facing=north,lit=true,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045"
+    },
+    "facing=east,lit=false,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "y": 90
+    },
+    "facing=east,lit=true,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "y": 90
+    },
+    "facing=south,lit=false,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "y": 180
+    },
+    "facing=south,lit=true,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "y": 180
+    },
+    "facing=west,lit=false,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "y": 270
+    },
+    "facing=west,lit=true,part=45": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_045",
+      "y": 270
+    },
+    "facing=north,lit=false,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046"
+    },
+    "facing=north,lit=true,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046"
+    },
+    "facing=east,lit=false,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "y": 90
+    },
+    "facing=east,lit=true,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "y": 90
+    },
+    "facing=south,lit=false,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "y": 180
+    },
+    "facing=south,lit=true,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "y": 180
+    },
+    "facing=west,lit=false,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "y": 270
+    },
+    "facing=west,lit=true,part=46": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_046",
+      "y": 270
+    },
+    "facing=north,lit=false,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047"
+    },
+    "facing=north,lit=true,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047"
+    },
+    "facing=east,lit=false,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "y": 90
+    },
+    "facing=east,lit=true,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "y": 90
+    },
+    "facing=south,lit=false,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "y": 180
+    },
+    "facing=south,lit=true,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "y": 180
+    },
+    "facing=west,lit=false,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "y": 270
+    },
+    "facing=west,lit=true,part=47": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_047",
+      "y": 270
+    },
+    "facing=north,lit=false,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048"
+    },
+    "facing=north,lit=true,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048"
+    },
+    "facing=east,lit=false,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "y": 90
+    },
+    "facing=east,lit=true,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "y": 90
+    },
+    "facing=south,lit=false,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "y": 180
+    },
+    "facing=south,lit=true,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "y": 180
+    },
+    "facing=west,lit=false,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "y": 270
+    },
+    "facing=west,lit=true,part=48": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_048",
+      "y": 270
+    },
+    "facing=north,lit=false,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049"
+    },
+    "facing=north,lit=true,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049"
+    },
+    "facing=east,lit=false,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "y": 90
+    },
+    "facing=east,lit=true,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "y": 90
+    },
+    "facing=south,lit=false,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "y": 180
+    },
+    "facing=south,lit=true,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "y": 180
+    },
+    "facing=west,lit=false,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "y": 270
+    },
+    "facing=west,lit=true,part=49": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_049",
+      "y": 270
+    },
+    "facing=north,lit=false,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050"
+    },
+    "facing=north,lit=true,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050"
+    },
+    "facing=east,lit=false,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "y": 90
+    },
+    "facing=east,lit=true,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "y": 90
+    },
+    "facing=south,lit=false,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "y": 180
+    },
+    "facing=south,lit=true,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "y": 180
+    },
+    "facing=west,lit=false,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "y": 270
+    },
+    "facing=west,lit=true,part=50": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_050",
+      "y": 270
+    },
+    "facing=north,lit=false,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051"
+    },
+    "facing=north,lit=true,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051"
+    },
+    "facing=east,lit=false,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "y": 90
+    },
+    "facing=east,lit=true,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "y": 90
+    },
+    "facing=south,lit=false,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "y": 180
+    },
+    "facing=south,lit=true,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "y": 180
+    },
+    "facing=west,lit=false,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "y": 270
+    },
+    "facing=west,lit=true,part=51": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_051",
+      "y": 270
+    },
+    "facing=north,lit=false,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052"
+    },
+    "facing=north,lit=true,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052"
+    },
+    "facing=east,lit=false,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "y": 90
+    },
+    "facing=east,lit=true,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "y": 90
+    },
+    "facing=south,lit=false,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "y": 180
+    },
+    "facing=south,lit=true,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "y": 180
+    },
+    "facing=west,lit=false,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "y": 270
+    },
+    "facing=west,lit=true,part=52": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_052",
+      "y": 270
+    },
+    "facing=north,lit=false,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053"
+    },
+    "facing=north,lit=true,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053"
+    },
+    "facing=east,lit=false,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "y": 90
+    },
+    "facing=east,lit=true,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "y": 90
+    },
+    "facing=south,lit=false,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "y": 180
+    },
+    "facing=south,lit=true,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "y": 180
+    },
+    "facing=west,lit=false,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "y": 270
+    },
+    "facing=west,lit=true,part=53": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_053",
+      "y": 270
+    },
+    "facing=north,lit=false,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054"
+    },
+    "facing=north,lit=true,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054"
+    },
+    "facing=east,lit=false,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "y": 90
+    },
+    "facing=east,lit=true,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "y": 90
+    },
+    "facing=south,lit=false,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "y": 180
+    },
+    "facing=south,lit=true,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "y": 180
+    },
+    "facing=west,lit=false,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "y": 270
+    },
+    "facing=west,lit=true,part=54": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_054",
+      "y": 270
+    },
+    "facing=north,lit=false,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055"
+    },
+    "facing=north,lit=true,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055"
+    },
+    "facing=east,lit=false,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "y": 90
+    },
+    "facing=east,lit=true,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "y": 90
+    },
+    "facing=south,lit=false,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "y": 180
+    },
+    "facing=south,lit=true,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "y": 180
+    },
+    "facing=west,lit=false,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "y": 270
+    },
+    "facing=west,lit=true,part=55": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_055",
+      "y": 270
+    },
+    "facing=north,lit=false,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056"
+    },
+    "facing=north,lit=true,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056"
+    },
+    "facing=east,lit=false,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "y": 90
+    },
+    "facing=east,lit=true,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "y": 90
+    },
+    "facing=south,lit=false,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "y": 180
+    },
+    "facing=south,lit=true,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "y": 180
+    },
+    "facing=west,lit=false,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "y": 270
+    },
+    "facing=west,lit=true,part=56": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_056",
+      "y": 270
+    },
+    "facing=north,lit=false,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057"
+    },
+    "facing=north,lit=true,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057"
+    },
+    "facing=east,lit=false,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "y": 90
+    },
+    "facing=east,lit=true,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "y": 90
+    },
+    "facing=south,lit=false,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "y": 180
+    },
+    "facing=south,lit=true,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "y": 180
+    },
+    "facing=west,lit=false,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "y": 270
+    },
+    "facing=west,lit=true,part=57": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_057",
+      "y": 270
+    },
+    "facing=north,lit=false,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058"
+    },
+    "facing=north,lit=true,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058"
+    },
+    "facing=east,lit=false,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "y": 90
+    },
+    "facing=east,lit=true,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "y": 90
+    },
+    "facing=south,lit=false,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "y": 180
+    },
+    "facing=south,lit=true,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "y": 180
+    },
+    "facing=west,lit=false,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "y": 270
+    },
+    "facing=west,lit=true,part=58": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_058",
+      "y": 270
+    },
+    "facing=north,lit=false,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059"
+    },
+    "facing=north,lit=true,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059"
+    },
+    "facing=east,lit=false,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "y": 90
+    },
+    "facing=east,lit=true,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "y": 90
+    },
+    "facing=south,lit=false,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "y": 180
+    },
+    "facing=south,lit=true,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "y": 180
+    },
+    "facing=west,lit=false,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "y": 270
+    },
+    "facing=west,lit=true,part=59": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_059",
+      "y": 270
+    },
+    "facing=north,lit=false,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060"
+    },
+    "facing=north,lit=true,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060"
+    },
+    "facing=east,lit=false,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "y": 90
+    },
+    "facing=east,lit=true,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "y": 90
+    },
+    "facing=south,lit=false,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "y": 180
+    },
+    "facing=south,lit=true,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "y": 180
+    },
+    "facing=west,lit=false,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "y": 270
+    },
+    "facing=west,lit=true,part=60": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_060",
+      "y": 270
+    },
+    "facing=north,lit=false,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061"
+    },
+    "facing=north,lit=true,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061"
+    },
+    "facing=east,lit=false,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "y": 90
+    },
+    "facing=east,lit=true,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "y": 90
+    },
+    "facing=south,lit=false,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "y": 180
+    },
+    "facing=south,lit=true,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "y": 180
+    },
+    "facing=west,lit=false,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "y": 270
+    },
+    "facing=west,lit=true,part=61": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_061",
+      "y": 270
+    },
+    "facing=north,lit=false,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062"
+    },
+    "facing=north,lit=true,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062"
+    },
+    "facing=east,lit=false,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "y": 90
+    },
+    "facing=east,lit=true,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "y": 90
+    },
+    "facing=south,lit=false,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "y": 180
+    },
+    "facing=south,lit=true,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "y": 180
+    },
+    "facing=west,lit=false,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "y": 270
+    },
+    "facing=west,lit=true,part=62": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_062",
+      "y": 270
+    },
+    "facing=north,lit=false,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063"
+    },
+    "facing=north,lit=true,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063"
+    },
+    "facing=east,lit=false,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "y": 90
+    },
+    "facing=east,lit=true,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "y": 90
+    },
+    "facing=south,lit=false,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "y": 180
+    },
+    "facing=south,lit=true,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "y": 180
+    },
+    "facing=west,lit=false,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "y": 270
+    },
+    "facing=west,lit=true,part=63": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_063",
+      "y": 270
+    },
+    "facing=north,lit=false,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064"
+    },
+    "facing=north,lit=true,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064"
+    },
+    "facing=east,lit=false,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "y": 90
+    },
+    "facing=east,lit=true,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "y": 90
+    },
+    "facing=south,lit=false,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "y": 180
+    },
+    "facing=south,lit=true,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "y": 180
+    },
+    "facing=west,lit=false,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "y": 270
+    },
+    "facing=west,lit=true,part=64": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_064",
+      "y": 270
+    },
+    "facing=north,lit=false,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065"
+    },
+    "facing=north,lit=true,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065"
+    },
+    "facing=east,lit=false,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "y": 90
+    },
+    "facing=east,lit=true,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "y": 90
+    },
+    "facing=south,lit=false,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "y": 180
+    },
+    "facing=south,lit=true,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "y": 180
+    },
+    "facing=west,lit=false,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "y": 270
+    },
+    "facing=west,lit=true,part=65": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_065",
+      "y": 270
+    },
+    "facing=north,lit=false,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066"
+    },
+    "facing=north,lit=true,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066"
+    },
+    "facing=east,lit=false,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "y": 90
+    },
+    "facing=east,lit=true,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "y": 90
+    },
+    "facing=south,lit=false,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "y": 180
+    },
+    "facing=south,lit=true,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "y": 180
+    },
+    "facing=west,lit=false,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "y": 270
+    },
+    "facing=west,lit=true,part=66": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_066",
+      "y": 270
+    },
+    "facing=north,lit=false,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067"
+    },
+    "facing=north,lit=true,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067"
+    },
+    "facing=east,lit=false,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "y": 90
+    },
+    "facing=east,lit=true,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "y": 90
+    },
+    "facing=south,lit=false,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "y": 180
+    },
+    "facing=south,lit=true,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "y": 180
+    },
+    "facing=west,lit=false,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "y": 270
+    },
+    "facing=west,lit=true,part=67": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_067",
+      "y": 270
+    },
+    "facing=north,lit=false,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068"
+    },
+    "facing=north,lit=true,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068"
+    },
+    "facing=east,lit=false,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "y": 90
+    },
+    "facing=east,lit=true,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "y": 90
+    },
+    "facing=south,lit=false,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "y": 180
+    },
+    "facing=south,lit=true,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "y": 180
+    },
+    "facing=west,lit=false,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "y": 270
+    },
+    "facing=west,lit=true,part=68": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_068",
+      "y": 270
+    },
+    "facing=north,lit=false,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069"
+    },
+    "facing=north,lit=true,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069"
+    },
+    "facing=east,lit=false,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "y": 90
+    },
+    "facing=east,lit=true,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "y": 90
+    },
+    "facing=south,lit=false,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "y": 180
+    },
+    "facing=south,lit=true,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "y": 180
+    },
+    "facing=west,lit=false,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "y": 270
+    },
+    "facing=west,lit=true,part=69": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_069",
+      "y": 270
+    },
+    "facing=north,lit=false,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070"
+    },
+    "facing=north,lit=true,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070"
+    },
+    "facing=east,lit=false,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "y": 90
+    },
+    "facing=east,lit=true,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "y": 90
+    },
+    "facing=south,lit=false,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "y": 180
+    },
+    "facing=south,lit=true,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "y": 180
+    },
+    "facing=west,lit=false,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "y": 270
+    },
+    "facing=west,lit=true,part=70": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_070",
+      "y": 270
+    },
+    "facing=north,lit=false,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071"
+    },
+    "facing=north,lit=true,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071"
+    },
+    "facing=east,lit=false,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "y": 90
+    },
+    "facing=east,lit=true,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "y": 90
+    },
+    "facing=south,lit=false,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "y": 180
+    },
+    "facing=south,lit=true,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "y": 180
+    },
+    "facing=west,lit=false,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "y": 270
+    },
+    "facing=west,lit=true,part=71": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_071",
+      "y": 270
+    },
+    "facing=north,lit=false,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072"
+    },
+    "facing=north,lit=true,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072"
+    },
+    "facing=east,lit=false,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "y": 90
+    },
+    "facing=east,lit=true,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "y": 90
+    },
+    "facing=south,lit=false,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "y": 180
+    },
+    "facing=south,lit=true,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "y": 180
+    },
+    "facing=west,lit=false,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "y": 270
+    },
+    "facing=west,lit=true,part=72": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_072",
+      "y": 270
+    },
+    "facing=north,lit=false,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073"
+    },
+    "facing=north,lit=true,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073"
+    },
+    "facing=east,lit=false,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "y": 90
+    },
+    "facing=east,lit=true,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "y": 90
+    },
+    "facing=south,lit=false,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "y": 180
+    },
+    "facing=south,lit=true,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "y": 180
+    },
+    "facing=west,lit=false,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "y": 270
+    },
+    "facing=west,lit=true,part=73": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_073",
+      "y": 270
+    },
+    "facing=north,lit=false,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074"
+    },
+    "facing=north,lit=true,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074"
+    },
+    "facing=east,lit=false,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "y": 90
+    },
+    "facing=east,lit=true,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "y": 90
+    },
+    "facing=south,lit=false,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "y": 180
+    },
+    "facing=south,lit=true,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "y": 180
+    },
+    "facing=west,lit=false,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "y": 270
+    },
+    "facing=west,lit=true,part=74": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_074",
+      "y": 270
+    },
+    "facing=north,lit=false,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075"
+    },
+    "facing=north,lit=true,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075"
+    },
+    "facing=east,lit=false,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "y": 90
+    },
+    "facing=east,lit=true,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "y": 90
+    },
+    "facing=south,lit=false,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "y": 180
+    },
+    "facing=south,lit=true,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "y": 180
+    },
+    "facing=west,lit=false,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "y": 270
+    },
+    "facing=west,lit=true,part=75": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_075",
+      "y": 270
+    },
+    "facing=north,lit=false,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076"
+    },
+    "facing=north,lit=true,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076"
+    },
+    "facing=east,lit=false,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "y": 90
+    },
+    "facing=east,lit=true,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "y": 90
+    },
+    "facing=south,lit=false,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "y": 180
+    },
+    "facing=south,lit=true,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "y": 180
+    },
+    "facing=west,lit=false,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "y": 270
+    },
+    "facing=west,lit=true,part=76": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_076",
+      "y": 270
+    },
+    "facing=north,lit=false,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077"
+    },
+    "facing=north,lit=true,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077"
+    },
+    "facing=east,lit=false,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "y": 90
+    },
+    "facing=east,lit=true,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "y": 90
+    },
+    "facing=south,lit=false,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "y": 180
+    },
+    "facing=south,lit=true,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "y": 180
+    },
+    "facing=west,lit=false,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "y": 270
+    },
+    "facing=west,lit=true,part=77": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_077",
+      "y": 270
+    },
+    "facing=north,lit=false,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078"
+    },
+    "facing=north,lit=true,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078"
+    },
+    "facing=east,lit=false,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "y": 90
+    },
+    "facing=east,lit=true,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "y": 90
+    },
+    "facing=south,lit=false,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "y": 180
+    },
+    "facing=south,lit=true,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "y": 180
+    },
+    "facing=west,lit=false,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "y": 270
+    },
+    "facing=west,lit=true,part=78": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_078",
+      "y": 270
+    },
+    "facing=north,lit=false,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079"
+    },
+    "facing=north,lit=true,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079"
+    },
+    "facing=east,lit=false,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "y": 90
+    },
+    "facing=east,lit=true,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "y": 90
+    },
+    "facing=south,lit=false,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "y": 180
+    },
+    "facing=south,lit=true,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "y": 180
+    },
+    "facing=west,lit=false,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "y": 270
+    },
+    "facing=west,lit=true,part=79": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_079",
+      "y": 270
+    },
+    "facing=north,lit=false,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080"
+    },
+    "facing=north,lit=true,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080"
+    },
+    "facing=east,lit=false,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "y": 90
+    },
+    "facing=east,lit=true,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "y": 90
+    },
+    "facing=south,lit=false,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "y": 180
+    },
+    "facing=south,lit=true,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "y": 180
+    },
+    "facing=west,lit=false,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "y": 270
+    },
+    "facing=west,lit=true,part=80": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_080",
+      "y": 270
+    },
+    "facing=north,lit=false,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081"
+    },
+    "facing=north,lit=true,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081"
+    },
+    "facing=east,lit=false,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "y": 90
+    },
+    "facing=east,lit=true,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "y": 90
+    },
+    "facing=south,lit=false,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "y": 180
+    },
+    "facing=south,lit=true,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "y": 180
+    },
+    "facing=west,lit=false,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "y": 270
+    },
+    "facing=west,lit=true,part=81": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_081",
+      "y": 270
+    },
+    "facing=north,lit=false,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082"
+    },
+    "facing=north,lit=true,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082"
+    },
+    "facing=east,lit=false,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "y": 90
+    },
+    "facing=east,lit=true,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "y": 90
+    },
+    "facing=south,lit=false,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "y": 180
+    },
+    "facing=south,lit=true,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "y": 180
+    },
+    "facing=west,lit=false,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "y": 270
+    },
+    "facing=west,lit=true,part=82": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_082",
+      "y": 270
+    },
+    "facing=north,lit=false,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083"
+    },
+    "facing=north,lit=true,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083"
+    },
+    "facing=east,lit=false,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "y": 90
+    },
+    "facing=east,lit=true,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "y": 90
+    },
+    "facing=south,lit=false,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "y": 180
+    },
+    "facing=south,lit=true,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "y": 180
+    },
+    "facing=west,lit=false,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "y": 270
+    },
+    "facing=west,lit=true,part=83": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_083",
+      "y": 270
+    },
+    "facing=north,lit=false,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084"
+    },
+    "facing=north,lit=true,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084"
+    },
+    "facing=east,lit=false,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "y": 90
+    },
+    "facing=east,lit=true,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "y": 90
+    },
+    "facing=south,lit=false,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "y": 180
+    },
+    "facing=south,lit=true,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "y": 180
+    },
+    "facing=west,lit=false,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "y": 270
+    },
+    "facing=west,lit=true,part=84": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_084",
+      "y": 270
+    },
+    "facing=north,lit=false,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085"
+    },
+    "facing=north,lit=true,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085"
+    },
+    "facing=east,lit=false,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "y": 90
+    },
+    "facing=east,lit=true,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "y": 90
+    },
+    "facing=south,lit=false,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "y": 180
+    },
+    "facing=south,lit=true,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "y": 180
+    },
+    "facing=west,lit=false,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "y": 270
+    },
+    "facing=west,lit=true,part=85": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_085",
+      "y": 270
+    },
+    "facing=north,lit=false,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086"
+    },
+    "facing=north,lit=true,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086"
+    },
+    "facing=east,lit=false,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "y": 90
+    },
+    "facing=east,lit=true,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "y": 90
+    },
+    "facing=south,lit=false,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "y": 180
+    },
+    "facing=south,lit=true,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "y": 180
+    },
+    "facing=west,lit=false,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "y": 270
+    },
+    "facing=west,lit=true,part=86": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_086",
+      "y": 270
+    },
+    "facing=north,lit=false,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087"
+    },
+    "facing=north,lit=true,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087"
+    },
+    "facing=east,lit=false,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "y": 90
+    },
+    "facing=east,lit=true,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "y": 90
+    },
+    "facing=south,lit=false,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "y": 180
+    },
+    "facing=south,lit=true,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "y": 180
+    },
+    "facing=west,lit=false,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "y": 270
+    },
+    "facing=west,lit=true,part=87": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_087",
+      "y": 270
+    },
+    "facing=north,lit=false,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088"
+    },
+    "facing=north,lit=true,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088"
+    },
+    "facing=east,lit=false,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "y": 90
+    },
+    "facing=east,lit=true,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "y": 90
+    },
+    "facing=south,lit=false,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "y": 180
+    },
+    "facing=south,lit=true,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "y": 180
+    },
+    "facing=west,lit=false,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "y": 270
+    },
+    "facing=west,lit=true,part=88": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_088",
+      "y": 270
+    },
+    "facing=north,lit=false,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089"
+    },
+    "facing=north,lit=true,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089"
+    },
+    "facing=east,lit=false,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "y": 90
+    },
+    "facing=east,lit=true,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "y": 90
+    },
+    "facing=south,lit=false,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "y": 180
+    },
+    "facing=south,lit=true,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "y": 180
+    },
+    "facing=west,lit=false,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "y": 270
+    },
+    "facing=west,lit=true,part=89": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_089",
+      "y": 270
+    },
+    "facing=north,lit=false,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090"
+    },
+    "facing=north,lit=true,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090"
+    },
+    "facing=east,lit=false,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "y": 90
+    },
+    "facing=east,lit=true,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "y": 90
+    },
+    "facing=south,lit=false,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "y": 180
+    },
+    "facing=south,lit=true,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "y": 180
+    },
+    "facing=west,lit=false,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "y": 270
+    },
+    "facing=west,lit=true,part=90": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_090",
+      "y": 270
+    },
+    "facing=north,lit=false,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091"
+    },
+    "facing=north,lit=true,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091"
+    },
+    "facing=east,lit=false,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "y": 90
+    },
+    "facing=east,lit=true,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "y": 90
+    },
+    "facing=south,lit=false,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "y": 180
+    },
+    "facing=south,lit=true,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "y": 180
+    },
+    "facing=west,lit=false,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "y": 270
+    },
+    "facing=west,lit=true,part=91": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_091",
+      "y": 270
+    },
+    "facing=north,lit=false,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092"
+    },
+    "facing=north,lit=true,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092"
+    },
+    "facing=east,lit=false,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "y": 90
+    },
+    "facing=east,lit=true,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "y": 90
+    },
+    "facing=south,lit=false,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "y": 180
+    },
+    "facing=south,lit=true,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "y": 180
+    },
+    "facing=west,lit=false,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "y": 270
+    },
+    "facing=west,lit=true,part=92": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_092",
+      "y": 270
+    },
+    "facing=north,lit=false,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093"
+    },
+    "facing=north,lit=true,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093"
+    },
+    "facing=east,lit=false,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "y": 90
+    },
+    "facing=east,lit=true,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "y": 90
+    },
+    "facing=south,lit=false,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "y": 180
+    },
+    "facing=south,lit=true,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "y": 180
+    },
+    "facing=west,lit=false,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "y": 270
+    },
+    "facing=west,lit=true,part=93": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_093",
+      "y": 270
+    },
+    "facing=north,lit=false,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094"
+    },
+    "facing=north,lit=true,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094"
+    },
+    "facing=east,lit=false,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "y": 90
+    },
+    "facing=east,lit=true,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "y": 90
+    },
+    "facing=south,lit=false,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "y": 180
+    },
+    "facing=south,lit=true,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "y": 180
+    },
+    "facing=west,lit=false,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "y": 270
+    },
+    "facing=west,lit=true,part=94": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_094",
+      "y": 270
+    },
+    "facing=north,lit=false,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095"
+    },
+    "facing=north,lit=true,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095"
+    },
+    "facing=east,lit=false,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "y": 90
+    },
+    "facing=east,lit=true,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "y": 90
+    },
+    "facing=south,lit=false,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "y": 180
+    },
+    "facing=south,lit=true,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "y": 180
+    },
+    "facing=west,lit=false,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "y": 270
+    },
+    "facing=west,lit=true,part=95": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_095",
+      "y": 270
+    },
+    "facing=north,lit=false,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096"
+    },
+    "facing=north,lit=true,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096"
+    },
+    "facing=east,lit=false,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "y": 90
+    },
+    "facing=east,lit=true,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "y": 90
+    },
+    "facing=south,lit=false,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "y": 180
+    },
+    "facing=south,lit=true,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "y": 180
+    },
+    "facing=west,lit=false,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "y": 270
+    },
+    "facing=west,lit=true,part=96": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_096",
+      "y": 270
+    },
+    "facing=north,lit=false,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097"
+    },
+    "facing=north,lit=true,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097"
+    },
+    "facing=east,lit=false,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "y": 90
+    },
+    "facing=east,lit=true,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "y": 90
+    },
+    "facing=south,lit=false,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "y": 180
+    },
+    "facing=south,lit=true,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "y": 180
+    },
+    "facing=west,lit=false,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "y": 270
+    },
+    "facing=west,lit=true,part=97": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_097",
+      "y": 270
+    },
+    "facing=north,lit=false,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098"
+    },
+    "facing=north,lit=true,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098"
+    },
+    "facing=east,lit=false,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "y": 90
+    },
+    "facing=east,lit=true,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "y": 90
+    },
+    "facing=south,lit=false,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "y": 180
+    },
+    "facing=south,lit=true,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "y": 180
+    },
+    "facing=west,lit=false,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "y": 270
+    },
+    "facing=west,lit=true,part=98": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_098",
+      "y": 270
+    },
+    "facing=north,lit=false,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099"
+    },
+    "facing=north,lit=true,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099"
+    },
+    "facing=east,lit=false,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "y": 90
+    },
+    "facing=east,lit=true,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "y": 90
+    },
+    "facing=south,lit=false,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "y": 180
+    },
+    "facing=south,lit=true,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "y": 180
+    },
+    "facing=west,lit=false,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "y": 270
+    },
+    "facing=west,lit=true,part=99": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_099",
+      "y": 270
+    },
+    "facing=north,lit=false,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100"
+    },
+    "facing=north,lit=true,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100"
+    },
+    "facing=east,lit=false,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "y": 90
+    },
+    "facing=east,lit=true,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "y": 90
+    },
+    "facing=south,lit=false,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "y": 180
+    },
+    "facing=south,lit=true,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "y": 180
+    },
+    "facing=west,lit=false,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "y": 270
+    },
+    "facing=west,lit=true,part=100": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_100",
+      "y": 270
+    },
+    "facing=north,lit=false,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101"
+    },
+    "facing=north,lit=true,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101"
+    },
+    "facing=east,lit=false,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "y": 90
+    },
+    "facing=east,lit=true,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "y": 90
+    },
+    "facing=south,lit=false,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "y": 180
+    },
+    "facing=south,lit=true,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "y": 180
+    },
+    "facing=west,lit=false,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "y": 270
+    },
+    "facing=west,lit=true,part=101": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_101",
+      "y": 270
+    },
+    "facing=north,lit=false,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102"
+    },
+    "facing=north,lit=true,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102"
+    },
+    "facing=east,lit=false,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "y": 90
+    },
+    "facing=east,lit=true,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "y": 90
+    },
+    "facing=south,lit=false,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "y": 180
+    },
+    "facing=south,lit=true,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "y": 180
+    },
+    "facing=west,lit=false,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "y": 270
+    },
+    "facing=west,lit=true,part=102": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_102",
+      "y": 270
+    },
+    "facing=north,lit=false,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103"
+    },
+    "facing=north,lit=true,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103"
+    },
+    "facing=east,lit=false,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "y": 90
+    },
+    "facing=east,lit=true,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "y": 90
+    },
+    "facing=south,lit=false,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "y": 180
+    },
+    "facing=south,lit=true,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "y": 180
+    },
+    "facing=west,lit=false,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "y": 270
+    },
+    "facing=west,lit=true,part=103": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_103",
+      "y": 270
+    },
+    "facing=north,lit=false,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104"
+    },
+    "facing=north,lit=true,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104"
+    },
+    "facing=east,lit=false,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "y": 90
+    },
+    "facing=east,lit=true,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "y": 90
+    },
+    "facing=south,lit=false,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "y": 180
+    },
+    "facing=south,lit=true,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "y": 180
+    },
+    "facing=west,lit=false,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "y": 270
+    },
+    "facing=west,lit=true,part=104": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_104",
+      "y": 270
+    },
+    "facing=north,lit=false,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105"
+    },
+    "facing=north,lit=true,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105"
+    },
+    "facing=east,lit=false,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "y": 90
+    },
+    "facing=east,lit=true,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "y": 90
+    },
+    "facing=south,lit=false,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "y": 180
+    },
+    "facing=south,lit=true,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "y": 180
+    },
+    "facing=west,lit=false,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "y": 270
+    },
+    "facing=west,lit=true,part=105": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_105",
+      "y": 270
+    },
+    "facing=north,lit=false,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106"
+    },
+    "facing=north,lit=true,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106"
+    },
+    "facing=east,lit=false,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "y": 90
+    },
+    "facing=east,lit=true,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "y": 90
+    },
+    "facing=south,lit=false,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "y": 180
+    },
+    "facing=south,lit=true,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "y": 180
+    },
+    "facing=west,lit=false,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "y": 270
+    },
+    "facing=west,lit=true,part=106": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_106",
+      "y": 270
+    },
+    "facing=north,lit=false,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107"
+    },
+    "facing=north,lit=true,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107"
+    },
+    "facing=east,lit=false,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "y": 90
+    },
+    "facing=east,lit=true,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "y": 90
+    },
+    "facing=south,lit=false,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "y": 180
+    },
+    "facing=south,lit=true,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "y": 180
+    },
+    "facing=west,lit=false,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "y": 270
+    },
+    "facing=west,lit=true,part=107": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_107",
+      "y": 270
+    },
+    "facing=north,lit=false,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108"
+    },
+    "facing=north,lit=true,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108"
+    },
+    "facing=east,lit=false,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "y": 90
+    },
+    "facing=east,lit=true,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "y": 90
+    },
+    "facing=south,lit=false,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "y": 180
+    },
+    "facing=south,lit=true,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "y": 180
+    },
+    "facing=west,lit=false,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "y": 270
+    },
+    "facing=west,lit=true,part=108": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_108",
+      "y": 270
+    },
+    "facing=north,lit=false,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109"
+    },
+    "facing=north,lit=true,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109"
+    },
+    "facing=east,lit=false,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "y": 90
+    },
+    "facing=east,lit=true,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "y": 90
+    },
+    "facing=south,lit=false,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "y": 180
+    },
+    "facing=south,lit=true,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "y": 180
+    },
+    "facing=west,lit=false,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "y": 270
+    },
+    "facing=west,lit=true,part=109": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_109",
+      "y": 270
+    },
+    "facing=north,lit=false,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110"
+    },
+    "facing=north,lit=true,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110"
+    },
+    "facing=east,lit=false,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "y": 90
+    },
+    "facing=east,lit=true,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "y": 90
+    },
+    "facing=south,lit=false,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "y": 180
+    },
+    "facing=south,lit=true,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "y": 180
+    },
+    "facing=west,lit=false,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "y": 270
+    },
+    "facing=west,lit=true,part=110": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_110",
+      "y": 270
+    },
+    "facing=north,lit=false,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111"
+    },
+    "facing=north,lit=true,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111"
+    },
+    "facing=east,lit=false,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "y": 90
+    },
+    "facing=east,lit=true,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "y": 90
+    },
+    "facing=south,lit=false,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "y": 180
+    },
+    "facing=south,lit=true,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "y": 180
+    },
+    "facing=west,lit=false,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "y": 270
+    },
+    "facing=west,lit=true,part=111": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_111",
+      "y": 270
+    },
+    "facing=north,lit=false,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112"
+    },
+    "facing=north,lit=true,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112"
+    },
+    "facing=east,lit=false,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "y": 90
+    },
+    "facing=east,lit=true,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "y": 90
+    },
+    "facing=south,lit=false,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "y": 180
+    },
+    "facing=south,lit=true,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "y": 180
+    },
+    "facing=west,lit=false,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "y": 270
+    },
+    "facing=west,lit=true,part=112": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_112",
+      "y": 270
+    },
+    "facing=north,lit=false,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113"
+    },
+    "facing=north,lit=true,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113"
+    },
+    "facing=east,lit=false,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "y": 90
+    },
+    "facing=east,lit=true,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "y": 90
+    },
+    "facing=south,lit=false,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "y": 180
+    },
+    "facing=south,lit=true,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "y": 180
+    },
+    "facing=west,lit=false,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "y": 270
+    },
+    "facing=west,lit=true,part=113": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_113",
+      "y": 270
+    },
+    "facing=north,lit=false,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114"
+    },
+    "facing=north,lit=true,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114"
+    },
+    "facing=east,lit=false,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "y": 90
+    },
+    "facing=east,lit=true,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "y": 90
+    },
+    "facing=south,lit=false,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "y": 180
+    },
+    "facing=south,lit=true,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "y": 180
+    },
+    "facing=west,lit=false,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "y": 270
+    },
+    "facing=west,lit=true,part=114": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_114",
+      "y": 270
+    },
+    "facing=north,lit=false,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115"
+    },
+    "facing=north,lit=true,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115"
+    },
+    "facing=east,lit=false,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "y": 90
+    },
+    "facing=east,lit=true,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "y": 90
+    },
+    "facing=south,lit=false,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "y": 180
+    },
+    "facing=south,lit=true,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "y": 180
+    },
+    "facing=west,lit=false,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "y": 270
+    },
+    "facing=west,lit=true,part=115": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_115",
+      "y": 270
+    },
+    "facing=north,lit=false,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116"
+    },
+    "facing=north,lit=true,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116"
+    },
+    "facing=east,lit=false,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "y": 90
+    },
+    "facing=east,lit=true,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "y": 90
+    },
+    "facing=south,lit=false,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "y": 180
+    },
+    "facing=south,lit=true,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "y": 180
+    },
+    "facing=west,lit=false,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "y": 270
+    },
+    "facing=west,lit=true,part=116": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_116",
+      "y": 270
+    },
+    "facing=north,lit=false,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117"
+    },
+    "facing=north,lit=true,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117"
+    },
+    "facing=east,lit=false,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "y": 90
+    },
+    "facing=east,lit=true,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "y": 90
+    },
+    "facing=south,lit=false,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "y": 180
+    },
+    "facing=south,lit=true,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "y": 180
+    },
+    "facing=west,lit=false,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "y": 270
+    },
+    "facing=west,lit=true,part=117": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_117",
+      "y": 270
+    },
+    "facing=north,lit=false,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118"
+    },
+    "facing=north,lit=true,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118"
+    },
+    "facing=east,lit=false,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "y": 90
+    },
+    "facing=east,lit=true,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "y": 90
+    },
+    "facing=south,lit=false,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "y": 180
+    },
+    "facing=south,lit=true,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "y": 180
+    },
+    "facing=west,lit=false,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "y": 270
+    },
+    "facing=west,lit=true,part=118": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_118",
+      "y": 270
+    },
+    "facing=north,lit=false,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119"
+    },
+    "facing=north,lit=true,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119"
+    },
+    "facing=east,lit=false,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "y": 90
+    },
+    "facing=east,lit=true,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "y": 90
+    },
+    "facing=south,lit=false,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "y": 180
+    },
+    "facing=south,lit=true,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "y": 180
+    },
+    "facing=west,lit=false,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "y": 270
+    },
+    "facing=west,lit=true,part=119": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_119",
+      "y": 270
+    },
+    "facing=north,lit=false,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120"
+    },
+    "facing=north,lit=true,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120"
+    },
+    "facing=east,lit=false,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "y": 90
+    },
+    "facing=east,lit=true,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "y": 90
+    },
+    "facing=south,lit=false,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "y": 180
+    },
+    "facing=south,lit=true,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "y": 180
+    },
+    "facing=west,lit=false,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "y": 270
+    },
+    "facing=west,lit=true,part=120": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_120",
+      "y": 270
+    },
+    "facing=north,lit=false,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121"
+    },
+    "facing=north,lit=true,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121"
+    },
+    "facing=east,lit=false,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "y": 90
+    },
+    "facing=east,lit=true,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "y": 90
+    },
+    "facing=south,lit=false,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "y": 180
+    },
+    "facing=south,lit=true,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "y": 180
+    },
+    "facing=west,lit=false,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "y": 270
+    },
+    "facing=west,lit=true,part=121": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_121",
+      "y": 270
+    },
+    "facing=north,lit=false,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122"
+    },
+    "facing=north,lit=true,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122"
+    },
+    "facing=east,lit=false,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "y": 90
+    },
+    "facing=east,lit=true,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "y": 90
+    },
+    "facing=south,lit=false,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "y": 180
+    },
+    "facing=south,lit=true,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "y": 180
+    },
+    "facing=west,lit=false,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "y": 270
+    },
+    "facing=west,lit=true,part=122": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_122",
+      "y": 270
+    },
+    "facing=north,lit=false,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123"
+    },
+    "facing=north,lit=true,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123"
+    },
+    "facing=east,lit=false,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "y": 90
+    },
+    "facing=east,lit=true,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "y": 90
+    },
+    "facing=south,lit=false,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "y": 180
+    },
+    "facing=south,lit=true,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "y": 180
+    },
+    "facing=west,lit=false,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "y": 270
+    },
+    "facing=west,lit=true,part=123": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_123",
+      "y": 270
+    },
+    "facing=north,lit=false,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124"
+    },
+    "facing=north,lit=true,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124"
+    },
+    "facing=east,lit=false,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "y": 90
+    },
+    "facing=east,lit=true,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "y": 90
+    },
+    "facing=south,lit=false,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "y": 180
+    },
+    "facing=south,lit=true,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "y": 180
+    },
+    "facing=west,lit=false,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "y": 270
+    },
+    "facing=west,lit=true,part=124": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_124",
+      "y": 270
+    },
+    "facing=north,lit=false,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125"
+    },
+    "facing=north,lit=true,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125"
+    },
+    "facing=east,lit=false,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "y": 90
+    },
+    "facing=east,lit=true,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "y": 90
+    },
+    "facing=south,lit=false,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "y": 180
+    },
+    "facing=south,lit=true,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "y": 180
+    },
+    "facing=west,lit=false,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "y": 270
+    },
+    "facing=west,lit=true,part=125": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_125",
+      "y": 270
+    },
+    "facing=north,lit=false,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126"
+    },
+    "facing=north,lit=true,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126"
+    },
+    "facing=east,lit=false,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "y": 90
+    },
+    "facing=east,lit=true,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "y": 90
+    },
+    "facing=south,lit=false,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "y": 180
+    },
+    "facing=south,lit=true,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "y": 180
+    },
+    "facing=west,lit=false,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "y": 270
+    },
+    "facing=west,lit=true,part=126": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_126",
+      "y": 270
+    },
+    "facing=north,lit=false,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127"
+    },
+    "facing=north,lit=true,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127"
+    },
+    "facing=east,lit=false,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "y": 90
+    },
+    "facing=east,lit=true,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "y": 90
+    },
+    "facing=south,lit=false,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "y": 180
+    },
+    "facing=south,lit=true,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "y": 180
+    },
+    "facing=west,lit=false,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "y": 270
+    },
+    "facing=west,lit=true,part=127": {
+      "model": "buildcraftpetroleum:block/atmospheric_distiller/part_127",
+      "y": 270
+    }
+  }
+}

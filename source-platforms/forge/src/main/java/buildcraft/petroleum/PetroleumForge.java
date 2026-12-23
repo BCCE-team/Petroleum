@@ -8,6 +8,8 @@ public final class PetroleumForge {
     public PetroleumForge() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         ForgeBitumen.register(bus);
+        ForgeDistiller.register(bus);
+        DistillerHoldNetwork.register();
         ForgeAsphalt.register(bus);
         ForgePlastic.register(bus);
         ForgeBundles.register(bus);

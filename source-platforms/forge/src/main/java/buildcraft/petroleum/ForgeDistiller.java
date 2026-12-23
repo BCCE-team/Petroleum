@@ -1,0 +1,38 @@
+package buildcraft.petroleum;
+
+import net.minecraft.world.InteractionResult;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+
+final class ForgeDistiller {
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Petroleum.ID);
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS=DeferredRegister.create(ForgeRegistries.MENU_TYPES,Petroleum.ID);
+    private static final String NAME = "atmospheric_distiller_part";
+
+    private ForgeDistiller() {}
+
+    static void register(IEventBus modBus) {
+        var block = BLOCKS.register(NAME, () -> new AtmosphericDistillerBlock(ForgeDistillerProperties.create()));
+        BLOCKS.register(modBus);
+        var menu=MENUS.register("atmospheric_distiller",DistillerMenu::createType);DistillerMenu.bind(menu);MENUS.register(modBus);
+        ForgeDistillerPorts.register(modBus, block);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, ForgeDistiller::rightClickBlock);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (BlockEvent.BreakEvent event) -> {
+            if (MultiblockIntegrity.isProtected(event.getState())) event.setCanceled(true);
+        });
+    }
+
+    private static void rightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        var result = DistillerConstruction.use(event.getLevel(), event.getEntity(), event.getPos(), event.getHand(), event.getFace());
+        if (result != InteractionResult.PASS) {
+            event.setCancellationResult(result);
+            event.setCanceled(true);
+        }
+    }
+}

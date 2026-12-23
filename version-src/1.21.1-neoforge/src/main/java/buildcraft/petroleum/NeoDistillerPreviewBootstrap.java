@@ -1,0 +1,15 @@
+package buildcraft.petroleum;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
+@EventBusSubscriber(modid = Petroleum.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class NeoDistillerPreviewBootstrap {
+    private NeoDistillerPreviewBootstrap() {}
+    @SubscribeEvent public static void setup(FMLClientSetupEvent event) { event.enqueueWork(NeoDistillerPreview::register); }
+    @SubscribeEvent public static void registerScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){
+        buildcraft.lib.platform.client.PlatformClientRegistration.screens(event).register(DistillerMenu.type(),DistillerScreen::new);
+    }
+}

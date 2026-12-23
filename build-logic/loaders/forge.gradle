@@ -12,8 +12,8 @@ minecraft {
                 buildcraftpetroleum { source sourceSets.main }
             }
         }
-        client {}
-        server { args '--nogui' }
+        client { args '--mixin.config', 'buildcraftpetroleum.distiller.mixins.json', '--mixin.config', 'buildcraftpetroleum.integrity.mixins.json' }
+        server { args '--nogui', '--mixin.config', 'buildcraftpetroleum.integrity.mixins.json' }
     }
 }
 if (pet.localJar) {
@@ -28,5 +28,8 @@ dependencies {
         runtimeOnly fg.deobf(bcceModule)
     }
 }
-tasks.named('jar') { finalizedBy 'reobfJar' }
+tasks.named('jar') {
+    manifest.attributes('MixinConfigs': 'buildcraftpetroleum.distiller.mixins.json,buildcraftpetroleum.integrity.mixins.json')
+    finalizedBy 'reobfJar'
+}
 collectPetroleum('jar')

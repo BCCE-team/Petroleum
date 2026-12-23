@@ -1,0 +1,102 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "atlas": "buildcraftpetroleum:block/atmospheric_distiller_atlas",
+    "particle": "buildcraftpetroleum:block/atmospheric_distiller_particle"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        1.0,
+        2.0,
+        16.0
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            9.5,
+            2.5,
+            9.515625,
+            2.53125
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            7.484375,
+            3.25,
+            7.6875,
+            3.28125
+          ],
+          "texture": "#atlas"
+        },
+        "up": {
+          "uv": [
+            9.046875,
+            0.25,
+            9.0625,
+            0.453125
+          ],
+          "texture": "#atlas"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "to": [
+        2.0,
+        1.0,
+        16.0
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "uv": [
+            3.25,
+            2.5,
+            3.28125,
+            2.515625
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            3.25,
+            5.71875,
+            3.265625
+          ],
+          "texture": "#atlas"
+        },
+        "up": {
+          "uv": [
+            6.5625,
+            0.25,
+            6.59375,
+            0.46875
+          ],
+          "texture": "#atlas"
+        },
+        "down": {
+          "uv": [
+            6.5625,
+            0.5,
+            6.59375,
+            0.71875
+          ],
+          "texture": "#atlas"
+        }
+      }
+    }
+  ]
+}

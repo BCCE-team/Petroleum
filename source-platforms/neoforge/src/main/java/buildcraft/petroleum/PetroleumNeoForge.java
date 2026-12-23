@@ -11,6 +11,9 @@ public final class PetroleumNeoForge {
         modBus.addListener(NeoBagNetwork::register);
         NeoBundles.registerContents(modBus);
         NeoBitumen.register(modBus);
+        NeoDistiller.register(modBus);
+        modBus.addListener(DistillerHoldNetwork::register);
+        DistillerHoldNetwork.registerTicks();
         NeoPetroleumTab.register(modBus,
                 Stream.of(NeoAsphalt.register(modBus), NeoPlastic.register(modBus), NeoBundles.register(modBus))
                         .flatMap(java.util.Collection::stream).toList());

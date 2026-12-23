@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "buildcraft.petroleum.mixin",
+  "client": ["DistillerGhostRegionMixin"],
+  "injectors": {"defaultRequire": 0}
+}

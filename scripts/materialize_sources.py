@@ -129,6 +129,21 @@ def materialize(name, output):
         file = resources / path
         if file.is_file():
             file.write_text(TOKEN.sub(lambda match: variables_[match[1]], file.read_text(encoding="utf-8")), encoding="utf-8")
+    # Register the distiller preview and common multiblock guard independently of bundle configuration.
+    distiller_mixin = "buildcraftpetroleum.distiller.mixins.json"
+    integrity_mixin = "buildcraftpetroleum.integrity.mixins.json"
+    loader = row["source.platform"]
+    if loader == "fabric":
+        file = resources / "fabric.mod.json"
+        meta = json.loads(file.read_text(encoding="utf-8"))
+        meta["entrypoints"]["client"].append("buildcraft.petroleum.DistillerPreviewEntrypoint")
+        meta.setdefault("mixins", []).extend([distiller_mixin, integrity_mixin])
+        file.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    elif loader == "neoforge":
+        file = resources / "META-INF/neoforge.mods.toml"
+        with file.open("a", encoding="utf-8") as stream:
+            for config in (distiller_mixin, integrity_mixin):
+                stream.write('\n[[mixins]]\nconfig="' + config + '"\n')
     # Keep one resource descriptor even on modern targets with fractional formats.
     fmt = json.loads(row["pack.resource_format"])
     pack = {"description": row["mod.name"] + " resources", "pack_format": fmt}
