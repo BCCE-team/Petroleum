@@ -113,6 +113,26 @@ def indexed_tile(chunks):
     return pixels
 
 
+def pane_item_texture(original):
+    """Expand the indexed block palette losslessly to an independent RGBA item sprite.
+
+    On separate-atlas versions this guarantees the generated pane uses the item
+    atlas rather than the block-model render layer. Do not edit the world sprite.
+    """
+    chunks = {}
+    for kind, content in png_chunks(original):
+        chunks[kind] = chunks.get(kind, b"") + content
+    palette = chunks[b"PLTE"]
+    alpha = chunks.get(b"tRNS", b"")
+    rgba = [palette[i:i + 3] + bytes([alpha[i // 3] if i // 3 < len(alpha) else 255])
+            for i in range(0, len(palette), 3)]
+    rows = indexed_tile(chunks)
+    scanlines = b"".join(b"\0" + b"".join(rgba[index] for index in row) for row in rows)
+    header = struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0)
+    return (original[:8] + png_chunk(b"IHDR", header)
+            + png_chunk(b"IDAT", zlib.compress(scanlines)) + png_chunk(b"IEND", b""))
+
+
 def glass_edge_tiles(original, corrugated):
     chunks = {}
     for kind, content in png_chunks(original):
@@ -352,8 +372,21 @@ def generate(resources: Path, row):
         else:
             state = pane_states(base, block, sprite, block_model)
         write(assets / "blockstates" / f"{block}.json", state)
-        item = ({"parent": "minecraft:item/generated", "textures": {"layer0": ref(base)}} if shape == "_pane" else
-                {"parent": ref(block)})
+        if shape == "_pane":
+            # The inventory/hand icon is a separate item model, so it must also
+            # declare the translucent render group and must not sample the block atlas
+            # on versions where the item and block atlases are separate.
+            item_textures = assets / "textures/item"
+            item_textures.mkdir(parents=True, exist_ok=True)
+            (item_textures / f"{block}.png").write_bytes(pane_item_texture((textures / f"{base}.png").read_bytes()))
+            item_sprite = f"{NAMESPACE}:item/{block}"
+            if family == "26.X":
+                item_sprite = {"force_translucent": True, "sprite": item_sprite}
+            item = {"parent": "minecraft:item/generated", "textures": {"layer0": item_sprite}}
+            if family != "26.X" and row["source.platform"] != "fabric":
+                item["render_type"] = "minecraft:translucent"
+        else:
+            item = {"parent": ref(block)}
         write(assets / "models/item" / f"{block}.json", item)
         if not old and row["deps.minecraft"] != "1.21.1":
             item_model = f"{NAMESPACE}:item/{block}" if shape == "_pane" else ref(block)
@@ -364,6 +397,18 @@ def generate(resources: Path, row):
             tags[tag].append(f"{NAMESPACE}:{block}")
         if material == "obsidian_plastic":
             tags["needs_diamond_tool"].append(f"{NAMESPACE}:{block}")
+
+    if row["source.platform"] == "fabric" and (old or row["deps.minecraft"] == "1.21.1"):
+        config_name = "buildcraftpetroleum.pane_item.mixins.json"
+        write(resources / config_name, {
+            "required": True, "minVersion": "0.8", "package": "buildcraft.petroleum.mixin",
+            "compatibilityLevel": f"JAVA_{row['java.version']}",
+            "client": ["PaneItemRenderTypeMixin"], "injectors": {"defaultRequire": 1},
+        })
+        descriptor = resources / "fabric.mod.json"
+        metadata = json.loads(descriptor.read_text(encoding="utf-8"))
+        metadata.setdefault("mixins", []).append(config_name)
+        write(descriptor, metadata)
 
     for tag, values in tags.items():
         tag_path = resources / "data/minecraft/tags" / ("blocks" if old else "block") / f"{tag}.json"
