@@ -316,5 +316,8 @@
   "block.buildcraftpetroleum.bitumen_heat_1": "Bitumen (§6Hot§r)",
   "fluid.buildcraftpetroleum.bitumen_heat_1": "Bitumen (§6Hot§r)",
   "fluid_type.buildcraftpetroleum.bitumen_heat_1": "Bitumen (§6Hot§r)",
-  "item.buildcraftpetroleum.bitumen_heat_1_bucket": "Bitumen (§6Hot§r) Bucket"
+  "item.buildcraftpetroleum.bitumen_heat_1_bucket": "Bitumen (§6Hot§r) Bucket",
+  "tooltip.buildcraftpetroleum.bag.empty": "Empty",
+  "tooltip.buildcraftpetroleum.bag.full": "Full",
+  "tooltip.buildcraftpetroleum.bag.empty.description": "Can hold a mixed stack of items"
 }

@@ -7,6 +7,8 @@ import net.fabricmc.api.ModInitializer;
 public final class PetroleumFabric implements ModInitializer {
     @Override
     public void onInitialize() {
+        FabricBagContents.register();
+        FabricBagNetwork.register();
         FabricBitumen.register();
         FabricPetroleumTab.register(Stream.of(FabricAsphalt.register(), FabricPlastic.register(), FabricBundles.register())
                 .flatMap(java.util.Collection::stream).toList());

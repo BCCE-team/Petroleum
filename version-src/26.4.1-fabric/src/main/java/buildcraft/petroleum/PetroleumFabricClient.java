@@ -8,6 +8,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 public final class PetroleumFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        FabricBagClient.register();
         var model = new FluidModel.Unbaked(
                 new Material(FabricBitumenPlatform.id(Bitumen.STILL_SPRITE)),
                 new Material(FabricBitumenPlatform.id(Bitumen.FLOW_SPRITE)), null, null);

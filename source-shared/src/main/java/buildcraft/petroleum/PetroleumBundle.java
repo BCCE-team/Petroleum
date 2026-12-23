@@ -5,11 +5,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
 
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
@@ -17,7 +21,7 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.apache.commons.lang3.math.Fraction;
+import net.minecraft.world.level.Level;
 
 final class PetroleumBundle extends PetroleumBundleBase {
     enum Tier {
@@ -39,85 +43,120 @@ final class PetroleumBundle extends PetroleumBundleBase {
         }
     }
 
-    private final Fraction limit;
+    static final int USE_DURATION = 200;
+    private static final int BAR_COLOR = 0xFF7087FF;
+    private static final int FULL_BAR_COLOR = 0xFFFF5454;
     private final int capacity;
+    private final String visualId;
 
     private PetroleumBundle(Tier tier, Item.Properties properties) {
-        super(BundleStorage.configure(tier.fireResistant ? properties.stacksTo(1).fireResistant() : properties.stacksTo(1)));
-        capacity = tier.capacity;
-        limit = Fraction.getFraction(capacity, 64);
+        super(tier.fireResistant ? properties.stacksTo(1).fireResistant() : properties.stacksTo(1));
+        this.capacity = tier.capacity;
+        this.visualId = tier.id;
     }
 
-    Component fullnessText(ItemStack bundle) {
-        int weight = scaleWeight(BundleStorage.weight(bundle), 64);
-        return Component.translatable("item.minecraft.bundle.fullness", weight, capacity);
+    String visualId() { return visualId; }
+
+    @Override
+    public boolean isBarVisible(ItemStack bundle) {
+        return !BundleStorage.isEmpty(bundle);
     }
 
-    static int scaledFullness(ItemStack bundle, int scale) {
-        var item = (PetroleumBundle)bundle.getItem();
-        Fraction weight = BundleStorage.weight(bundle);
-        return weight.compareTo(item.limit) >= 0 ? scale : scaleWeight(weight.divideBy(item.limit), scale);
-    }
-
-    private static int scaleWeight(Fraction weight, int scale) {
-        return (int)((long)weight.getNumerator() * scale / weight.getDenominator());
+    @Override
+    public int getBarColor(ItemStack bundle) {
+        return getBarWidth(bundle) == 13 ? FULL_BAR_COLOR : BAR_COLOR;
     }
 
     @Override
     public int getBarWidth(ItemStack bundle) {
-        return 1 + scaledFullness(bundle, 12);
+        return 1 + weight(BundleStorage.read(bundle)).scaled(capacity, 12);
     }
 
     @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack bundle) {
-        return super.getTooltipImage(bundle).map(tooltip -> BundleStorage.forTooltip(tooltip, limit));
+        var items = BundleStorage.read(bundle);
+        var weight = weight(items);
+        int selected = BagSelection.get(bundle);
+        return Optional.of(new BagTooltip(items, weight.wholeUnits(), capacity,
+                weight.scaled(capacity, BagTooltip.PROGRESS_WIDTH),
+                selected < BagTooltip.shownItems(items.size()) ? selected : -1));
     }
 
     @Override
     public boolean overrideStackedOnOther(ItemStack bundle, Slot slot, ClickAction action, Player player) {
         ItemStack other = slot.getItem();
         if (other.isEmpty() && action == ClickAction.SECONDARY) {
-            return extract(bundle, player, stack -> slot.safeInsert(stack));
+            extract(bundle, player, slot::safeInsert);
+            synchronize(player);
+            return true;
         }
-        if (other.isEmpty() || action != insertAction()) return false;
-        int count = insertable(bundle, other);
+        if (other.isEmpty() || action != ClickAction.PRIMARY) return false;
+        var contents = BundleStorage.read(bundle);
+        int count = insertable(contents, other);
         if (count > 0) {
             ItemStack taken = slot.safeTake(other.getCount(), count, player);
             if (!taken.isEmpty()) {
-                insert(bundle, taken, taken.getCount(), player);
+                insert(bundle, contents, taken, taken.getCount(), player);
                 synchronize(player);
+                return true;
             }
         }
+        BundleStorage.playInsertFail(player);
+        synchronize(player);
         return true;
     }
 
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack bundle, ItemStack other, Slot slot, ClickAction action,
                                             Player player, SlotAccess cursor) {
-        if (other.isEmpty() && action == ClickAction.SECONDARY && slot.allowModification(player)) {
-            return extract(bundle, player, stack -> cursor.set(stack) ? ItemStack.EMPTY : stack);
-        }
-        if (other.isEmpty()) return super.overrideOtherStackedOnMe(bundle, other, slot, action, player, cursor);
-        if (action != insertAction() || !slot.allowModification(player)) return false;
-        int count = insertable(bundle, other);
-        if (count > 0) {
-            insert(bundle, other, count, player);
-            other.shrink(count);
+        if (other.isEmpty() && action == ClickAction.SECONDARY) {
+            if (slot.allowModification(player) && extract(bundle, player, stack -> cursor.set(stack) ? ItemStack.EMPTY : stack)) {
+                slot.setChanged();
+            }
             synchronize(player);
+            return true;
         }
+        if (other.isEmpty() || action != ClickAction.PRIMARY) {
+            BagSelection.clear(player, bundle);
+            return false;
+        }
+        var contents = BundleStorage.read(bundle);
+        int count = slot.allowModification(player) ? insertable(contents, other) : 0;
+        if (count > 0) {
+            insert(bundle, contents, other, count, player);
+            other.shrink(count);
+            slot.setChanged();
+        } else {
+            BundleStorage.playInsertFail(player);
+        }
+        synchronize(player);
         return true;
     }
 
-    private int insertable(ItemStack bundle, ItemStack other) {
-        if (!other.getItem().canFitInsideContainerItems() || other.getItem() instanceof BundleItem) return 0;
-        Fraction remaining = limit.subtract(BundleStorage.weight(bundle));
-        Fraction unit = BundleStorage.unitWeight(other);
-        if (remaining.compareTo(Fraction.ZERO) <= 0 || unit.compareTo(Fraction.ZERO) <= 0) return 0;
-        return Math.min(other.getCount(), remaining.divideBy(unit).intValue());
+    private int insertable(List<ItemStack> contents, ItemStack other) {
+        Item item = other.getItem();
+        if (!item.canFitInsideContainerItems() || item instanceof BundleItem || item instanceof PetroleumBundle) return 0;
+        return weight(contents).fitting(capacity, weightStackSize(other), other.getCount());
     }
 
-    private static void insert(ItemStack bundle, ItemStack other, int count, Player player) {
-        List<ItemStack> contents = BundleStorage.read(bundle);
+    private static int weightStackSize(ItemStack stack) {
+        return BundleStorage.hasBees(stack) ? 1 : Math.max(1, stack.getMaxStackSize());
+    }
+
+    private static BagWeight weight(List<ItemStack> contents) {
+        var result = new BagWeight();
+        for (ItemStack item : contents) result.add(item.getCount(), weightStackSize(item));
+        return result;
+    }
+
+    private static void insert(ItemStack bundle, List<ItemStack> contents, ItemStack other, int count, Player player) {
+        insertItems(contents, other, count);
+        BundleStorage.write(bundle, contents);
+        BagSelection.clear(player, bundle);
+        play(player, SoundEvents.BUNDLE_INSERT);
+    }
+
+    private static void insertItems(List<ItemStack> contents, ItemStack other, int count) {
         List<ItemStack> moved = new ArrayList<>();
         for (var it = contents.iterator(); it.hasNext() && count > 0;) {
             ItemStack entry = it.next();
@@ -137,31 +176,59 @@ final class PetroleumBundle extends PetroleumBundleBase {
             count -= transfer;
         }
         contents.addAll(0, moved);
-        BundleStorage.write(bundle, contents);
-        play(player, SoundEvents.BUNDLE_INSERT);
     }
 
     private boolean extract(ItemStack bundle, Player player, UnaryOperator<ItemStack> transfer) {
         List<ItemStack> contents = BundleStorage.read(bundle);
-        if (contents.isEmpty()) return true;
-        int index = Math.max(0, Math.min(selectedIndex(bundle), contents.size() - 1));
-        ItemStack entry = contents.get(index);
+        if (contents.isEmpty()) return false;
+        int selected = BagSelection.get(player, bundle, contents);
+        int index = selected >= 0 && selected < contents.size() ? selected : 0;
+        ItemStack entry = contents.remove(index);
         int count = entry.getCount();
         ItemStack remainder = transfer.apply(entry);
-        if (remainder.getCount() == count) return true;
-        if (remainder.isEmpty()) contents.remove(index);
-        else contents.set(index, remainder);
+        // Vanilla removes the chosen entry, resets selection and reinserts any
+        // part rejected by the destination at the front of the bundle.
+        if (!remainder.isEmpty()) insertItems(contents, remainder, remainder.getCount());
         BundleStorage.write(bundle, contents);
+        BagSelection.clear(player, bundle);
+        if (remainder.isEmpty()) play(player, SoundEvents.BUNDLE_REMOVE_ONE);
+        return remainder.getCount() != count;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity user, ItemStack bundle, int remaining) {
+        int elapsed = USE_DURATION - remaining;
+        if (elapsed != 0 && (elapsed <= 10 || elapsed % 2 != 0)) return;
+        if (!(level instanceof ServerLevel server) || !(user instanceof ServerPlayer player)) return;
+        var contents = BundleStorage.read(bundle);
+        if (contents.isEmpty()) return;
+        int selected = BagSelection.get(player, bundle, contents);
+        int index = selected >= 0 && selected < contents.size() ? selected : 0;
+        ItemStack first = contents.get(index);
+        if (!BundleDrop.drop(player, first)) return;
+        contents.remove(index);
         play(player, SoundEvents.BUNDLE_REMOVE_ONE);
+        BundleStorage.write(bundle, contents);
+        BagSelection.clear(player, bundle);
+        level.playSound(null, player.blockPosition(), SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.PLAYERS, 0.8F,
+                0.8F + player.getRandom().nextFloat() * 0.4F);
+        player.awardStat(Stats.ITEM_USED.get(this));
         synchronize(player);
-        return true;
+    }
+
+    @Override
+    public void onDestroyed(ItemEntity entity) {
+        var bundle = entity.getItem();
+        var contents = BundleStorage.read(bundle);
+        BundleStorage.write(bundle, List.of());
+        BundleStorage.spill(entity, contents);
     }
 
     private static void synchronize(Player player) {
         if (player instanceof ServerPlayer) player.containerMenu.broadcastChanges();
     }
 
-    private static void play(Player player, SoundEvent sound) {
+    static void play(Player player, SoundEvent sound) {
         player.playSound(sound, 0.8F, 0.8F + player.getRandom().nextFloat() * 0.4F);
     }
 }

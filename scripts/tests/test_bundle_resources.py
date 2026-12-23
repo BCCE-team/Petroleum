@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bundle_resources import BUNDLES, BUNDLE_TAG, NAMESPACE, TOOLTIP_MIXINS, generate
+from bundle_resources import BUNDLES, NAMESPACE, SCREEN_MIXINS, generate
 from materialize_sources import ROOT, registry
 
 
@@ -35,43 +35,49 @@ class BundleResourcesTest(unittest.TestCase):
                 generate(resources, row)
                 assets = resources / "assets" / NAMESPACE
                 modern = row["source.family"] != "old" and row["deps.minecraft"] != "1.21.1"
-                bundle_tag = resources / BUNDLE_TAG
-                if modern:
-                    tag = self.read(bundle_tag)
-                    self.assertEqual(tag["values"], [f"{NAMESPACE}:{name}" for name in BUNDLES])
-                    self.assertFalse(tag.get("replace", False))
+                self.assertFalse((resources / "data/minecraft/tags/item/bundles.json").exists())
+                screen_config = resources / SCREEN_MIXINS
+                expected_mixins = (["BagScreenAccessor"] if row["source.platform"] == "fabric" else []) + (["BagSelectedModelMixin"] if modern else [])
+                if expected_mixins:
+                    self.assertEqual(self.read(screen_config)["client"], expected_mixins)
                 else:
-                    self.assertFalse(bundle_tag.exists())
-                tooltip_config = resources / TOOLTIP_MIXINS
-                if row["source.family"] == "old":
-                    self.assertFalse(tooltip_config.exists())
-                else:
-                    self.assertEqual(self.read(tooltip_config)["client"], ["BagTooltipWeightMixin"])
+                    self.assertFalse(screen_config.exists())
                 for name in BUNDLES:
                     model_root = assets / "models/item"
                     closed = self.read(model_root / f"{name}.json")
-                    self.assertEqual(closed, {"parent": "minecraft:item/generated",
-                                              "textures": {"layer0": f"{NAMESPACE}:item/{name}"}})
-                    self.assertFalse((model_root / f"{name}_filled.json").exists())
+                    expected_closed = {"parent": "minecraft:item/generated",
+                                       "textures": {"layer0": f"{NAMESPACE}:item/{name}"}}
+                    if not modern:
+                        expected_closed["overrides"] = [{"predicate": {f"{NAMESPACE}:bag_open": 1.0},
+                                                          "model": f"{NAMESPACE}:item/{name}_open_back"}]
+                    self.assertEqual(closed, expected_closed)
+                    for side in ("back", "front"):
+                        opened = self.read(model_root / f"{name}_open_{side}.json")
+                        self.assertEqual(opened["textures"]["layer0"], f"{NAMESPACE}:item/{name}_open_{side}")
                     definition = assets / f"items/{name}.json"
                     if modern:
-                        display = self.read(definition)["model"]
-                        self.assertEqual(display["property"], "minecraft:display_context")
-                        self.assertEqual(display["cases"][0]["when"], "gui")
-                        gui = display["cases"][0]["model"]
-                        self.assertEqual(gui["property"], "minecraft:bundle/has_selected_item")
-                        closed_model = {"type": "minecraft:model", "model": f"{NAMESPACE}:item/{name}"}
-                        self.assertEqual(gui["on_false"], closed_model)
-                        self.assertEqual(display["fallback"], closed_model)
-                        layers = gui["on_true"]["models"]
-                        self.assertEqual(layers[1]["type"], "minecraft:bundle/selected_item")
-                        for index, position in ((0, "back"), (2, "front")):
-                            layer = f"{name}_open_{position}"
-                            self.assertEqual(layers[index]["model"], f"{NAMESPACE}:item/{layer}")
-                            self.assertEqual(self.read(model_root / f"{layer}.json")["parent"],
-                                             f"minecraft:item/template_bundle_open_{position}")
+                        model = self.read(definition)["model"]
+                        self.assertEqual(model["property"], "minecraft:display_context")
+                        self.assertEqual(model["fallback"]["model"], f"{NAMESPACE}:item/{name}")
+                        gui = model["cases"][0]
+                        self.assertEqual(gui["when"], "gui")
+                        self.assertEqual(gui["model"]["property"], "minecraft:bundle/has_selected_item")
+                        self.assertEqual(gui["model"]["on_true"]["models"], [
+                            {"type": "minecraft:model", "model": f"{NAMESPACE}:item/{name}_open_back"},
+                            {"type": "minecraft:bundle/selected_item"},
+                            {"type": "minecraft:model", "model": f"{NAMESPACE}:item/{name}_open_front"}])
                     else:
                         self.assertFalse(definition.exists())
+
+    def test_tooltip_backport_textures(self):
+        path = ROOT / "source-shared/src/main/resources/assets" / NAMESPACE / "textures/gui/bag"
+        for name, dimensions in {
+            "slot_background": (24, 24), "slot_highlight_back": (24, 24), "slot_highlight_front": (24, 24),
+            "bundle_progressbar_border": (96, 13),
+            "bundle_progressbar_fill": (94, 13), "bundle_progressbar_full": (94, 13)
+        }.items():
+            self.assertEqual(struct.unpack_from(">IIBB", (path / f"{name}.png").read_bytes(), 16),
+                             (*dimensions, 8, 6))
 
     @staticmethod
     def read(path):

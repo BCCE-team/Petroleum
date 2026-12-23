@@ -28,7 +28,7 @@ class AsphaltSurfaceRegistrationTest(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("javac") and shutil.which("java"), "requires a JDK")
 class AsphaltSurfaceSpeedTest(unittest.TestCase):
-    def test_sustained_walk_and_sprint_are_thirty_percent_faster(self):
+    def test_sustained_walk_and_sprint_are_sixty_percent_faster(self):
         src = Path(__file__).resolve().parents[2] / "source-shared/src/main/java/buildcraft/petroleum"
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
@@ -51,11 +51,11 @@ public final class SurfaceSpeedChecks {
     public static void main(String[] args) {
         float stone = new Block(new Block.Properties()).getSpeedFactor();
         float smooth = new AsphaltSurface(new Block.Properties()).getSpeedFactor();
-        if (stone != 1.0F || !(smooth > 1.0F && smooth < 1.30F))
+        if (stone != 1.0F || !(smooth > 1.0F && smooth < 1.60F))
             throw new AssertionError(stone + " / " + smooth);
         for (double input : new double[]{0.098D, 0.1274D}) {
             double ratio = distance(input, smooth) / distance(input, stone);
-            if (Math.abs(ratio - 1.30D) > 0.00001D)
+            if (Math.abs(ratio - 1.60D) > 0.00001D)
                 throw new AssertionError(ratio);
         }
     }

@@ -6,21 +6,17 @@ import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.BundleItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
-import org.apache.commons.lang3.math.Fraction;
+import net.minecraft.world.item.ItemUtils;
 
 final class BundleStorage {
-    static Item.Properties configure(Item.Properties properties) {
-        return properties;
-    }
-
-    static TooltipComponent forTooltip(TooltipComponent tooltip, Fraction limit) {
-        return tooltip;
+    static boolean isEmpty(ItemStack bag) {
+        var tag = bag.getTag();
+        return tag == null || tag.getList("Items", Tag.TAG_COMPOUND).isEmpty();
     }
 
     static List<ItemStack> read(ItemStack bundle) {
@@ -50,15 +46,17 @@ final class BundleStorage {
         return ItemStack.isSameItemSameTags(first, second);
     }
 
-    static Fraction weight(ItemStack bundle) {
-        return Fraction.getFraction(Math.round(BundleItem.getFullnessDisplay(bundle) * 64), 64);
+    static void spill(ItemEntity entity, List<ItemStack> items) {
+        ItemUtils.onContainerDestroyed(entity, items.stream());
     }
 
-    static Fraction unitWeight(ItemStack item) {
+    static void playInsertFail(Player player) {}
+
+    static boolean hasBees(ItemStack item) {
         if (item.is(Items.BEE_NEST) || item.is(Items.BEEHIVE)) {
             CompoundTag tag = BlockItem.getBlockEntityData(item);
-            if (tag != null && !tag.getList("Bees", Tag.TAG_COMPOUND).isEmpty()) return Fraction.ONE;
+            return tag != null && !tag.getList("Bees", Tag.TAG_COMPOUND).isEmpty();
         }
-        return Fraction.getFraction(64 / item.getMaxStackSize(), 64);
+        return false;
     }
 }

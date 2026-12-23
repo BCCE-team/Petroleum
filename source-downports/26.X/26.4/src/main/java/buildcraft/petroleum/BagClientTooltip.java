@@ -1,0 +1,52 @@
+package buildcraft.petroleum;
+
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
+import net.minecraft.core.component.DataComponents;
+import java.util.List;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.FormattedCharSequence;
+
+final class BagClientTooltip implements ClientTooltipComponent {
+    private final BagTooltip data;
+    BagClientTooltip(BagTooltip data) { this.data = data; }
+
+    @Override public int getHeight(Font font) { return BagTooltipLayout.height(data, font); }
+    @Override public boolean showTooltipWithItemInHand() { return true; }
+    @Override public int getWidth(Font font) { return BagTooltipLayout.width(data, font); }
+
+    @Override
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
+        BagTooltipLayout.draw(data, font, x, y, width, new BagTooltipLayout.Canvas() {
+            @Override
+            public void sprite(String name, int left, int top, int w, int h) {
+                graphics.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("container/bundle/" + name), left, top, w, h);
+            }
+
+            @Override public void item(ItemStack stack, int itemX, int itemY) {
+                graphics.fakeItem(stack, itemX, itemY);
+                graphics.itemDecorations(font, stack, itemX, itemY);
+            }
+
+            @Override public void text(Component text, int textX, int textY, int color) {
+                graphics.text(font, text, textX, textY, color);
+            }
+
+            @Override public void line(FormattedCharSequence text, int textX, int textY, int color) { graphics.text(font, text, textX, textY, color); }
+            @Override public void selectedName(ItemStack stack, int centerX, int gridY, int gridBottom) {
+                var label = BagTooltipLayout.clampName(font, stack.getStyledHoverName(), graphics.guiWidth());
+                int nameWidth = font.width(label);
+                int desiredX = BagTooltipLayout.nameX(centerX, nameWidth, graphics.guiWidth());
+                int desiredY = BagTooltipLayout.nameY(gridY, gridBottom, graphics.guiHeight(), font.lineHeight);
+                graphics.tooltip(font, List.of(ClientTooltipComponent.create(label.getVisualOrderText())),
+                        desiredX - 12, desiredY + 12, DefaultTooltipPositioner.INSTANCE,
+                        stack.get(DataComponents.TOOLTIP_STYLE), 0);
+            }
+        });
+    }
+}

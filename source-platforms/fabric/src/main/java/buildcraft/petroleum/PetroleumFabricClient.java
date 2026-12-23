@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 public final class PetroleumFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        FabricBagClient.register();
         PlasticBlocks.forEachTransparent(block -> BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.TRANSLUCENT));
         var handler = new SimpleFluidRenderHandler(
                 FabricBitumenPlatform.id(Bitumen.STILL_SPRITE),

@@ -28,12 +28,14 @@ def validate():
             require(row["build.generation"] in generations, name, "unknown generation")
             require(name == row["deps.minecraft"] + "-" + loader, name, "target mismatches Minecraft/loader")
             require((ROOT / "builds" / row["build.generation"] / f"build.{loader}.gradle").is_file(), name, "no loader shim")
-            require(row.get("source.downport") == ("26.4" if name.startswith("26.4-") else None), name, "incorrect downport")
+            expected_downport = {"1.21.1": "1.21.1", "26.4": "26.4", "26.4.1": "26.4"}.get(row["deps.minecraft"])
+            require(row.get("source.downport") == expected_downport, name, "incorrect downport")
             effective = materialize(name, Path(tmp) / name)
             src = effective / "src/main"
             res = src / "resources"
             require((src / "java/buildcraft/petroleum/Petroleum.java").is_file(), name, "common bootstrap missing")
-            platforms = {p.stem for p in (src / "java/buildcraft/petroleum").glob("Petroleum*.java")} - {"Petroleum"}
+            platforms = {p.stem for p in (src / "java/buildcraft/petroleum").glob("Petroleum*.java")
+                         if p.stem.startswith(("PetroleumForge", "PetroleumFabric", "PetroleumNeoForge"))}
             expected = {
                 "fabric": {"PetroleumFabric", "PetroleumFabricClient"},
                 "forge": {"PetroleumForge"},

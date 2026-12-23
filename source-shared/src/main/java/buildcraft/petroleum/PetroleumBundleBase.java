@@ -1,29 +1,32 @@
 package buildcraft.petroleum;
 
-import net.minecraft.util.ARGB;
-import net.minecraft.world.inventory.ClickAction;
-import net.minecraft.world.item.BundleItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.level.Level;
 
-abstract class PetroleumBundleBase extends BundleItem {
-    private static final int BAR_COLOR = ARGB.colorFromFloat(1F, 0.44F, 0.53F, 1F);
-    private static final int FULL_BAR_COLOR = ARGB.colorFromFloat(1F, 1F, 0.33F, 0.33F);
-
-    PetroleumBundleBase(Item.Properties properties) {
+abstract class PetroleumBundleBase extends Item {
+    PetroleumBundleBase(Properties properties) {
         super(properties);
     }
 
-    ClickAction insertAction() {
-        return ClickAction.PRIMARY;
-    }
-
-    int selectedIndex(ItemStack bundle) {
-        return BundleItem.getSelectedItemIndex(bundle);
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        return ItemUtils.startUsingInstantly(level, player, hand);
     }
 
     @Override
-    public int getBarColor(ItemStack bundle) {
-        return getBarWidth(bundle) == 13 ? FULL_BAR_COLOR : BAR_COLOR;
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
+        return PetroleumBundle.USE_DURATION;
+    }
+
+    @Override
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.BUNDLE;
     }
 }

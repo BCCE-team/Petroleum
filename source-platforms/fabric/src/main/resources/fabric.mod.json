@@ -10,7 +10,7 @@
     "main": ["buildcraft.petroleum.PetroleumFabric"],
     "client": ["buildcraft.petroleum.PetroleumFabricClient"]
   },
-  "mixins": ["buildcraftpetroleum.fog.mixins.json"${bag_mixins}],
+  "mixins": ["buildcraftpetroleum.fog.mixins.json", "buildcraftpetroleum.bags.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader}",
     "fabric-api": "*",
