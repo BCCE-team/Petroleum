@@ -81,7 +81,12 @@ repositories {
 def modRuntime = loader == 'neoforge' ? 'localRuntime' :
         (loader == 'fabric' && pet.family != '26.X' ? 'modRuntimeOnly' : 'runtimeOnly')
 if (loader == 'neoforge') {
-    configurations.runtimeClasspath.extendsFrom(configurations.localRuntime)
+    def localRuntime = configurations.maybeCreate(modRuntime)
+    localRuntime.canBeConsumed = false
+    localRuntime.canBeResolved = false
+    configurations.named('runtimeClasspath') {
+        extendsFrom(localRuntime)
+    }
 }
 def libraryRuntime = loader == 'neoforge' ? 'localRuntime' : 'runtimeOnly'
 dependencies {

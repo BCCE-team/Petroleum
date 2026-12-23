@@ -8,8 +8,8 @@ public final class PetroleumFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         FabricBitumen.register();
-        FabricPetroleumTab.register(Stream.concat(FabricAsphalt.register().stream(),
-                FabricPlastic.register().stream()).toList());
+        FabricPetroleumTab.register(Stream.of(FabricAsphalt.register(), FabricPlastic.register(), FabricBundles.register())
+                .flatMap(java.util.Collection::stream).toList());
         Petroleum.initialize();
     }
 }

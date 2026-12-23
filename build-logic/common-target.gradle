@@ -27,7 +27,7 @@ def materialize = tasks.register('prepareEffectiveSource', Exec) {
     workingDir repo
     inputs.files(fileTree(repo) {
         include 'source-*/**/src/**', 'version-src/**/src/**', 'build-config/*.properties'
-    }, materializer, new File(repo, 'scripts/plastic_resources.py'))
+    }, materializer, new File(repo, 'scripts/plastic_resources.py'), new File(repo, 'scripts/bundle_resources.py'))
     outputs.dir effective
     commandLine python, materializer, target, '--output', effective.get().asFile
 }

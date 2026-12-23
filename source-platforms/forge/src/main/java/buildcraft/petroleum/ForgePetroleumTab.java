@@ -30,6 +30,7 @@ final class ForgePetroleumTab {
                     AsphaltBlocks.CRACKED_VARIANTS.forEach(name -> output.accept(item(name)));
                     output.accept(item(AsphaltBlocks.HOT));
                     PlasticBlocks.ALL.forEach(variant -> output.accept(item(variant.id())));
+                    for (var tier : PetroleumBundle.Tier.values()) output.accept(item(tier.id));
                 }).build());
         TABS.register(bus);
     }

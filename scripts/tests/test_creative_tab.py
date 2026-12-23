@@ -34,21 +34,25 @@ class CreativeTabTest(unittest.TestCase):
                 registrar = {"fabric": "FabricAsphalt", "neoforge": "NeoAsphalt", "forge": "ForgeAsphalt"}[loader]
                 self.assertIn("AsphaltBlocks.CRACKED_VARIANTS", source(registrar))
                 if loader == "fabric":
-                    self.assertIn("FabricPetroleumTab.register(Stream.concat(FabricAsphalt.register().stream(),", source("PetroleumFabric"))
+                    self.assertIn("FabricPetroleumTab.register(", source("PetroleumFabric"))
+                    self.assertIn("FabricAsphalt.register()", source("PetroleumFabric"))
+                    self.assertIn("FabricBundles.register()", source("PetroleumFabric"))
                     tab = source("FabricPetroleumTab")
                     builder = "FabricCreativeModeTab" if row["source.family"] == "26.X" else "FabricItemGroup"
                     self.assertIn(f"{builder}.builder()", tab)
                     self.assertIn("BuiltInRegistries.CREATIVE_MODE_TAB", tab)
                 elif loader == "neoforge":
-                    self.assertIn("NeoPetroleumTab.register(modBus, Stream.concat(NeoAsphalt.register(modBus).stream(),",
-                                  source("PetroleumNeoForge"))
+                    self.assertIn("NeoPetroleumTab.register(modBus,", source("PetroleumNeoForge"))
+                    self.assertIn("NeoAsphalt.register(modBus)", source("PetroleumNeoForge"))
+                    self.assertIn("NeoBundles.register(modBus)", source("PetroleumNeoForge"))
                     self.assertIn("Registries.CREATIVE_MODE_TAB", source("NeoPetroleumTab"))
                 else:
                     self.assertIn("ForgePetroleumTab.register(bus)", source("PetroleumForge"))
+                    self.assertIn("ForgeBundles.register(bus)", source("PetroleumForge"))
                     tab = source("ForgePetroleumTab")
                     if target == "1.19.2-forge":
                         self.assertIn("properties.tab(TAB)", tab)
-                        for registrar in ("ForgeAsphalt", "ForgeBitumen"):
+                        for registrar in ("ForgeAsphalt", "ForgeBitumen", "ForgeBundles"):
                             self.assertIn("ForgePetroleumTab.itemProperties", source(registrar))
                     else:
                         self.assertIn("Registries.CREATIVE_MODE_TAB", tab)

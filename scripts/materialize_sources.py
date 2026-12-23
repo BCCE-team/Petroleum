@@ -6,6 +6,7 @@ import re
 import shutil
 from pathlib import Path
 
+from bundle_resources import TOOLTIP_MIXINS, generate as generate_bundle_resources
 from plastic_resources import generate as generate_plastic_resources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,7 @@ def variables(name, row):
         "loader_range": row["loader.version_range"], "forge_range": row.get("forge.version_range", ""),
         "neoforge_range": row.get("neoforge.version_range", ""), "fabric_loader": row.get("deps.fabric_loader", ""),
         "bcce_version": row["bcce.version"], "java_version": row["java.version"],
+        "bag_mixins": "" if row["source.family"] == "old" else f', "{TOOLTIP_MIXINS}"',
     }
 
 
@@ -123,6 +125,7 @@ def materialize(name, output):
     resources = output / "src/main/resources"
     add_cracked_asphalt_variants(resources, row["source.family"] == "old")
     generate_plastic_resources(resources, row)
+    generate_bundle_resources(resources, row)
     for path in METADATA:
         file = resources / path
         if file.is_file():

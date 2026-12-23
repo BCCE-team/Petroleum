@@ -1,4 +1,9 @@
 {
+  "item.buildcraftpetroleum.bag": "Bag",
+  "item.buildcraftpetroleum.packed_bag": "Packed Bag",
+  "item.buildcraftpetroleum.small_sack": "Small Sack",
+  "item.buildcraftpetroleum.large_sack": "Large Sack",
+  "item.buildcraftpetroleum.obsidian_sack": "Obsidian Sack",
   "itemGroup.buildcraftpetroleum.main": "BuildCraft Petroleum",
   "block.buildcraftpetroleum.transparent_plastic": "Transparent Plastic",
   "block.buildcraftpetroleum.white_transparent_plastic": "White Transparent Plastic",

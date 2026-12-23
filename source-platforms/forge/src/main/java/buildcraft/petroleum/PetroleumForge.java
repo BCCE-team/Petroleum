@@ -10,6 +10,7 @@ public final class PetroleumForge {
         ForgeBitumen.register(bus);
         ForgeAsphalt.register(bus);
         ForgePlastic.register(bus);
+        ForgeBundles.register(bus);
         ForgePetroleumTab.register(bus);
         Petroleum.initialize();
     }

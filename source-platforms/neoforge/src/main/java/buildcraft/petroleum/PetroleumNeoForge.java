@@ -9,8 +9,9 @@ import net.neoforged.fml.common.Mod;
 public final class PetroleumNeoForge {
     public PetroleumNeoForge(IEventBus modBus) {
         NeoBitumen.register(modBus);
-        NeoPetroleumTab.register(modBus, Stream.concat(NeoAsphalt.register(modBus).stream(),
-                NeoPlastic.register(modBus).stream()).toList());
+        NeoPetroleumTab.register(modBus,
+                Stream.of(NeoAsphalt.register(modBus), NeoPlastic.register(modBus), NeoBundles.register(modBus))
+                        .flatMap(java.util.Collection::stream).toList());
         Petroleum.initialize();
     }
 }
