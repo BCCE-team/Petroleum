@@ -15,6 +15,10 @@ public final class ForgeBitumenSprites {
         if (TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
             event.addSprite(ForgeBitumen.STILL);
             event.addSprite(ForgeBitumen.FLOW);
+            for (PetroleumFraction fraction : PetroleumFraction.values()) {
+                event.addSprite(new net.minecraft.resources.ResourceLocation(Petroleum.ID, fraction.stillSprite()));
+                event.addSprite(new net.minecraft.resources.ResourceLocation(Petroleum.ID, fraction.flowSprite()));
+            }
         }
     }
 }

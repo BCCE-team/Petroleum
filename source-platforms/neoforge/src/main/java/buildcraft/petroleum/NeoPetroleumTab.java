@@ -25,6 +25,7 @@ final class NeoPetroleumTab {
                     output.accept(NeoBitumen.NORMAL.bucket.get());
                     output.accept(NeoBitumen.HOT.bucket.get());
                     output.accept(NeoBitumen.BOILING.bucket.get());
+                    NeoFraction.FRACTIONS.values().forEach(fraction -> output.accept(fraction.bucket.get()));
                     asphaltItems.forEach(item -> output.accept(item.get()));
                 }).build());
         TABS.register(bus);

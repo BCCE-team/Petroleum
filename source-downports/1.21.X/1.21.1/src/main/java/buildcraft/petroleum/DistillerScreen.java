@@ -1,6 +1,7 @@
 package buildcraft.petroleum;
 import java.util.List;
 import java.util.Optional;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.network.chat.Component;
@@ -13,7 +14,9 @@ final class DistillerScreen extends AbstractContainerScreen<DistillerMenu> {
     DistillerScreen(DistillerMenu menu,Inventory inventory,Component title){
         super(menu,inventory,title);imageWidth=176;imageHeight=205;
     }
-    private static ResourceLocation oilTexture(String id){
+    private static ResourceLocation fluidTexture(String id){
+        String product=DistillerProcessing.productId(id);
+        if(product!=null)return ResourceLocation.fromNamespaceAndPath("buildcraftpetroleum","textures/blocks/fluids/"+product+"/still.png");
         String phase=id.endsWith("_heat_2")?"searing":id.endsWith("_heat_1")?"hot":"cool";
         return ResourceLocation.fromNamespaceAndPath("buildcraftenergy","textures/blocks/fluids/oil/"+phase+"_still.png");
     }
@@ -23,13 +26,20 @@ final class DistillerScreen extends AbstractContainerScreen<DistillerMenu> {
             int amount=menu.amount(i);if(amount<=0)continue;
             int h=Math.max(1,Math.min(38,(int)((long)amount*38/DistillerStorage.CAPACITY)));
             int x=leftPos+DistillerMenu.X[i],bottom=topPos+DistillerMenu.Y[i]+38;
-            var fluid=menu.fluid(i);var texture=oilTexture(DistillerRegistry.name(fluid));
-            if(DistillerRegistry.isOil(fluid)){
+            var fluid=menu.fluid(i);var id=DistillerRegistry.name(fluid);var texture=fluidTexture(id);
+            boolean gas="petroleum_gas".equals(DistillerProcessing.productId(id));
+            if(DistillerRegistry.isOil(fluid)||DistillerProcessing.productId(id)!=null){
+                RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();
                 for(int offset=0;offset<h;offset+=16){int rows=Math.min(16,h-offset);
-                    g.blit(texture,x,bottom-offset-rows,0,16-rows,16,rows,16,512);
+                    g.blit(texture,x,gas?bottom-38+offset:bottom-offset-rows,0,gas?0:16-rows,16,rows,16,512);
                 }
+                RenderSystem.disableBlend();
             }else{g.fill(x,bottom-h,x+16,bottom,0xff343434);}
         }
+        // Draw the scale from the top-right of the atlas above every tank, even when empty.
+        RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();
+        for(int i=0;i<6;i++){g.blit(TEXTURE,leftPos+DistillerMenu.X[i],topPos+DistillerMenu.Y[i],239,0,17,39,256,256);}
+        RenderSystem.disableBlend();
         // The supplied atlas contains the active flow overlay at (0,231), aligned with (12,54).
         int rows=Math.min(25,Math.max(0,menu.progress()*25/1000));
         if(rows>0){g.blit(TEXTURE,leftPos+12,topPos+54,0,231,152,rows,256,256);}
@@ -37,7 +47,9 @@ final class DistillerScreen extends AbstractContainerScreen<DistillerMenu> {
     private List<Component> tankTooltip(int i){
         var label=i==0?Component.translatable("gui.buildcraftpetroleum.distiller.input"):Component.translatable("gui.buildcraftpetroleum.distiller.output",i);
         var f=menu.fluid(i);
-        var name=menu.amount(i)==0||f==Fluids.EMPTY?Component.translatable("gui.buildcraftpetroleum.distiller.empty"):new ItemStack(DistillerRegistry.bucket(f)).getHoverName();
+        var product=DistillerProcessing.productId(DistillerRegistry.name(f));
+        var name=menu.amount(i)==0||f==Fluids.EMPTY?Component.translatable("gui.buildcraftpetroleum.distiller.empty")
+                :product!=null?Component.translatable("fluid_type.buildcraftpetroleum."+product):new ItemStack(DistillerRegistry.bucket(f)).getHoverName();
         int n=menu.amount(i);
         String amount=n%DistillerStorage.UNIT==0?Integer.toString(n/DistillerStorage.UNIT):String.format(java.util.Locale.ROOT,"%.2f",n/(double)DistillerStorage.UNIT);
         return List.of(label,name,Component.translatable("gui.buildcraftpetroleum.distiller.amount",amount,DistillerStorage.CAPACITY_MB));

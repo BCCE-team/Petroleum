@@ -40,8 +40,8 @@ public abstract class BitumenFogMixin {
         if (color < 0 || fog == null) return;
         fog.color.set(BitumenFog.channel(color, 16), BitumenFog.channel(color, 8), BitumenFog.channel(color, 0), 1.0F);
         fog.environmentalStart = 0.0F;
-        fog.environmentalEnd = BitumenFog.END;
-        fog.skyEnd = BitumenFog.END;
-        fog.cloudEnd = BitumenFog.END;
+        fog.environmentalEnd = FabricBitumenFog.distanceAt(level, camera.position());
+        fog.skyEnd = FabricBitumenFog.distanceAt(level, camera.position());
+        fog.cloudEnd = FabricBitumenFog.distanceAt(level, camera.position());
     }
 }

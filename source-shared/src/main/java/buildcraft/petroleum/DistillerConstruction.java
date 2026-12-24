@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/** Server-authoritative assembly of the initial, inert atmospheric distiller. */
+/** Server-authoritative assembly and dismantling of the atmospheric distiller. */
 public final class DistillerConstruction {
     public static final int WIDTH = 4;
     public static final int DEPTH = 4;

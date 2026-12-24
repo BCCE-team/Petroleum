@@ -46,6 +46,12 @@ class DistillerGuiTest(unittest.TestCase):
                 screen = effective("DistillerScreen")
                 self.assertIn("atmospheric_distiller.png", screen)
                 self.assertIn("tankHover", screen)
+                # The 17x39 scale includes the right/bottom pixels and must render after fill.
+                overlay = "leftPos+DistillerMenu.X[i],topPos+DistillerMenu.Y[i],239,0,17,39"
+                self.assertEqual(screen.count(overlay), 1)
+                self.assertRegex(screen, r"for\(int i=0;i<6;i\+\+\)\{[^\n]*" + re.escape(overlay))
+                self.assertLess(screen.index("if(amount<=0)continue;"), screen.index(overlay))
+                self.assertLess(screen.index(overlay), screen.index("menu.progress()*25/1000"))
                 self.assertIn("handleInventoryButtonClick", screen)
                 native = effective("DistillerNativeTank")
                 self.assertIn("port.input()", native)

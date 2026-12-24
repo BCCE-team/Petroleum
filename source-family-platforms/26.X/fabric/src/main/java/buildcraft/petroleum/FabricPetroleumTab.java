@@ -21,6 +21,7 @@ final class FabricPetroleumTab {
                             output.accept(FabricBitumen.NORMAL.bucket);
                             output.accept(FabricBitumen.HOT.bucket);
                             output.accept(FabricBitumen.BOILING.bucket);
+                            FabricFraction.FRACTIONS.values().forEach(fraction -> output.accept(fraction.bucket));
                             asphaltItems.forEach(output::accept);
                         }).build());
     }

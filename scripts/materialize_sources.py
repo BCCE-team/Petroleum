@@ -133,21 +133,28 @@ def materialize(name, output):
     distiller_mixin = "buildcraftpetroleum.distiller.mixins.json"
     integrity_mixin = "buildcraftpetroleum.integrity.mixins.json"
     loader = row["source.platform"]
+    common_mixins = [distiller_mixin, integrity_mixin]
     if loader == "fabric":
         file = resources / "fabric.mod.json"
         meta = json.loads(file.read_text(encoding="utf-8"))
         meta["entrypoints"]["client"].append("buildcraft.petroleum.DistillerPreviewEntrypoint")
-        meta.setdefault("mixins", []).extend([distiller_mixin, integrity_mixin])
+        meta.setdefault("mixins", []).extend(common_mixins)
         file.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     elif loader == "neoforge":
         file = resources / "META-INF/neoforge.mods.toml"
         with file.open("a", encoding="utf-8") as stream:
-            for config in (distiller_mixin, integrity_mixin):
+            for config in common_mixins:
                 stream.write('\n[[mixins]]\nconfig="' + config + '"\n')
     # Keep one resource descriptor even on modern targets with fractional formats.
     fmt = json.loads(row["pack.resource_format"])
     pack = {"description": row["mod.name"] + " resources", "pack_format": fmt}
-    if row["build.generation"] == "26.X" or row["deps.minecraft"] == "1.21.11":
+    if row["deps.minecraft"] == "1.21.11":
+        # The 75 resource format still requires the legacy supported_formats field.
+        # Match BCCE's dual resource/data pack descriptor on this target.
+        pack.update(supported_formats=[fmt, 81],
+                    **{"forge:resource_pack_format": fmt,
+                       "forge:data_pack_format": json.loads(row["pack.data_format"])})
+    elif row["build.generation"] == "26.X":
         pack.update(min_format=fmt, max_format=fmt)
     (resources / "pack.mcmeta").write_text(json.dumps({"pack": pack}, indent=2) + "\n", encoding="utf-8")
     return output

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "buildcraftpetroleum:item/petroleum_gas_bucket"
+  }
+}

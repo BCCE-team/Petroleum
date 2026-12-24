@@ -3,9 +3,13 @@ package buildcraft.petroleum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -16,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A static part of the 4x4x8 atmospheric distiller, with no processing or inventory yet. */
+/** A part of the 4x4x8 atmospheric distiller. Only the energy port owns the processing ticker. */
 public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock implements EntityBlock {
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, DistillerConstruction.PART_COUNT - 1);
     public static final Property<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -97,6 +101,16 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
     /** Alias retained for existing fluid-only loader handlers. */
     public static boolean isPort(BlockState state, Direction side) {
         return isFluidPort(state, side);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (!(level instanceof ServerLevel) || state.getValue(PART) != ENERGY_PORT_PART) return null;
+        return (world, pos, actual, entity) -> {
+            if (world instanceof ServerLevel server && entity instanceof AtmosphericDistillerPortEntity controller) {
+                DistillerProcessing.tick(server, pos, actual, controller);
+            }
+        };
     }
 
     @Override

@@ -52,7 +52,8 @@ class BitumenFogTest(unittest.TestCase):
             self.assertIn("updateBuffer", mixin)
         else:
             self.assertIn('method = "setupColor"', mixin)
-            self.assertIn("RenderSystem.setShaderFogEnd(BitumenFog.END)", mixin)
+            self.assertIn("RenderSystem.setShaderFogEnd(FabricBitumenFog.distanceAt(level, camera.getPosition()))", mixin)
+            self.assertIn("return fraction == null ? BitumenFog.END : fraction.fogEnd", probe)
 
     def assert_forge_hooks(self, java, target):
         registration = (java / "ForgeBitumen.java").read_text()

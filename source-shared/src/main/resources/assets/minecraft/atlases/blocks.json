@@ -7,6 +7,46 @@
     {
       "type": "minecraft:single",
       "resource": "buildcraftpetroleum:blocks/fluids/bitumen/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/petroleum_gas/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/petroleum_gas/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/naphtha/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/naphtha/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/kerosene_fraction/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/kerosene_fraction/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/gas_oil/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/gas_oil/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/mazut/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/mazut/flow"
     }
   ]
 }

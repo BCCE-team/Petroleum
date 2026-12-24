@@ -24,8 +24,8 @@ public abstract class BitumenFogMixin {
         Vector4f fogColor = args.get(2);
         fogColor.set(BitumenFog.channel(color, 16), BitumenFog.channel(color, 8), BitumenFog.channel(color, 0), 1.0F);
         args.set(3, 0.0F);             // environmentalStart
-        args.set(4, BitumenFog.END);   // environmentalEnd
-        args.set(7, BitumenFog.END);   // skyEnd
-        args.set(8, BitumenFog.END);   // cloudEnd
+        args.set(4, FabricBitumenFog.distanceAt(level, camera.position()));   // environmentalEnd
+        args.set(7, FabricBitumenFog.distanceAt(level, camera.position()));   // skyEnd
+        args.set(8, FabricBitumenFog.distanceAt(level, camera.position()));   // cloudEnd
     }
 }

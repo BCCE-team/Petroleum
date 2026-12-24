@@ -21,8 +21,10 @@ class BitumenResourcesTest(unittest.TestCase):
 
                 if target.endswith("-fabric"):
                     client = read(assets.parent / "fabric.mod.json")["entrypoints"]["client"]
-                    self.assertEqual(client, ["buildcraft.petroleum.PetroleumFabricClient"])
-                    client_source = assets.parent.parent / "java" / (client[0].replace(".", "/") + ".java")
+                    self.assertIn("buildcraft.petroleum.PetroleumFabricClient", client)
+                    self.assertIn("buildcraft.petroleum.DistillerPreviewEntrypoint", client)
+                    self.assertEqual(len(client), len(set(client)))
+                    client_source = assets.parent.parent / "java" / ("buildcraft.petroleum.PetroleumFabricClient".replace(".", "/") + ".java")
                     self.assertTrue(client_source.is_file())
                     self.assertIn("Bitumen.STILL_SPRITE", client_source.read_text(encoding="utf-8"))
 

@@ -36,6 +36,6 @@ public abstract class BitumenFogMixin {
         var level = Minecraft.getInstance().level;
         if (level == null || FabricBitumenFog.colorAt(level, camera.getPosition()) < 0) return;
         RenderSystem.setShaderFogStart(0.0F);
-        RenderSystem.setShaderFogEnd(BitumenFog.END);
+        RenderSystem.setShaderFogEnd(FabricBitumenFog.distanceAt(level, camera.getPosition()));
     }
 }

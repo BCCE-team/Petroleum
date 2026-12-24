@@ -14,12 +14,17 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     private Fluid fluid = Fluids.EMPTY;
     private int amount;
     private long energy;
+    private int progress;
     DistillerStorage(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type,pos,state); }
     final boolean input() { return getBlockState().getValue(AtmosphericDistillerBlock.PART) == TANK_PARTS[0]; }
     final boolean available() { return !isRemoved() && getLevel()!=null && !getLevel().isClientSide(); }
     final Fluid fluid() { return fluid; }
     final int amount() { return amount; }
     final long energy() { return energy; }
+    final int progress() { return progress; }
+    final void advanceProgress() { progress++; setChanged(); }
+    // Called only after all batch participants have passed preflight, before change notifications.
+    final void finishBatch() { energy -= DistillerProcessing.COST; progress = 0; }
     final boolean accepts(Fluid candidate) {
         return input() && !candidate.equals(Fluids.EMPTY) && DistillerRegistry.isOil(candidate);
     }
@@ -35,7 +40,7 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
         if(execute && n>0) replaceContents(fluid,amount-n,true);
         return n;
     }
-    /** For future recipes only. Output pipes may extract but may never insert. */
+    /** Internal production preflight. Output pipes may extract but may never insert. */
     final int produce(Fluid candidate,int offered,boolean execute) {
         if(!available() || input() || candidate==Fluids.EMPTY || offered<=0 || (amount>0 && candidate!=fluid)) return 0;
         int n=Math.min(offered,CAPACITY-amount);
@@ -56,6 +61,8 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     @Override final String savedFluid(){return DistillerRegistry.name(fluid);}
     @Override final int savedAmount(){return amount;}
     @Override final long savedEnergy(){return energy;}
+    @Override final int savedProgress(){return progress;}
+    @Override final void restoreProgress(int ticks){progress=Math.max(0,Math.min(DistillerProcessing.TICKS-1,ticks));}
     @Override final void restore(String id,int n,long mj){
         Fluid f=DistillerRegistry.fluid(id);
         replaceContents(f,f==Fluids.EMPTY?0:n,false);

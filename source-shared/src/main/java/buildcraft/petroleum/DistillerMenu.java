@@ -17,7 +17,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import buildcraft.lib.platform.registry.PlatformMenus;
@@ -57,12 +56,7 @@ final class DistillerMenu extends AbstractContainerMenu {
         for(int c=0;c<9;c++)addSlot(DistillerMenuPlatform.slot(inv,c,8+c*18,182,true));
     }
     private AtmosphericDistillerPortEntity port(int part){
-        if(level==null)return null;
-        BlockPos at=origin.offset(DistillerConstruction.rotatedOffset(part,facing));
-        if(!level.hasChunkAt(at))return null;
-        BlockState state=level.getBlockState(at);
-        if(!(state.getBlock() instanceof AtmosphericDistillerBlock) || state.getValue(AtmosphericDistillerBlock.PART)!=part || state.getValue(AtmosphericDistillerBlock.FACING)!=facing)return null;
-        return level.getBlockEntity(at) instanceof AtmosphericDistillerPortEntity port && !port.isRemoved()?port:null;
+        return level==null?null:DistillerProcessing.port(level,origin,facing,part);
     }
     private AtmosphericDistillerPortEntity tank(int i){return port(DistillerStorage.TANK_PARTS[i]);}
     private int unpack(int i){return (data.get(i)&65535)|((data.get(i+1)&65535)<<16);}
@@ -70,8 +64,7 @@ final class DistillerMenu extends AbstractContainerMenu {
     int amount(int i){return unpack(i*4+2);}
     long energy(){return Integer.toUnsignedLong(unpack(24));}
     int progress(){return data.get(26);}
-    // No recipes are registered yet. Keep the actual processing progress at zero until a recipe exists.
-    private int progressPermille(){return 0;}
+    private int progressPermille(){var controller=port(AtmosphericDistillerBlock.ENERGY_PORT_PART);return controller==null?0:controller.progress()*1000/DistillerProcessing.TICKS;}
     @Override public boolean stillValid(Player player){
         if(level==null)return true;
         return player.isAlive() && !player.isSpectator() && DistillerMenuPlatform.level(player)==level

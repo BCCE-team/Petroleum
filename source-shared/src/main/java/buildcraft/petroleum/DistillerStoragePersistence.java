@@ -11,6 +11,8 @@ abstract class DistillerStoragePersistence extends BlockEntity {
     abstract int savedAmount();
     abstract long savedEnergy();
     abstract void restore(String id,int amount,long energy);
-    @Override protected void loadAdditional(ValueInput tag){super.loadAdditional(tag);restore(tag.getStringOr("TankFluid","minecraft:empty"),tag.getIntOr("TankAmount",0),tag.getLongOr("StoredMj",0));}
-    @Override protected void saveAdditional(ValueOutput tag){super.saveAdditional(tag);tag.putString("TankFluid",savedFluid());tag.putInt("TankAmount",savedAmount());tag.putLong("StoredMj",savedEnergy());}
+    abstract int savedProgress();
+    abstract void restoreProgress(int ticks);
+    @Override protected void loadAdditional(ValueInput tag){super.loadAdditional(tag);restore(tag.getStringOr("TankFluid","minecraft:empty"),tag.getIntOr("TankAmount",0),tag.getLongOr("StoredMj",0));restoreProgress(tag.getIntOr("BatchProgress",0));}
+    @Override protected void saveAdditional(ValueOutput tag){super.saveAdditional(tag);tag.putString("TankFluid",savedFluid());tag.putInt("TankAmount",savedAmount());tag.putLong("StoredMj",savedEnergy());tag.putInt("BatchProgress",savedProgress());}
 }
