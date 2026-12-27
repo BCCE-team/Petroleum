@@ -32,7 +32,7 @@ final class FabricBitumenPlatform {
     static LiquidBlock block(FlowingFluid fluid, String phaseId) {
         return new LiquidBlock(fluid, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id(phaseId)))
 
-                .mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).noLootTable().liquid()) {
+                .speedFactor(LiquidSurfaceSpeed.NEUTRAL).mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).noLootTable().liquid()) {
             @Override
             protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
                     InsideBlockEffectApplier effects, boolean submerged) {

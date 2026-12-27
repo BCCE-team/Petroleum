@@ -9,12 +9,15 @@ import java.nio.ByteOrder;
 public final class DistillerPreviewMesh {
     public static final String TEXTURE = "block/atmospheric_distiller_atlas";
     /** x, y, z (block units), u, v; four vertices per exterior quad. */
-    public static final float[] VERTICES = load();
+    public static final float[] VERTICES = load("atmospheric_distiller");
+    public static final String CRACKER_TEXTURE = "block/cracking_unit";
+    private static final float[] CRACKER_VERTICES = load("cracking_unit");
+    static float[] vertices(MachineLayout layout) { return layout==MachineLayout.CRACKER?CRACKER_VERTICES:VERTICES; }
     private DistillerPreviewMesh() {}
 
-    private static float[] load() {
+    private static float[] load(String name) {
         try (InputStream stream = DistillerPreviewMesh.class.getResourceAsStream(
-                "/assets/buildcraftpetroleum/preview/atmospheric_distiller.mesh")) {
+                "/assets/buildcraftpetroleum/preview/"+name+".mesh")) {
             if (stream == null) throw new IllegalStateException("Missing distiller preview mesh");
             byte[] data = stream.readAllBytes();
             if (data.length == 0 || data.length % 80 != 0) throw new IllegalStateException("Invalid distiller preview mesh");

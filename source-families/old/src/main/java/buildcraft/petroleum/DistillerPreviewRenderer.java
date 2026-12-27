@@ -16,21 +16,17 @@ import net.minecraft.world.phys.Vec3;
 
 public final class DistillerPreviewRenderer {
     private static final RenderType GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.TEXTURE+".png"));
+    private static final RenderType CRACKER_GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.CRACKER_TEXTURE+".png"));
 
     // A render-type-local depth policy avoids touching global render state outside
     // this batch. The normal depth-tested path is used when vanilla mesh concealment works.
-    private static final RenderType XRAY = new RenderType("petroleum_distiller_preview_xray",
-        GHOST.format(), GHOST.mode(), GHOST.bufferSize(), false, true,
-        () -> {
-            GHOST.setupRenderState();
-            RenderSystem.disableDepthTest();
-            RenderSystem.depthMask(false);
-        },
-        () -> {
-            GHOST.clearRenderState();
-            RenderSystem.depthMask(true);
-            RenderSystem.enableDepthTest();
-        }) {};
+    private static final RenderType XRAY=xray(GHOST,"petroleum_distiller_preview_xray");
+    private static final RenderType CRACKER_XRAY=xray(CRACKER_GHOST,"petroleum_cracker_preview_xray");
+    private static RenderType xray(RenderType ghost,String name) {
+        return new RenderType(name,ghost.format(),ghost.mode(),ghost.bufferSize(),false,true,
+            () -> { ghost.setupRenderState(); RenderSystem.disableDepthTest(); RenderSystem.depthMask(false); },
+            () -> { ghost.clearRenderState(); RenderSystem.depthMask(true); RenderSystem.enableDepthTest(); }) {};
+    }
 
     private DistillerPreviewRenderer() {}
 
@@ -40,9 +36,10 @@ public final class DistillerPreviewRenderer {
 
     static void tick() {
         BlockPos old = DistillerClientPreview.origin();
+        MachineLayout oldLayout=DistillerClientPreview.layout(); Direction oldFacing=DistillerClientPreview.facing();
         DistillerClientPreview.tick();
         BlockPos current = DistillerClientPreview.origin();
-        if (!java.util.Objects.equals(old, current)) {
+        if (!java.util.Objects.equals(old, current) || oldLayout!=DistillerClientPreview.layout() || oldFacing!=DistillerClientPreview.facing()) {
             DistillerPreviewOcclusion.invalidate();
             invalidate(old);
             invalidate(current);
@@ -61,51 +58,42 @@ public final class DistillerPreviewRenderer {
         BlockPos pos = DistillerClientPreview.origin();
         if (pos == null || pose == null) return;
         Direction facing = DistillerClientPreview.facing();
+        MachineLayout layout=DistillerClientPreview.layout();
         Vec3 eye = camera.getPosition();
         pose.pushPose();
         try {
             pose.translate(pos.getX()-eye.x, pos.getY()-eye.y, pos.getZ()-eye.z);
             var buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-            RenderType type = DistillerPreviewOcclusion.concealed(pos) ? GHOST : XRAY;
+            RenderType type = layout==MachineLayout.CRACKER
+                    ? (DistillerPreviewOcclusion.concealed(pos)?CRACKER_GHOST:CRACKER_XRAY)
+                    : (DistillerPreviewOcclusion.concealed(pos)?GHOST:XRAY);
             VertexConsumer ghost = buffer.getBuffer(type);
-            float[] data = DistillerPreviewMesh.VERTICES;
+            float[] data = DistillerPreviewMesh.vertices(layout);
             for (int i=0; i<data.length; i+=20) {
                 // Quad normal is derived after applying facing rotation.
-                float ax=x(data[i+5],data[i+7],facing)-x(data[i],data[i+2],facing);
+                float ax=layout.rotateX(data[i+5],data[i+7],facing)-layout.rotateX(data[i],data[i+2],facing);
                 float ay=data[i+6]-data[i+1];
-                float az=z(data[i+5],data[i+7],facing)-z(data[i],data[i+2],facing);
-                float bx=x(data[i+10],data[i+12],facing)-x(data[i],data[i+2],facing);
+                float az=layout.rotateZ(data[i+5],data[i+7],facing)-layout.rotateZ(data[i],data[i+2],facing);
+                float bx=layout.rotateX(data[i+10],data[i+12],facing)-layout.rotateX(data[i],data[i+2],facing);
                 float by=data[i+11]-data[i+1];
-                float bz=z(data[i+10],data[i+12],facing)-z(data[i],data[i+2],facing);
+                float bz=layout.rotateZ(data[i+10],data[i+12],facing)-layout.rotateZ(data[i],data[i+2],facing);
                 float nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
                 float norm=(float)Math.sqrt(nx*nx+ny*ny+nz*nz);
                 if (norm>0) { nx/=norm; ny/=norm; nz/=norm; }
                 for (int j=i;j<i+20;j+=5) {
-                    ghost.vertex(pose.last().pose(), x(data[j],data[j+2],facing), data[j+1], z(data[j],data[j+2],facing))
+                    ghost.vertex(pose.last().pose(), layout.rotateX(data[j],data[j+2],facing), data[j+1], layout.rotateZ(data[j],data[j+2],facing))
                         .color(.72f,.92f,1f,.68f).uv(data[j+3],data[j+4]).overlayCoords(OverlayTexture.NO_OVERLAY)
                         .uv2(LightTexture.FULL_BRIGHT).normal(pose.last().normal(),nx,ny,nz).endVertex();
                 }
             }
             buffer.endBatch(type);
             VertexConsumer lines = buffer.getBuffer(RenderType.lines());
-            LevelRenderer.renderLineBox(pose, lines, -.002, -.002, -.002, 4.002, 8.002, 4.002,
+            LevelRenderer.renderLineBox(pose, lines, -.002, -.002, -.002, layout.worldWidth(facing)+.002, layout.height+.002, layout.worldDepth(facing)+.002,
                 1, 1, 1, .95f);
             buffer.endBatch(RenderType.lines());
         } finally {
             pose.popPose();
         }
-    }
-
-    private static float x(float x,float z,Direction dir) {
-        return switch (dir) {
-            case EAST -> 4-z; case SOUTH -> 4-x; case WEST -> z; default -> x;
-        };
-    }
-
-    private static float z(float x,float z,Direction dir) {
-        return switch (dir) {
-            case EAST -> x; case SOUTH -> 4-z; case WEST -> 4-x; default -> z;
-        };
     }
 
     // Draw the same small circular meter at each GUI scale, without obscuring crosshair.

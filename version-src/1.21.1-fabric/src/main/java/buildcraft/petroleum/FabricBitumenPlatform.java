@@ -26,7 +26,7 @@ final class FabricBitumenPlatform {
 
     static LiquidBlock block(FlowingFluid fluid, String phaseId) {
         return new LiquidBlock(fluid, BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_BLACK).replaceable().noCollission().strength(100.0F).noLootTable().liquid()) {
+                .speedFactor(LiquidSurfaceSpeed.NEUTRAL).mapColor(MapColor.COLOR_BLACK).replaceable().noCollission().strength(100.0F).noLootTable().liquid()) {
             @Override
             public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
                 entity.makeStuckInBlock(state, Bitumen.CONTACT_DRAG);

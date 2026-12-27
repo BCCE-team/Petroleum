@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/bucket",
+    "layer1": "buildcraftpetroleum:item/polymer_feedstock_bucket_contents"
+  }
+}

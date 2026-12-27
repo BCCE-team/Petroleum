@@ -12,6 +12,10 @@ abstract class DistillerStoragePersistence extends BlockEntity {
     abstract void restore(String id,int amount,long energy);
     abstract int savedProgress();
     abstract void restoreProgress(int ticks);
-    @Override public void load(CompoundTag tag){super.load(tag);restore(tag.getString("TankFluid"),tag.getInt("TankAmount"),tag.getLong("StoredMj"));restoreProgress(tag.getInt("BatchProgress"));}
-    @Override protected void saveAdditional(CompoundTag tag){super.saveAdditional(tag);tag.putString("TankFluid",savedFluid());tag.putInt("TankAmount",savedAmount());tag.putLong("StoredMj",savedEnergy());tag.putInt("BatchProgress",savedProgress());}
+    abstract int savedCrackingMode();
+    abstract void restoreCrackingMode(int id);
+    abstract String savedCrackingBatch();
+    abstract void restoreCrackingBatch(String feed);
+    @Override public void load(CompoundTag tag){super.load(tag);restore(tag.getString("TankFluid"),tag.getInt("TankAmount"),tag.getLong("StoredMj"));restoreProgress(tag.getInt("BatchProgress"));restoreCrackingMode(tag.getInt("CrackingMode"));restoreCrackingBatch(tag.getString("CrackingBatch"));}
+    @Override protected void saveAdditional(CompoundTag tag){super.saveAdditional(tag);tag.putString("TankFluid",savedFluid());tag.putInt("TankAmount",savedAmount());tag.putLong("StoredMj",savedEnergy());tag.putInt("BatchProgress",savedProgress());tag.putInt("CrackingMode",savedCrackingMode());tag.putString("CrackingBatch",savedCrackingBatch());}
 }

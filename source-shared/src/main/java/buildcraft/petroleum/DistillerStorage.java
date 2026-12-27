@@ -15,18 +15,54 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     private int amount;
     private long energy;
     private int progress;
+    private CrackingMode crackingMode=CrackingMode.FUEL;
+    private String crackingBatch="";
     DistillerStorage(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type,pos,state); }
-    final boolean input() { return getBlockState().getValue(AtmosphericDistillerBlock.PART) == TANK_PARTS[0]; }
+    final boolean input() { MachineLayout layout=MachineLayout.of(getBlockState()); return layout!=null && getBlockState().getValue(AtmosphericDistillerBlock.PART)==layout.inputPart; }
+    final boolean canExtractExternally() { return !input() || MachineLayout.of(getBlockState())==MachineLayout.CRACKER; }
+    final long energyCapacity() {
+        MachineLayout layout=MachineLayout.of(getBlockState());
+        return layout!=null && getBlockState().getValue(AtmosphericDistillerBlock.PART)==layout.energyPart?MJ_CAPACITY:0;
+    }
     final boolean available() { return !isRemoved() && getLevel()!=null && !getLevel().isClientSide(); }
     final Fluid fluid() { return fluid; }
     final int amount() { return amount; }
     final long energy() { return energy; }
     final int progress() { return progress; }
+    private boolean crackingController() {return MachineLayout.of(getBlockState())==MachineLayout.CRACKER && energyCapacity()>0;}
+    final CrackingMode crackingMode(){return crackingMode;}
+    final boolean selectCrackingMode(CrackingMode mode){
+        if(!available()||!crackingController()||mode==null)return false;
+        if(crackingMode!=mode){
+            crackingMode=mode;
+            // A mode change cancels uncommitted progress. No feed or MJ has been debited.
+            progress=0;crackingBatch="";
+            setChanged();
+        }
+        return true;
+    }
+    final void prepareCrackingBatch(String feed){
+        if(!crackingBatch.equals(feed)){
+            progress=0;crackingBatch=feed;setChanged();
+        }
+    }
+    @Override final String savedCrackingBatch(){return crackingController()?crackingBatch:"";}
+    @Override final void restoreCrackingBatch(String feed){
+        crackingBatch=crackingController()&&PetroleumFraction.byId(feed)!=null?feed:"";
+        if(crackingController()&&crackingBatch.isEmpty())progress=0;
+    }
+    @Override final int savedCrackingMode(){return crackingController()?crackingMode.id:CrackingMode.FUEL.id;}
+    @Override final void restoreCrackingMode(int id){crackingMode=crackingController()?CrackingMode.byId(id):CrackingMode.FUEL;}
+
     final void advanceProgress() { progress++; setChanged(); }
     // Called only after all batch participants have passed preflight, before change notifications.
-    final void finishBatch() { energy -= DistillerProcessing.COST; progress = 0; }
+    final void finishBatch() { finishBatch(DistillerProcessing.COST); }
+    final void finishBatch(long cost) { energy -= cost; progress = 0; crackingBatch=""; }
+    final void resetProgress() { if(progress!=0||!crackingBatch.isEmpty()){progress=0;crackingBatch="";setChanged();} }
     final boolean accepts(Fluid candidate) {
-        return input() && !candidate.equals(Fluids.EMPTY) && DistillerRegistry.isOil(candidate);
+        if(!input() || candidate==Fluids.EMPTY) return false;
+        if(MachineLayout.of(getBlockState())==MachineLayout.DISTILLER) return DistillerRegistry.isOil(candidate);
+        return CrackingUnitProcessing.acceptsFeed(candidate);
     }
     final int insert(Fluid candidate, int offered, boolean execute) {
         if (!available() || !accepts(candidate) || offered <= 0 || (amount > 0 && fluid != candidate)) return 0;
@@ -53,8 +89,8 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
         if(dirty) setChanged();
     }
     final long receive(long offered,boolean execute) {
-        if(!available() || getBlockState().getValue(AtmosphericDistillerBlock.PART)!=AtmosphericDistillerBlock.ENERGY_PORT_PART || offered<=0) return 0;
-        long n=Math.min(offered,MJ_CAPACITY-energy);
+        if(!available() || energyCapacity()==0 || offered<=0) return 0;
+        long n=Math.min(offered,energyCapacity()-energy);
         if(execute && n>0){energy+=n;setChanged();}
         return n;
     }
@@ -66,6 +102,6 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     @Override final void restore(String id,int n,long mj){
         Fluid f=DistillerRegistry.fluid(id);
         replaceContents(f,f==Fluids.EMPTY?0:n,false);
-        energy=Math.max(0,Math.min(MJ_CAPACITY,mj));
+        energy=Math.max(0,Math.min(energyCapacity(),mj));
     }
 }

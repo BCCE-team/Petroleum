@@ -25,14 +25,14 @@ final class NeoFractionBlock extends LiquidBlock {
     }
 
     NeoFractionBlock(FlowingFluid fluid, BlockBehaviour.Properties properties, PetroleumFraction fraction) {
-        super(fluid, properties.mapColor(FractionMapColor.of(fraction)).replaceable()
+        super(fluid, properties.speedFactor(LiquidSurfaceSpeed.NEUTRAL).mapColor(FractionMapColor.of(fraction)).replaceable()
                 .noCollission().strength(100F).noLootTable().liquid());
         this.fraction = fraction;
     }
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        entity.makeStuckInBlock(state, fraction.contactDrag);
+        FractionMotion.contact(level, entity, fraction);
         if (fraction.feedsFire && entity.isOnFire() && !level.isClientSide()) {
             entity.lavaHurt();
         }

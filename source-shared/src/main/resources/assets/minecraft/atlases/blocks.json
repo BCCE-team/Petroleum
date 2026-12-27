@@ -47,6 +47,46 @@
     {
       "type": "minecraft:single",
       "resource": "buildcraftpetroleum:blocks/fluids/mazut/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/polymer_feedstock/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/polymer_feedstock/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_92/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_92/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_95/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_95/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_98/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_98/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/vacuum_gas_oil/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/vacuum_gas_oil/flow"
     }
   ]
 }

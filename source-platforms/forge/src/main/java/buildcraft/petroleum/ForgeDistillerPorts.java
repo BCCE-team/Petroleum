@@ -29,14 +29,14 @@ final class ForgeDistillerPorts {
     // BCCE's native power pipes still query the legacy connector and receiver capabilities.
     private static IMjReceiver mjInput(AtmosphericDistillerPortEntity port) { return new IMjReceiver() {
         @Override public boolean canConnect(IMjConnector other) { return true; }
-        @Override public long getPowerRequested() { return DistillerStorage.MJ_CAPACITY-port.energy(); }
+        @Override public long getPowerRequested() { return port.energyCapacity()-port.energy(); }
         @Override public long receivePower(long offered, IFluidHandler.FluidAction action) { return offered-port.receive(offered,action.execute()); }
         @Override public boolean canReceive() { return port.available(); }
     }; }
 
-    static void register(IEventBus bus, Supplier<? extends Block> block) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get()).build(null));
+                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get()).build(null));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, ForgeDistillerPorts::attach);

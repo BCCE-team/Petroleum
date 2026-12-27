@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from materialize_sources import registry, layers
 
 
-FRACTIONS = ("petroleum_gas", "naphtha", "kerosene_fraction", "gas_oil", "mazut")
+FRACTIONS = ("petroleum_gas", "naphtha", "kerosene_fraction", "gas_oil", "mazut", "polymer_feedstock", "ai_92", "ai_95", "ai_98", "vacuum_gas_oil")
 NAMESPACE = "buildcraftpetroleum"
 
 
@@ -53,7 +53,11 @@ class FractionResourcesTest(unittest.TestCase):
                             sprite = f"blocks/fluids/{fraction}/{texture}"
                             path = f"{ns}/textures/{sprite}.png"
                             png(path, width, width * 32)
-                            self.assertGreater(read(path + ".mcmeta")["animation"]["frametime"], 0)
+                            animation = read(path + ".mcmeta")["animation"]
+                            self.assertGreater(animation["frametime"], 0)
+                            if texture == "still":
+                                # BCCE oil's unmodified 32-frame animation timing.
+                                self.assertEqual(animation, {"frametime": 3, "interpolate": True})
                             self.assertIn({"type": "minecraft:single", "resource": f"{ns}:{sprite}"}, atlas)
                         model = read(f"{ns}/models/item/{fraction}_bucket.json")
                         overlay = model["textures"]["layer1"].removeprefix(ns + ":")

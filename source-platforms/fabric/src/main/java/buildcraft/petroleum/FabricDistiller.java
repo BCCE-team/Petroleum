@@ -13,9 +13,15 @@ final class FabricDistiller {
         String name = "atmospheric_distiller_part";
         var props = FabricAsphaltIds.blockProperties(name, BlockBehaviour.Properties.of());
         var block = Registry.register(BuiltInRegistries.BLOCK, FabricBitumenPlatform.id(name), new AtmosphericDistillerBlock(props));
-        FabricDistillerPorts.register(block);
+        String crackerName="cracking_unit_part";
+        var crackerProps=FabricAsphaltIds.blockProperties(crackerName,BlockBehaviour.Properties.of());
+        var cracker=Registry.register(BuiltInRegistries.BLOCK,FabricBitumenPlatform.id(crackerName),
+                new AtmosphericDistillerBlock(crackerProps,MachineLayout.CRACKER));
+        FabricDistillerPorts.register(block,cracker);
         var menu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("atmospheric_distiller"),DistillerMenu.createType());
         DistillerMenu.bind(()->menu);
+        var crackingMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("cracking_unit"),CrackingUnitMenu.createType());
+        CrackingUnitMenu.bind(()->crackingMenu);
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
                 !MultiblockIntegrity.isProtected(state));
         UseBlockCallback.EVENT.register((player, level, hand, hit) ->

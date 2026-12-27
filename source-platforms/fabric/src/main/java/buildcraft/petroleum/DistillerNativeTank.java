@@ -16,11 +16,11 @@ final class DistillerNativeTank extends SnapshotParticipant<DistillerNativeTank.
     public long getAmount(){return port.amount();}
     public long getCapacity(){return DistillerStorage.CAPACITY;}
     public boolean supportsInsertion(){return port.input();}
-    public boolean supportsExtraction(){return !port.input();}
+    public boolean supportsExtraction(){return port.canExtractExternally();}
     public long insert(FluidVariant r,long n,TransactionContext tx){if(r.isBlank()||!r.equals(FluidVariant.of(r.getFluid()))||n<=0)return 0;
         int a=port.insert(r.getFluid(),(int)Math.min(n,DistillerStorage.CAPACITY),false);
         if(a>0){updateSnapshots(tx);port.replaceContents(r.getFluid(),port.amount()+a,false);}return a;}
-    public long extract(FluidVariant r,long n,TransactionContext tx){if(port.input()||r.isBlank()||!r.equals(FluidVariant.of(r.getFluid()))||n<=0)return 0;
+    public long extract(FluidVariant r,long n,TransactionContext tx){if(!port.canExtractExternally()||r.isBlank()||!r.equals(FluidVariant.of(r.getFluid()))||n<=0)return 0;
         int a=port.extract(r.getFluid(),(int)Math.min(n,DistillerStorage.CAPACITY),false);
         if(a>0){updateSnapshots(tx);port.replaceContents(r.getFluid(),port.amount()-a,false);}return a;}
 }

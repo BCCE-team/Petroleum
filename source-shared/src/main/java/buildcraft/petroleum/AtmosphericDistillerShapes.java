@@ -142,6 +142,8 @@ final class AtmosphericDistillerShapes {
     private AtmosphericDistillerShapes() {}
 
     static VoxelShape shape(int part, Direction facing) {
+        // Both machines share the part property; the larger cracker exposes extra unused distiller states.
+        if (part < 0 || part >= BOXES.length) return Shapes.empty();
         int turns = DistillerConstruction.turns(facing);
         synchronized (CACHE) {
             VoxelShape cached = CACHE[turns][part];

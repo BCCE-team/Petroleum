@@ -22,24 +22,31 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A part of the 4x4x8 atmospheric distiller. Only the energy port owns the processing ticker. */
 public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock implements EntityBlock {
-    public static final IntegerProperty PART = IntegerProperty.create("part", 0, DistillerConstruction.PART_COUNT - 1);
+    public static final IntegerProperty PART = IntegerProperty.create("part", 0, Math.max(MachineLayout.DISTILLER.count, MachineLayout.CRACKER.count) - 1);
     public static final Property<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final int ENERGY_PORT_PART = 1;
     public static final int TERMINAL_PART = 17;
 
-    public AtmosphericDistillerBlock(BlockBehaviour.Properties properties) {
+    private final MachineLayout layout;
+
+    public AtmosphericDistillerBlock(BlockBehaviour.Properties properties) { this(properties, MachineLayout.DISTILLER); }
+
+    AtmosphericDistillerBlock(BlockBehaviour.Properties properties, MachineLayout layout) {
         super(properties.noOcclusion()
                 .isValidSpawn((state, level, pos, entityType) -> false)
-                .lightLevel(state -> state.getValue(PART) == TERMINAL_PART && state.getValue(LIT) ? 8 : 0));
+                .lightLevel(state -> layout == MachineLayout.DISTILLER && state.getValue(PART) == TERMINAL_PART && state.getValue(LIT) ? 8 : 0));
         registerDefaultState(stateDefinition.any().setValue(PART, 0).setValue(FACING, Direction.NORTH).setValue(LIT, false));
+        this.layout = layout;
         DistillerConstruction.bind(this);
     }
+
+    MachineLayout layout() { return layout; }
 
     @Override
     public boolean isSameMultiblockPart(BlockState before, BlockState after) {
         // The terminal is the only mutable visual state of the complete structure.
-        return after.is(this) && before.getValue(PART) == TERMINAL_PART
+        return layout == MachineLayout.DISTILLER && after.is(this) && before.getValue(PART) == TERMINAL_PART
                 && after.getValue(PART) == TERMINAL_PART && before.getValue(FACING) == after.getValue(FACING);
     }
 
@@ -50,33 +57,21 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
+        return layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+                : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
-    }
-
-    private static Direction unrotatedFluidPortSide(int part) {
-        // These six IDs come from the aligned model's part/port map (x + 4*z + 16*y).
-        switch (part) {
-            case 8:
-            case 56:
-            case 88:
-                return Direction.WEST;
-            case 43:
-            case 75:
-            case 107:
-                return Direction.EAST;
-            default:
-                return null;
-        }
+        return layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+                : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
 
     public static boolean isPortPart(BlockState state) {
-        return state.getBlock() instanceof AtmosphericDistillerBlock
-                && (state.getValue(PART) == ENERGY_PORT_PART || unrotatedFluidPortSide(state.getValue(PART)) != null);
+        MachineLayout kind = MachineLayout.of(state);
+        if (kind == null) return false;
+        int part=state.getValue(PART);
+        return part == kind.energyPart || kind.fluidSide(part) != null;
     }
 
     private static boolean facesPort(BlockState state, Direction side, Direction canonicalSide) {
@@ -89,13 +84,13 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
     }
 
     public static boolean isFluidPort(BlockState state, Direction side) {
-        return state.getBlock() instanceof AtmosphericDistillerBlock
-                && facesPort(state, side, unrotatedFluidPortSide(state.getValue(PART)));
+        MachineLayout kind = MachineLayout.of(state);
+        return kind != null && facesPort(state, side, kind.fluidSide(state.getValue(PART)));
     }
 
     public static boolean isEnergyPort(BlockState state, Direction side) {
-        return state.getBlock() instanceof AtmosphericDistillerBlock
-                && state.getValue(PART) == ENERGY_PORT_PART && facesPort(state, side, Direction.NORTH);
+        MachineLayout kind = MachineLayout.of(state);
+        return kind != null && state.getValue(PART) == kind.energyPart && facesPort(state, side, kind.energySide());
     }
 
     /** Alias retained for existing fluid-only loader handlers. */
@@ -105,10 +100,11 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (!(level instanceof ServerLevel) || state.getValue(PART) != ENERGY_PORT_PART) return null;
+        if (!(level instanceof ServerLevel) || state.getValue(PART) != layout.energyPart) return null;
         return (world, pos, actual, entity) -> {
             if (world instanceof ServerLevel server && entity instanceof AtmosphericDistillerPortEntity controller) {
-                DistillerProcessing.tick(server, pos, actual, controller);
+                if(layout==MachineLayout.DISTILLER) DistillerProcessing.tick(server, pos, actual, controller);
+                else CrackingUnitProcessing.tick(server,pos,actual,controller);
             }
         };
     }

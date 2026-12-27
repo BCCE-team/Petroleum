@@ -1,0 +1,108 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "Steel foundation",
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.3802083333333333,
+            0.265625,
+            1.546875,
+            0.515625
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            0.3489583333333333,
+            0.265625,
+            0.515625,
+            0.515625
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Steel foundation channel section 2",
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.3802083333333335,
+            0.265625,
+            1.546875,
+            0.515625
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            0.34895833333333337,
+            0.265625,
+            0.515625,
+            0.515625
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Tread deck",
+      "from": [
+        0,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.352581521739131,
+            0.234375,
+            3.5156250000000004,
+            0.48437499999999994
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            2.383831521739131,
+            0.23437500000000003,
+            2.5468750000000004,
+            0.48437500000000006
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

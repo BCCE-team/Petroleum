@@ -1,0 +1,60 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "Column (58, 11, 2)",
+      "from": [
+        10,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.546875,
+            0.921875,
+            1.609375,
+            1.171875
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            1.640625,
+            0.921875,
+            1.703125,
+            1.171875
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            1.734375,
+            0.921875,
+            1.796875,
+            1.171875
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            1.453125,
+            0.921875,
+            1.515625,
+            1.171875
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

@@ -26,11 +26,11 @@ final class FabricFractionPlatform {
             return new BCLiquidBlock(fluid, properties.overrideDescription("fluid_type." + Petroleum.ID + "." + fraction.id),
                     false, 100, 250);
         }
-        return new LiquidBlock(fluid, properties) {
+        return new LiquidBlock(fluid, properties.speedFactor(LiquidSurfaceSpeed.NEUTRAL)) {
             @Override
             protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
                     InsideBlockEffectApplier effects, boolean submerged) {
-                entity.makeStuckInBlock(state, fraction.contactDrag);
+                FractionMotion.contact(level, entity, fraction);
                 if (fraction.feedsFire && entity.isOnFire() && !level.isClientSide()) {
                     effects.apply(InsideBlockEffectType.CLEAR_FREEZE);
                     effects.apply(InsideBlockEffectType.LAVA_IGNITE);

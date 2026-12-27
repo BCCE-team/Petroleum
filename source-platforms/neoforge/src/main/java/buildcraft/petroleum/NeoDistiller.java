@@ -14,9 +14,12 @@ final class NeoDistiller {
 
     static void register(IEventBus modBus) {
         var block = BLOCKS.registerBlock("atmospheric_distiller_part", AtmosphericDistillerBlock::new);
+        var cracker=BLOCKS.registerBlock("cracking_unit_part", props -> new AtmosphericDistillerBlock(props,MachineLayout.CRACKER));
         BLOCKS.register(modBus);
-        var menu=MENUS.register("atmospheric_distiller",DistillerMenu::createType);DistillerMenu.bind(menu);MENUS.register(modBus);
-        NeoDistillerPorts.register(modBus, block);
+        var menu=MENUS.register("atmospheric_distiller",DistillerMenu::createType);DistillerMenu.bind(menu);
+        var crackingMenu=MENUS.register("cracking_unit",CrackingUnitMenu::createType);CrackingUnitMenu.bind(crackingMenu);
+        MENUS.register(modBus);
+        NeoDistillerPorts.register(modBus, block, cracker);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, NeoDistiller::rightClickBlock);
         NeoMultiblockProtection.register();
     }

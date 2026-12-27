@@ -9,24 +9,50 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from materialize_sources import ROOT, registry, materialize
 
 PACKAGE = 'src/main/java/buildcraft/petroleum'
-IDS = ('petroleum_gas', 'naphtha', 'kerosene_fraction', 'gas_oil', 'mazut')
+IDS = ('petroleum_gas', 'naphtha', 'kerosene_fraction', 'gas_oil', 'mazut', 'polymer_feedstock', 'ai_92', 'ai_95', 'ai_98', 'vacuum_gas_oil')
 
 
 class FractionRegistrationTest(unittest.TestCase):
     def test_properties_order(self):
         text = (ROOT / 'source-shared' / PACKAGE / 'PetroleumFraction.java').read_text()
-        rows = re.findall(r'^[ ]{4}[A-Z_]+\("([^"]+)", (-?\d+), (\d+), (\d+), (\d+), (\d+), (\d+),', text, re.M)
+        rows = re.findall(r'^[ ]{4}[A-Z_0-9]+\("([^"]+)", (-?\d+), (\d+), (\d+), (\d+), (\d+), (\d+),', text, re.M)
         self.assertEqual(tuple(row[0] for row in rows), IDS)
         numeric = [list(map(int, row[1:])) for row in rows]
         # Match BCCE 8.0.35 cold fuel_gaseous: density, viscosity, K, tick delay, slope, drop.
         self.assertEqual(numeric[0], [-300, 500, 300, 2, 4, 1])
         self.assertIn('public boolean isGas() { return this == PETROLEUM_GAS; }', text)
-        liquids = numeric[1:]
-        for col in (0, 1, 2, 3):  # density, viscosity, storage temperature, tick delay
+        liquids = numeric[1:5]
+        for col in (0, 1, 3):  # density, viscosity, tick delay
             series = [row[col] for row in liquids]
             self.assertEqual(series, sorted(set(series)))
         self.assertEqual([row[4] for row in liquids], sorted([row[4] for row in liquids], reverse=True))
         self.assertEqual([row[5] for row in liquids], sorted([row[5] for row in liquids]))
+        by_id = dict(zip(IDS, numeric))
+        # Finished products are cooled; boiling points are not storage temperatures.
+        self.assertTrue(all(row[2] == 300 for row in numeric))
+        self.assertEqual(by_id['ai_92'], by_id['ai_95'])
+        self.assertEqual(by_id['ai_95'], by_id['ai_98'])
+        # Water/BC crude and bitumen are anchors for the game viscosity scale.
+        self.assertLess(by_id['ai_92'][1], 1000)
+        self.assertLess(by_id['naphtha'][1], by_id['kerosene_fraction'][1])
+        self.assertLess(by_id['polymer_feedstock'][1], 1000)
+        self.assertLess(by_id['kerosene_fraction'][1], 2000)
+        self.assertGreater(by_id['gas_oil'][1], 2000)
+        self.assertGreater(by_id['vacuum_gas_oil'][0], by_id['gas_oil'][0])
+        self.assertGreater(by_id['vacuum_gas_oil'][1], by_id['gas_oil'][1])
+        self.assertLess(by_id['vacuum_gas_oil'][1], by_id['mazut'][1])
+        self.assertGreater(by_id['vacuum_gas_oil'][3], by_id['gas_oil'][3])
+        self.assertLess(by_id['vacuum_gas_oil'][3], by_id['mazut'][3])
+        self.assertLess(by_id['mazut'][1], 12000)
+        self.assertLess(by_id['mazut'][3], 60)
+        self.assertGreater(by_id['mazut'][0], 1000)
+        # All liquid entries retain non-negative properties.
+        for row in numeric[1:]:
+            self.assertTrue(all(value > 0 for value in row))
+        # Gasoline grades differ only by identity, colour, recipes and eventual energy ratings.
+        profiles = re.findall(r'^    AI_\d+\("[^"]+", (.*?), 0x[0-9A-F]+, (.*?)\)[,;]', text, re.M)
+        self.assertEqual(len(profiles), 3)
+        self.assertEqual(len(set(profiles)), 1)
         self.assertIn('"blocks/fluids/" + id + "/still"', text)
         self.assertIn('"blocks/fluids/" + id + "/flow"', text)
 
@@ -76,8 +102,21 @@ class FractionRegistrationTest(unittest.TestCase):
                 block = read('FabricFractionPlatform') if loader == 'fabric' else (registrar if loader == 'forge' else read('NeoFractionBlock'))
                 self.assertIn('new BCLiquidBlock(', block)
                 self.assertIn('false, 100, 250', block)
+                self.assertIn('FractionMotion.contact(level, entity, fraction)', block)
+                self.assertNotIn('entity.makeStuckInBlock(', block)
+                motion = read('FractionMotion')
+                self.assertNotIn('entity.makeStuckInBlock(', motion)
+                self.assertIn('entity.resetFallDistance()', motion)
+                if modern_single:
+                    self.assertNotIn('setDeltaMovement', motion)
+                    self.assertIn('.drag(', implementation)
+                else:
+                    self.assertIn('entity.setDeltaMovement(entity.getDeltaMovement().multiply(', motion)
+                    self.assertIn('entity.tickCount', motion)
+                    self.assertIn('Math.min(previousH, fraction.contactDrag.x)', motion)
+                    self.assertIn('computeIfAbsent(level,', motion)
                 screen = read('DistillerScreen')
-                self.assertIn('gas?bottom-38+offset:bottom-offset-rows', screen)
+                self.assertIn('FluidRenderer.drawFluidForGui(fluid,x,bottom-38+h,x+16,bottom-38,', screen)
                 if loader == 'fabric':
                     self.assertIn('RisingGasRenderer.render', read('PetroleumFabricClient'))
                 elif loader == 'neoforge':

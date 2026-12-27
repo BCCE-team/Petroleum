@@ -13,7 +13,7 @@ final class DistillerNativeTank implements IFluidHandler {
         int n=port.insert(s.getFluid(),Math.min(s.getAmount(),DistillerStorage.CAPACITY_MB)*DistillerStorage.UNIT,false)/DistillerStorage.UNIT;
         if(action.execute())port.insert(s.getFluid(),n*DistillerStorage.UNIT,true);return n;}
     public FluidStack drain(FluidStack s,FluidAction action){return s.isEmpty() || !(s.getTag()==null || s.getTag().isEmpty()) || s.getFluid()!=port.fluid()?FluidStack.EMPTY:drain(s.getAmount(),action);}
-    public FluidStack drain(int n,FluidAction action){if(port.input() || n<=0)return FluidStack.EMPTY;Fluid f=port.fluid();
+    public FluidStack drain(int n,FluidAction action){if(!port.canExtractExternally() || n<=0)return FluidStack.EMPTY;Fluid f=port.fluid();
         int a=port.extract(f,Math.min(n,DistillerStorage.CAPACITY_MB)*DistillerStorage.UNIT,false)/DistillerStorage.UNIT;
         if(a==0)return FluidStack.EMPTY;if(action.execute())port.extract(f,a*DistillerStorage.UNIT,true);return new FluidStack(f,a);}
 }

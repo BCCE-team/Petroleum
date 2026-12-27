@@ -1,0 +1,126 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "Long girder (78, 2)",
+      "from": [
+        0,
+        14,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.703125,
+            2.03125,
+            10.857886904761905,
+            2.0625
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            11.392113095238095,
+            2.03125,
+            11.546875,
+            2.0625
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            5.298363095238095,
+            1.8125,
+            5.453125,
+            1.875
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Middle jacket core",
+      "from": [
+        11.0,
+        0,
+        11.0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.692307692307692,
+            0.84375,
+            8.734375,
+            1.09375
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            6.828125,
+            0.84375,
+            6.90625,
+            1.09375
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Middle jacket west",
+      "from": [
+        3.75,
+        0,
+        15.0
+      ],
+      "to": [
+        11.0,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.015625,
+            0.84375,
+            9.078125,
+            1.09375
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            7.578125,
+            0.84375,
+            7.59375,
+            1.09375
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            7.53125,
+            0.84375,
+            7.546875,
+            1.09375
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

@@ -35,8 +35,8 @@ public class AtmosphericDistillerPortEntity extends DistillerStorage implements 
         @Override public MjTransferResult insert(MjAmount offered, OperationMode mode) { return MjTransferResult.of(offered,MjAmount.ofMicro(receive(offered.microMj(),!mode.isSimulation()))); }
         @Override public MjTransferResult extract(MjAmount requested, OperationMode mode) { return MjTransferResult.none(requested); }
         @Override public MjAmount stored() { return MjAmount.ofMicro(energy()); }
-        @Override public MjAmount capacity() { return MjAmount.ofMicro(MJ_CAPACITY); }
-        @Override public MjAmount requested() { return MjAmount.ofMicro(MJ_CAPACITY-energy()); }
+        @Override public MjAmount capacity() { return MjAmount.ofMicro(energyCapacity()); }
+        @Override public MjAmount requested() { return MjAmount.ofMicro(energyCapacity()-energy()); }
         @Override public boolean canInsert() { return true; }
         @Override public boolean canExtract() { return false; }
     };

@@ -1,0 +1,66 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "Lower jacket core",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        5.0,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9.46875,
+            0.875,
+            9.71875,
+            1.125
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Lower jacket east",
+      "from": [
+        5.0,
+        0,
+        0
+      ],
+      "to": [
+        12.25,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            11.21875,
+            0.875,
+            11.46875,
+            1.125
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            10.90625,
+            0.875,
+            11.15625,
+            1.125
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

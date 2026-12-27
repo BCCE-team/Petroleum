@@ -19,7 +19,7 @@ final class DistillerNativeTank extends SnapshotJournal<DistillerNativeTank.Stat
     public int insert(int i,FluidResource r,int n,TransactionContext tx){if(!isValid(i,r)||n<=0)return 0;
         int a=port.insert(r.getFluid(),Math.min(n,DistillerStorage.CAPACITY_MB)*DistillerStorage.UNIT,false)/DistillerStorage.UNIT;
         if(a>0 && tx!=null){updateSnapshots(tx);port.replaceContents(r.getFluid(),port.amount()+a*DistillerStorage.UNIT,false);}return a;}
-    public int extract(int i,FluidResource r,int n,TransactionContext tx){if(i!=0||port.input()||r.isEmpty()||!r.isComponentsPatchEmpty()||n<=0)return 0;
+    public int extract(int i,FluidResource r,int n,TransactionContext tx){if(i!=0||!port.canExtractExternally()||r.isEmpty()||!r.isComponentsPatchEmpty()||n<=0)return 0;
         int a=port.extract(r.getFluid(),Math.min(n,DistillerStorage.CAPACITY_MB)*DistillerStorage.UNIT,false)/DistillerStorage.UNIT;
         if(a>0 && tx!=null){updateSnapshots(tx);port.replaceContents(r.getFluid(),port.amount()-a*DistillerStorage.UNIT,false);}return a;}
 }

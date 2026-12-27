@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class DistillerGhostModern {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum", "textures/block/atmospheric_distiller_atlas.png");
+    private static final Identifier CRACKER_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum", "textures/block/cracking_unit.png");
     private static ClientLevel previousLevel;
 
     private DistillerGhostModern() {}
@@ -24,10 +25,11 @@ public final class DistillerGhostModern {
 
     static void tick() {
         BlockPos old = DistillerClientPreview.origin();
+        MachineLayout oldLayout=DistillerClientPreview.layout(); Direction oldFacing=DistillerClientPreview.facing();
         ClientLevel level = Minecraft.getInstance().level;
         DistillerClientPreview.tick();
         BlockPos now = DistillerClientPreview.origin();
-        if (previousLevel != level || !java.util.Objects.equals(old, now)) {
+        if (previousLevel != level || !java.util.Objects.equals(old, now) || oldLayout!=DistillerClientPreview.layout() || oldFacing!=DistillerClientPreview.facing()) {
             DistillerPreviewOcclusion.invalidate();
             if (previousLevel == level) dirty(level, old);
             dirty(level, now);
@@ -46,40 +48,23 @@ public final class DistillerGhostModern {
         BlockPos origin = DistillerClientPreview.origin();
         if (origin == null) return;
         Direction facing = DistillerClientPreview.facing();
+        MachineLayout layout=DistillerClientPreview.layout();
         stack.pushPose();
         stack.translate(origin.getX()-camera.x, origin.getY()-camera.y, origin.getZ()-camera.z);
-        submits.submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(TEXTURE), (pose, consumer) -> body(pose, consumer, facing));
-        submits.submitCustomGeometry(stack, RenderTypes.linesTranslucent(), DistillerGhostModern::outline);
+        submits.submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(layout==MachineLayout.CRACKER?CRACKER_TEXTURE:TEXTURE), (pose, consumer) -> body(pose, consumer, facing,layout));
+        submits.submitCustomGeometry(stack, RenderTypes.linesTranslucent(), (pose,consumer)->outline(pose,consumer,layout,facing));
         stack.popPose();
     }
 
-    private static float x(float x, float z, Direction facing) {
-        return switch (facing) {
-            case EAST -> 4-z;
-            case SOUTH -> 4-x;
-            case WEST -> z;
-            default -> x;
-        };
-    }
-
-    private static float z(float x, float z, Direction facing) {
-        return switch (facing) {
-            case EAST -> x;
-            case SOUTH -> 4-z;
-            case WEST -> 4-x;
-            default -> z;
-        };
-    }
-
-    private static void body(PoseStack.Pose pose, VertexConsumer consumer, Direction facing) {
-        float[] v = DistillerPreviewMesh.VERTICES;
+    private static void body(PoseStack.Pose pose, VertexConsumer consumer, Direction facing,MachineLayout layout) {
+        float[] v = DistillerPreviewMesh.vertices(layout);
         for (int i=0; i+19<v.length; i+=20) {
             float[] xyz = new float[12];
             for (int j=0; j<4; j++) {
                 int k=i+j*5;
-                xyz[j*3]=x(v[k], v[k+2], facing);
+                xyz[j*3]=layout.rotateX(v[k], v[k+2], facing);
                 xyz[j*3+1]=v[k+1];
-                xyz[j*3+2]=z(v[k],v[k+2],facing);
+                xyz[j*3+2]=layout.rotateZ(v[k],v[k+2],facing);
             }
             float ax=xyz[3]-xyz[0], ay=xyz[4]-xyz[1], az=xyz[5]-xyz[2];
             float bx=xyz[6]-xyz[0], by=xyz[7]-xyz[1], bz=xyz[8]-xyz[2];
@@ -96,13 +81,12 @@ public final class DistillerGhostModern {
         }
     }
 
-    private static void outline(PoseStack.Pose pose, VertexConsumer consumer) {
-        float lo=-0.006f, xhi=4.006f, yhi=8.006f;
-        for (float x : new float[]{lo,xhi}) for(float z:new float[]{lo,xhi})
-            line(pose,consumer,x,lo,z,x,yhi,z);
-        for (float y : new float[]{lo,yhi}) {
-            for(float z:new float[]{lo,xhi}) line(pose,consumer,lo,y,z,xhi,y,z);
-            for(float x:new float[]{lo,xhi}) line(pose,consumer,x,y,lo,x,y,xhi);
+    private static void outline(PoseStack.Pose pose,VertexConsumer consumer,MachineLayout layout,Direction facing) {
+        float lo=-0.006f,xhi=layout.worldWidth(facing)+0.006f,yhi=layout.height+0.006f,zhi=layout.worldDepth(facing)+0.006f;
+        for(float x:new float[]{lo,xhi}) for(float z:new float[]{lo,zhi}) line(pose,consumer,x,lo,z,x,yhi,z);
+        for(float y:new float[]{lo,yhi}) {
+            for(float z:new float[]{lo,zhi}) line(pose,consumer,lo,y,z,xhi,y,z);
+            for(float x:new float[]{lo,xhi}) line(pose,consumer,x,y,lo,x,y,zhi);
         }
     }
 

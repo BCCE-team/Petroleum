@@ -82,6 +82,17 @@ def verify(target, jar):
         else:
             extension = {"forge": "ForgeBitumenClient", "neoforge": "NeoBitumenClient"}[row["source.platform"]]
             require(prefix + extension + ".class" in names, target, "bitumen fog extension missing")
+        cracker_assets = {
+            prefix + "MachineLayout.class", prefix + "CrackingUnitShapes.class",
+            prefix + "CrackingUnitMenu.class", prefix + "CrackingUnitScreen.class", prefix + "CrackingUnitProcessing.class",
+            "assets/buildcraftpetroleum/textures/gui/cracking.png",
+            "assets/buildcraftpetroleum/blockstates/cracking_unit_part.json",
+            "assets/buildcraftpetroleum/textures/block/cracking_unit.png",
+            "assets/buildcraftpetroleum/preview/cracking_unit.mesh",
+            "assets/buildcraftpetroleum/models/block/cracking_unit/empty.json",
+            *(f"assets/buildcraftpetroleum/models/block/cracking_unit/part_{part:03d}.json" for part in range(144)),
+        }
+        require(cracker_assets <= names, target, "cracking unit code, model parts or preview missing")
         require(not any(n.endswith(".jar") or n.startswith("buildcraft/") and n.endswith(".class") and not n.startswith(prefix) for n in names),
                 target, "external mod or dependency bundled")
         for clazz in {main, prefix + "Bitumen.class"} | expected_loaders:

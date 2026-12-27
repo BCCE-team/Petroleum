@@ -16,17 +16,21 @@ public final class DistillerClientPreview {
     private static Object world;
     private static BlockPos heldOrigin;
     private static Direction heldFacing;
+    private static MachineLayout heldLayout;
     private static InteractionHand heldHand;
     private static int heldTicks;
     private static boolean sentHold;
     private static boolean heldDismantle;
     private static boolean waitRelease;
 
-    private record Preview(BlockPos origin, Direction facing, float progress, boolean dismantle) {}
+    private record Preview(BlockPos origin, Direction facing, MachineLayout layout, float progress, boolean dismantle) {}
     private DistillerClientPreview() {}
 
     public static BlockPos origin() { Preview p = preview; return p == null || p.dismantle() ? null : p.origin(); }
     public static Direction facing() { Preview p = preview; return p == null ? Direction.NORTH : p.facing(); }
+    static MachineLayout layout() { Preview p=preview; return p==null?MachineLayout.DISTILLER:p.layout(); }
+    static int width() { Preview p=preview; return p==null?4:p.layout().worldWidth(p.facing()); }
+    static int depth() { Preview p=preview; return p==null?4:p.layout().worldDepth(p.facing()); }
     public static float progress() { Preview p = preview; return p == null ? 0.0F : p.progress(); }
 
     /** Test only positions; callers must additionally confirm the rendered state is an iron block. */
@@ -42,9 +46,7 @@ public final class DistillerClientPreview {
     }
 
     private static boolean contains(Preview p, BlockPos pos) {
-        BlockPos o = p.origin();
-        int x = pos.getX() - o.getX(), y = pos.getY() - o.getY(), z = pos.getZ() - o.getZ();
-        return x >= 0 && x < 4 && y >= 0 && y < 8 && z >= 0 && z < 4;
+        return p.layout().contains(p.origin(),pos,p.facing());
     }
 
     private static void resetHold(boolean notify) {
@@ -52,6 +54,7 @@ public final class DistillerClientPreview {
         sentHold = false;
         heldOrigin = null;
         heldFacing = null;
+        heldLayout = null;
         heldHand = null;
         heldTicks = 0;
     }
@@ -87,25 +90,26 @@ public final class DistillerClientPreview {
         BlockPos clicked = hit.getBlockPos();
         BlockState target = mc.level.getBlockState(clicked);
         boolean dismantle = target.getBlock() instanceof AtmosphericDistillerBlock;
-        final BlockPos origin;
-        final Direction facing;
+        final DistillerConstruction.Selection selected;
         if (dismantle) {
-            if (!mc.player.isShiftKeyDown()) { resetHold(true); preview = null; return; }
-            facing = target.getValue(AtmosphericDistillerBlock.FACING);
-            origin = DistillerConstruction.originOf(clicked, target.getValue(AtmosphericDistillerBlock.PART), facing);
-            if (!DistillerConstruction.machinePattern(mc.level, origin, facing)) { resetHold(true); preview = null; return; }
+            if (!mc.player.isShiftKeyDown()) { resetHold(true); preview=null; return; }
+            selected=DistillerConstruction.formedTarget(clicked,target);
+            if(selected==null||!DistillerConstruction.machinePattern(mc.level,selected)) { resetHold(true);preview=null;return; }
         } else {
-            origin = DistillerConstruction.findUniqueIronOrigin(mc.level, clicked);
-            facing = mc.player.getDirection().getOpposite();
+            selected=DistillerConstruction.findIronTarget(mc.level,clicked,mc.player.getDirection().getOpposite());
         }
-        if (origin == null) { resetHold(true); preview = null; return; }
+        if(selected==null) {resetHold(true);preview=null;return;}
+        BlockPos origin=selected.origin();
+        Direction facing=selected.facing();
+        MachineLayout layout=selected.layout();
         if (!mc.options.keyUse.isDown() || waitRelease) {
             resetHold(true);
         } else {
-            if (!origin.equals(heldOrigin) || facing != heldFacing || hand != heldHand || dismantle != heldDismantle) {
+            if (!origin.equals(heldOrigin) || facing != heldFacing || hand != heldHand || layout != heldLayout || dismantle != heldDismantle) {
                 resetHold(true);
                 heldOrigin = origin;
                 heldFacing = facing;
+                heldLayout = layout;
                 heldHand = hand;
                 heldDismantle = dismantle;
             }
@@ -116,6 +120,6 @@ public final class DistillerClientPreview {
                 sentHold = true;
             }
         }
-        preview = new Preview(origin, facing, Math.min(1.0F, heldTicks / (float) HOLD_TICKS), dismantle);
+        preview = new Preview(origin, facing, layout, Math.min(1.0F, heldTicks / (float) HOLD_TICKS), dismantle);
     }
 }

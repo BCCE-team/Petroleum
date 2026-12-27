@@ -22,10 +22,10 @@ final class FabricFractionPlatform {
                 @Override public String getDescriptionId() { return "fluid_type." + Petroleum.ID + "." + fraction.id; }
             };
         }
-        return new LiquidBlock(fluid, properties) {
+        return new LiquidBlock(fluid, properties.speedFactor(LiquidSurfaceSpeed.NEUTRAL)) {
             @Override
             public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-                entity.makeStuckInBlock(state, fraction.contactDrag);
+                FractionMotion.contact(level, entity, fraction);
                 if (fraction.feedsFire && entity.isOnFire() && !level.isClientSide()) {
                     entity.lavaHurt();
                 }

@@ -19,10 +19,10 @@ import net.minecraft.world.level.block.Block;
 final class FabricDistillerPorts {
     private FabricDistillerPorts() {}
 
-    static void register(Block block) {
+    static void register(Block block,Block cracker) {
         var type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 FabricBitumenPlatform.id("atmospheric_distiller_port"),
-                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block).build());
+                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker).build());
         AtmosphericDistillerPortEntity.setType(() -> type);
         FluidStorage.SIDED.registerForBlockEntity((port, side) ->
                 !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)
@@ -34,7 +34,7 @@ final class FabricDistillerPorts {
         private final DistillerNativeTank tank=new DistillerNativeTank(this);
         private final IMjReceiver MJ_INPUT = new IMjReceiver() {
             @Override public boolean canConnect(IMjConnector other) { return true; }
-            @Override public long getPowerRequested() { return DistillerStorage.MJ_CAPACITY-energy(); }
+            @Override public long getPowerRequested() { return energyCapacity()-energy(); }
             @Override public long receivePower(long offered, FluidAction action) { return offered-receive(offered,action.execute()); }
             @Override public boolean canReceive() { return available(); }
         };

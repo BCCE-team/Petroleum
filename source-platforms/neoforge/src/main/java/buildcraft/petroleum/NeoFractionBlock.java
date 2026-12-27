@@ -26,7 +26,7 @@ final class NeoFractionBlock extends LiquidBlock {
     }
 
     NeoFractionBlock(FlowingFluid fluid, BlockBehaviour.Properties properties, PetroleumFraction fraction) {
-        super(fluid, properties.mapColor(FractionMapColor.of(fraction)).replaceable()
+        super(fluid, properties.speedFactor(LiquidSurfaceSpeed.NEUTRAL).mapColor(FractionMapColor.of(fraction)).replaceable()
                 .noCollision().strength(100F).noLootTable().liquid());
         this.fraction = fraction;
     }
@@ -34,7 +34,7 @@ final class NeoFractionBlock extends LiquidBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
             InsideBlockEffectApplier effects, boolean submerged) {
-        entity.makeStuckInBlock(state, fraction.contactDrag);
+        FractionMotion.contact(level, entity, fraction);
         if (fraction.feedsFire && entity.isOnFire() && !level.isClientSide()) {
             effects.apply(InsideBlockEffectType.CLEAR_FREEZE);
             effects.apply(InsideBlockEffectType.LAVA_IGNITE);

@@ -1,0 +1,60 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "Long girder (112, 2)",
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        3,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.232886904761905,
+            2.015625,
+            14.38764880952381,
+            2.0625
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            14.61235119047619,
+            2.015625,
+            14.767113095238095,
+            2.0625
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            9.36235119047619,
+            1.8125,
+            9.517113095238095,
+            1.875
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            8.51860119047619,
+            1.8125,
+            8.673363095238095,
+            1.875
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

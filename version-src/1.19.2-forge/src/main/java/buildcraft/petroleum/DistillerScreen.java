@@ -27,11 +27,18 @@ final class DistillerScreen extends AbstractContainerScreen<DistillerMenu> {
             int h=Math.max(1,Math.min(38,(int)((long)amount*38/DistillerStorage.CAPACITY)));
             int x=leftPos+DistillerMenu.X[i],bottom=topPos+DistillerMenu.Y[i]+38;
             var fluid=menu.fluid(i);var id=DistillerRegistry.name(fluid);var texture=fluidTexture(id);
-            boolean gas="petroleum_gas".equals(DistillerProcessing.productId(id));
-            if(DistillerRegistry.isOil(fluid)||DistillerProcessing.productId(id)!=null){
+            var fraction=PetroleumFraction.byFluidId(id);
+            boolean gas=fraction!=null&&fraction.isGas();
+            if(gas){
+                // BCCE tanks use reversed Y bounds for lighter-than-air contents.
+                // Use its registered still sprite (including animation and tint).
+                RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();
+                buildcraft.lib.client.render.fluid.FluidRenderer.drawFluidForGui(fluid,x,bottom-38+h,x+16,bottom-38,g.last());
+                RenderSystem.disableBlend();
+            }else if(DistillerRegistry.isOil(fluid)||DistillerProcessing.productId(id)!=null){
                 RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();
                 for(int offset=0;offset<h;offset+=16){int rows=Math.min(16,h-offset);
-                    RenderSystem.setShaderTexture(0,texture);blit(g,x,gas?bottom-38+offset:bottom-offset-rows,0,gas?0:16-rows,16,rows,16,512);
+                    RenderSystem.setShaderTexture(0,texture);blit(g,x,bottom-offset-rows,0,16-rows,16,rows,16,512);
                 }
                 RenderSystem.disableBlend();
             }else{fill(g,x,bottom-h,x+16,bottom,0xff343434);}

@@ -1,0 +1,51 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "End girder (58, 78)",
+      "from": [
+        10,
+        14,
+        0
+      ],
+      "to": [
+        14,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            14.328125,
+            2.125,
+            14.578125,
+            2.15625
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            13.734375,
+            2.125,
+            13.984375,
+            2.15625
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            7.046875,
+            0.171875,
+            7.109375,
+            0.421875
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

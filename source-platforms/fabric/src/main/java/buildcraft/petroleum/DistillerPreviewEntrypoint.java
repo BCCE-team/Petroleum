@@ -3,5 +3,5 @@ package buildcraft.petroleum;
 import net.fabricmc.api.ClientModInitializer;
 
 public final class DistillerPreviewEntrypoint implements ClientModInitializer {
-    @Override public void onInitializeClient() { buildcraft.lib.platform.client.PlatformClientRegistration.screens().register(DistillerMenu.type(),DistillerScreen::new);  DistillerGhostRenderer.register(); }
+    @Override public void onInitializeClient() { buildcraft.lib.platform.client.PlatformClientRegistration.screens().register(DistillerMenu.type(),DistillerScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.screens().register(CrackingUnitMenu.type(),CrackingUnitScreen::new);  DistillerGhostRenderer.register(); }
 }

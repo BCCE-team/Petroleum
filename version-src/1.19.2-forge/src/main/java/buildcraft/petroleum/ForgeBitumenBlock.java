@@ -9,6 +9,7 @@ final class ForgeBitumenBlock {
 
     static BlockBehaviour.Properties properties() {
         return BlockBehaviour.Properties.of(Material.WATER, MaterialColor.COLOR_BLACK)
+            .speedFactor(LiquidSurfaceSpeed.NEUTRAL)
             .noCollission().strength(100.0F).noLootTable();
     }
 }

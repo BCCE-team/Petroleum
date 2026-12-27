@@ -22,24 +22,35 @@ final class DistillerProcessing {
     private DistillerProcessing() {}
 
     static String productId(String fluidId) {
-        for (String id : PRODUCTS) {
-            if (fluidId.equals(Petroleum.ID + ":" + id)) return id;
+        PetroleumFraction fraction=PetroleumFraction.byFluidId(fluidId);
+        return fraction==null?null:fraction.id;
+    }
+
+    static Fluid productFromBucket(net.minecraft.world.item.Item item) {
+        for(PetroleumFraction fraction:PetroleumFraction.values()){
+            Fluid f=DistillerRegistry.fluid(Petroleum.ID+":"+fraction.id);
+            if(f!=Fluids.EMPTY && DistillerRegistry.bucket(f)==item)return f;
         }
-        return null;
+        return Fluids.EMPTY;
     }
 
     static AtmosphericDistillerPortEntity port(Level level, BlockPos origin, Direction facing, int part) {
-        BlockPos pos = origin.offset(DistillerConstruction.rotatedOffset(part, facing));
+        return port(level,origin,facing,MachineLayout.DISTILLER,part);
+    }
+
+    static AtmosphericDistillerPortEntity port(Level level,BlockPos origin,Direction facing,MachineLayout layout,int part) {
+        if(!layout.validPart(part))return null;
+        BlockPos pos = origin.offset(layout.offset(part, facing));
         if (!level.hasChunkAt(pos)) return null;
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof AtmosphericDistillerBlock)
+        if (MachineLayout.of(state)!=layout
                 || state.getValue(AtmosphericDistillerBlock.PART) != part
                 || state.getValue(AtmosphericDistillerBlock.FACING) != facing) return null;
         return level.getBlockEntity(pos) instanceof AtmosphericDistillerPortEntity port && !port.isRemoved() ? port : null;
     }
 
     static void tick(ServerLevel level, BlockPos pos, BlockState state, AtmosphericDistillerPortEntity controller) {
-        if (!controller.available() || controller.getLevel() != level || !(state.getBlock() instanceof AtmosphericDistillerBlock)
+        if (!controller.available() || controller.getLevel() != level || MachineLayout.of(state)!=MachineLayout.DISTILLER
                 || state.getValue(AtmosphericDistillerBlock.PART) != AtmosphericDistillerBlock.ENERGY_PORT_PART) return;
         Direction facing = state.getValue(AtmosphericDistillerBlock.FACING);
         BlockPos origin = DistillerConstruction.originOf(pos, AtmosphericDistillerBlock.ENERGY_PORT_PART, facing);
@@ -99,7 +110,7 @@ final class DistillerProcessing {
         // Never load chunks to update a visual. A loaded terminal may be cleared while another chunk is unavailable.
         if (!level.hasChunkAt(pos)) return;
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof AtmosphericDistillerBlock)
+        if (MachineLayout.of(state)!=MachineLayout.DISTILLER
                 || state.getValue(AtmosphericDistillerBlock.PART) != AtmosphericDistillerBlock.TERMINAL_PART
                 || state.getValue(AtmosphericDistillerBlock.FACING) != facing
                 || state.getValue(AtmosphericDistillerBlock.LIT) == lit) return;

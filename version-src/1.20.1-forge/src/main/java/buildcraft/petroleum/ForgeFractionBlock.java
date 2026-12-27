@@ -8,6 +8,7 @@ final class ForgeFractionBlock {
 
     static BlockBehaviour.Properties properties(PetroleumFraction fraction) {
         return BlockBehaviour.Properties.of().mapColor(FractionMapColor.of(fraction)).replaceable()
+            .speedFactor(fraction.isGas() ? 1.0F : LiquidSurfaceSpeed.NEUTRAL)
             .noCollission().strength(100.0F).noLootTable().liquid().pushReaction(PushReaction.DESTROY);
     }
 }

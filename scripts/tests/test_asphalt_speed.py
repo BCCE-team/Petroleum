@@ -24,6 +24,20 @@ class AsphaltSurfaceRegistrationTest(unittest.TestCase):
                 self.assertIn("new AsphaltSurface(", registration)
                 self.assertFalse(any(effective.rglob("petroleum.asphalt.mixins.json")))
                 self.assertFalse(any(effective.rglob("AsphaltWalkingMixin.java")))
+                # A custom liquid must select its own neutral speed instead of
+                # vanilla falling back to the road below. Don't tag it as water.
+                helper = surface.with_name("LiquidSurfaceSpeed.java").read_text()
+                self.assertIn("Math.nextDown(1.0F)", helper)
+                platform = row["source.platform"]
+                fluid_block = {"fabric": "FabricFractionPlatform", "neoforge": "NeoFractionBlock",
+                               "forge": "ForgeFractionBlock"}[platform]
+                bitumen_block = {"fabric": "FabricBitumenPlatform", "neoforge": "NeoBitumenBlock",
+                                 "forge": "ForgeBitumenBlock"}[platform]
+                fraction = surface.with_name(fluid_block + ".java").read_text()
+                self.assertIn("LiquidSurfaceSpeed.NEUTRAL", fraction)
+                self.assertIn("fraction.isGas()", fraction)
+                self.assertIn("LiquidSurfaceSpeed.NEUTRAL",
+                              surface.with_name(bitumen_block + ".java").read_text())
 
 
 @unittest.skipUnless(shutil.which("javac") and shutil.which("java"), "requires a JDK")

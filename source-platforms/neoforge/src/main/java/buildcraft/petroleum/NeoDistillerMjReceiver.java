@@ -10,7 +10,7 @@ final class NeoDistillerMjReceiver implements IMjReceiver {
     NeoDistillerMjReceiver(AtmosphericDistillerPortEntity port){this.port=port;}
 
     @Override public boolean canConnect(IMjConnector other) { return true; }
-    @Override public long getPowerRequested() { return DistillerStorage.MJ_CAPACITY-port.energy(); }
+    @Override public long getPowerRequested() { return port.energyCapacity()-port.energy(); }
     @Override public long receivePower(long offered, FluidAction action) { return offered-port.receive(offered,action.execute()); }
     @Override public boolean canReceive() { return port.available(); }
 }

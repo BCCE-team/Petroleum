@@ -73,7 +73,7 @@ final class ForgeFraction {
                 : new LiquidBlock(source, ForgeFractionBlock.properties(fraction)) {
                 @Override
                 public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-                    entity.makeStuckInBlock(state, fraction.contactDrag);
+                    FractionMotion.contact(level, entity, fraction);
                     if (fraction.feedsFire && entity.isOnFire() && !level.isClientSide()) {
                         entity.lavaHurt();
                     }

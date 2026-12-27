@@ -21,7 +21,7 @@ public final class DistillerHoldServer {
     public static final int REQUIRED_TICKS = DistillerHoldTimer.REQUIRED_TICKS;
     public static final int MAX_HEARTBEAT_GAP = DistillerHoldTimer.MAX_HEARTBEAT_GAP;
 
-    private record Target(ServerPlayer player, ServerLevel level, BlockPos origin, Direction facing, InteractionHand hand, boolean dismantle) {}
+    private record Target(ServerPlayer player, ServerLevel level, DistillerConstruction.Selection selection, InteractionHand hand, boolean dismantle) {}
     private static final Map<UUID, DistillerHoldTimer.State<Target>> HOLDS = new HashMap<>();
     /** Once an action succeeds, queued heartbeats cannot start its inverse until release or timeout. */
     private record Completed(MinecraftServer server, ServerPlayer player, long lastHeartbeat) {}
@@ -61,8 +61,8 @@ public final class DistillerHoldServer {
             Target previousTarget = previous.target();
             // Repeated packets in this very tick cannot advance time. Avoid repeated costly pattern scans.
             if (previousTarget.player() == player && previousTarget.level() == level && previousTarget.hand() == hand
-                    && (previousTarget.dismantle() ? player.isShiftKeyDown() : previousTarget.facing() == player.getDirection().getOpposite())
-                    && inside(previousTarget.origin(), claimed)) return;
+                    && (previousTarget.dismantle() ? player.isShiftKeyDown() : previousTarget.selection().facing() == player.getDirection().getOpposite())
+                    && inside(previousTarget.selection(), claimed)) return;
             HOLDS.remove(id);
         }
         BlockHitResult hit = loadedRaycast(level, player);
@@ -71,22 +71,19 @@ public final class DistillerHoldServer {
         // The server raycast, not the packet's position or face, defines the construction target.
         BlockState hitState = level.getBlockState(hit.getBlockPos());
         boolean dismantle = hitState.getBlock() instanceof AtmosphericDistillerBlock;
-        final BlockPos origin;
-        final Direction facing;
+        final DistillerConstruction.Selection selection;
         if (dismantle) {
             if (!player.isShiftKeyDown()) { HOLDS.remove(id); return; }
-            facing = hitState.getValue(AtmosphericDistillerBlock.FACING);
-            origin = DistillerConstruction.originOf(hit.getBlockPos(), hitState.getValue(AtmosphericDistillerBlock.PART), facing);
-            if (!DistillerConstruction.machinePattern(level, origin, facing)
-                    || !DistillerConstruction.emptyTanks(level, origin, facing)) {
+            selection = DistillerConstruction.formedTarget(hit.getBlockPos(),hitState);
+            if (selection == null || !DistillerConstruction.machinePattern(level, selection)
+                    || !DistillerConstruction.emptyTanks(level, selection)) {
                 HOLDS.remove(id);
                 return;
             }
         } else {
-            facing = player.getDirection().getOpposite();
-            origin = DistillerConstruction.findUniqueIronOrigin(level, hit.getBlockPos());
+            selection = DistillerConstruction.findIronTarget(level,hit.getBlockPos(),player.getDirection().getOpposite());
         }
-        if (origin == null || !inside(origin, claimed)) {
+        if (selection == null || !inside(selection, claimed)) {
             HOLDS.remove(id);
             return;
         }
@@ -95,13 +92,13 @@ public final class DistillerHoldServer {
             HOLDS.remove(id);
             return;
         }
-        Target target = new Target(player, level, origin, facing, hand, dismantle);
+        Target target = new Target(player, level, selection, hand, dismantle);
         DistillerHoldTimer.State<Target> current = DistillerHoldTimer.update(HOLDS.get(id), target, now, true);
         if (current.complete(now)) {
             HOLDS.remove(id);
             boolean success = dismantle
-                    ? DistillerConstruction.finishHeldDismantle(level, player, hit.getBlockPos(), hand, hit.getDirection(), origin, facing)
-                    : DistillerConstruction.finishHeldFormation(level, player, hit.getBlockPos(), hand, hit.getDirection(), origin, facing);
+                    ? DistillerConstruction.finishHeldDismantle(level, player, hit.getBlockPos(), hand, hit.getDirection(), selection)
+                    : DistillerConstruction.finishHeldFormation(level, player, hit.getBlockPos(), hand, hit.getDirection(), selection);
             if (success) COMPLETED.put(id, new Completed(level.getServer(), player, now));
         } else {
             HOLDS.put(id, current);
@@ -126,17 +123,17 @@ public final class DistillerHoldServer {
                     || server.getPlayerList().getPlayer(entry.getKey()) != player
                     || DistillerHoldAccess.level(player) != target.level()
                     || !usable(player, target.hand())
-                    || (target.dismantle() ? !player.isShiftKeyDown() : player.getDirection().getOpposite() != target.facing())) {
+                    || (target.dismantle() ? !player.isShiftKeyDown() : player.getDirection().getOpposite() != target.selection().facing())) {
                 it.remove();
                 continue;
             }
             BlockHitResult hit = loadedRaycast(target.level(), player);
-            if (hit == null || !inside(target.origin(), hit.getBlockPos())) { it.remove(); continue; }
+            if (hit == null || !inside(target.selection(), hit.getBlockPos())) { it.remove(); continue; }
             boolean valid = target.dismantle()
-                    ? DistillerConstruction.machinePattern(target.level(), target.origin(), target.facing())
-                      && DistillerConstruction.emptyTanks(target.level(), target.origin(), target.facing())
+                    ? DistillerConstruction.machinePattern(target.level(), target.selection())
+                      && DistillerConstruction.emptyTanks(target.level(), target.selection())
                     : target.level().getBlockState(hit.getBlockPos()).is(Blocks.IRON_BLOCK)
-                      && DistillerConstruction.ironPattern(target.level(), target.origin());
+                      && DistillerConstruction.ironPattern(target.level(), target.selection());
             if (!valid) it.remove();
         }
     }
@@ -146,10 +143,8 @@ public final class DistillerHoldServer {
                 && DistillerWrench.matches(player.getItemInHand(hand));
     }
 
-    private static boolean inside(BlockPos origin, BlockPos pos) {
-        int x = pos.getX() - origin.getX(), y = pos.getY() - origin.getY(), z = pos.getZ() - origin.getZ();
-        return x >= 0 && x < DistillerConstruction.WIDTH && y >= 0 && y < DistillerConstruction.HEIGHT
-                && z >= 0 && z < DistillerConstruction.DEPTH;
+    private static boolean inside(DistillerConstruction.Selection target,BlockPos pos) {
+        return target.layout().contains(target.origin(),pos,target.facing());
     }
 
     /** Avoid any raycast or pattern query that might load an adjacent chunk. */

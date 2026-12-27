@@ -8,7 +8,7 @@ final class ForgeBitumenBlock {
     private ForgeBitumenBlock() {}
 
     static BlockBehaviour.Properties properties() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).replaceable()
+        return BlockBehaviour.Properties.of().speedFactor(LiquidSurfaceSpeed.NEUTRAL).mapColor(MapColor.COLOR_BLACK).replaceable()
             .noCollission().strength(100.0F).noLootTable().liquid().pushReaction(PushReaction.DESTROY);
     }
 }

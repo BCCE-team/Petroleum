@@ -1,0 +1,126 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "all": "buildcraftpetroleum:block/cracking_unit",
+    "particle": "buildcraftpetroleum:block/cracking_unit"
+  },
+  "elements": [
+    {
+      "name": "Lower refractory core",
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.984375,
+            3.3125,
+            4.171875,
+            3.5625
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            3.390625,
+            3.3125,
+            3.59375,
+            3.5625
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Right jamb",
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        13,
+        16,
+        3
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.9375,
+            3.53125,
+            0.984375,
+            3.78125
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            0.625,
+            3.53125,
+            0.671875,
+            3.78125
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            0.359375,
+            3.53125,
+            0.40625,
+            3.78125
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "name": "Sill",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        2,
+        3
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3.875,
+            3.828125,
+            4.03125,
+            3.859375
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            3.828125,
+            4.109375,
+            3.859375
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            10.734375,
+            3.234375,
+            10.890625,
+            3.28125
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}

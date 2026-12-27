@@ -15,7 +15,7 @@ final class NeoBitumenBlock extends LiquidBlock {
     private final boolean searing;
 
     NeoBitumenBlock(FlowingFluid fluid, BlockBehaviour.Properties properties, boolean searing) {
-        super(fluid, properties.mapColor(MapColor.COLOR_BLACK).replaceable()
+        super(fluid, properties.speedFactor(LiquidSurfaceSpeed.NEUTRAL).mapColor(MapColor.COLOR_BLACK).replaceable()
                 .noCollision().strength(100F).noLootTable().liquid());
         this.searing = searing;
     }

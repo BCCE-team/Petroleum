@@ -26,9 +26,9 @@ class DistillerHoldTest(unittest.TestCase):
     def test_vanilla_use_acknowledges_both_patterns_without_world_edits(self):
         source = (SHARED / "DistillerConstruction.java").read_text()
         use = source.split("public static InteractionResult use(", 1)[1].split("static boolean finishHeldDismantle(", 1)[0]
-        self.assertIn("InteractionResult.SUCCESS : InteractionResult.CONSUME", use)
+        self.assertRegex(use, r"InteractionResult.SUCCESS\s*:\s*InteractionResult.CONSUME")
         self.assertIn("player.isShiftKeyDown()", use)
-        self.assertIn("emptyTanks(server, origin, facing)", use)
+        self.assertIn("emptyTanks(server,target)", use)
         self.assertNotIn("apply(", use)
         self.assertNotIn("setBlock(", use)
         self.assertNotIn("finishHeldFormation(", use)
@@ -36,17 +36,17 @@ class DistillerHoldTest(unittest.TestCase):
 
     def test_dismantle_requires_empty_storage_immediately_before_commit(self):
         source = (SHARED / "DistillerConstruction.java").read_text()
-        commit = source.split("static boolean finishHeldDismantle(", 1)[1].split("static boolean finishHeldFormation(", 1)[0]
+        commit = source.split("static boolean finishHeldDismantle(ServerLevel level,Player player,BlockPos clicked,InteractionHand hand,\n            Direction clickedFace,Selection target)", 1)[1].split("static boolean finishHeldFormation(", 1)[0]
         self.assertIn("!player.isShiftKeyDown()", commit)
-        self.assertIn("!machinePattern(level, origin, facing) || !emptyTanks(level, origin, facing) || !volumeUnoccupied(level, origin)", commit)
-        self.assertIn("return apply(level, changes)", commit)
+        self.assertIn("!machinePattern(level,target)||!emptyTanks(level,target)||!volumeUnoccupied(level,target)", commit)
+        self.assertIn("return apply(level,changes)", commit)
         check = source.split("static boolean emptyTanks(", 1)[1].split("private static boolean volumeUnoccupied(", 1)[0]
-        self.assertIn("isFluidPort(state, side)", check)
-        self.assertIn("!DistillerTankAccess.empty(level, pos, state, port, side)", check)
+        self.assertIn("isFluidPort(state,side)", check)
+        self.assertIn("!DistillerTankAccess.empty(level,pos,state,port,side)", check)
         self.assertIn("port.isRemoved()", check)
         server = (SHARED / "DistillerHoldServer.java").read_text()
         self.assertIn("DistillerConstruction.finishHeldDismantle", server)
-        self.assertIn("DistillerConstruction.emptyTanks(target.level(), target.origin(), target.facing())", server)
+        self.assertIn("DistillerConstruction.emptyTanks(target.level(), target.selection())", server)
         self.assertIn("COMPLETED.put", server)
 
     def test_client_dismantle_keeps_storage_geometry_visible(self):
