@@ -17,7 +17,7 @@ final class CrackingUnitProcessing {
     static final int[] TANK_PARTS={3,11,15};
     record Recipe(PetroleumFraction feed,PetroleumFraction primary,int primaryMb,PetroleumFraction secondary,int secondaryMb) {
         Recipe{
-            if(feed==null||primary==null||primaryMb<=0||secondaryMb<0||primaryMb+secondaryMb!=1000
+            if(feed==null||primary==null||primaryMb<=0||secondaryMb<0||(long)primaryMb+secondaryMb>DistillerStorage.CAPACITY_MB
                     ||(secondary==null)!=(secondaryMb==0))throw new IllegalArgumentException("Invalid cracking recipe");
         }
     }
@@ -29,7 +29,7 @@ final class CrackingUnitProcessing {
             new Recipe(PetroleumFraction.GAS_OIL,PetroleumFraction.NAPHTHA,700,PetroleumFraction.PETROLEUM_GAS,300));
     private static final List<Recipe> POLYMER_RECIPES=List.of(
             new Recipe(PetroleumFraction.PETROLEUM_GAS,PetroleumFraction.POLYMER_FEEDSTOCK,1000,null,0),
-            new Recipe(PetroleumFraction.NAPHTHA,PetroleumFraction.POLYMER_FEEDSTOCK,750,PetroleumFraction.PETROLEUM_GAS,250));
+            new Recipe(PetroleumFraction.NAPHTHA,PetroleumFraction.POLYMER_FEEDSTOCK,2000,null,0));
 
     static List<Recipe> recipes(CrackingMode mode){
         return switch(mode){

@@ -39,7 +39,7 @@ class DistillerHoldTest(unittest.TestCase):
         commit = source.split("static boolean finishHeldDismantle(ServerLevel level,Player player,BlockPos clicked,InteractionHand hand,\n            Direction clickedFace,Selection target)", 1)[1].split("static boolean finishHeldFormation(", 1)[0]
         self.assertIn("!player.isShiftKeyDown()", commit)
         self.assertIn("!machinePattern(level,target)||!emptyTanks(level,target)||!volumeUnoccupied(level,target)", commit)
-        self.assertIn("return apply(level,changes)", commit)
+        self.assertIn("return apply(level,changes,target,false,copper)", commit)
         check = source.split("static boolean emptyTanks(", 1)[1].split("private static boolean volumeUnoccupied(", 1)[0]
         self.assertIn("isFluidPort(state,side)", check)
         self.assertIn("!DistillerTankAccess.empty(level,pos,state,port,side)", check)

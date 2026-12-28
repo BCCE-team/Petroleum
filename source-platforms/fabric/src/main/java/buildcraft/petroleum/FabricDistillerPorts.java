@@ -19,16 +19,17 @@ import net.minecraft.world.level.block.Block;
 final class FabricDistillerPorts {
     private FabricDistillerPorts() {}
 
-    static void register(Block block,Block cracker,Block polymerizer) {
+    static void register(Block block,Block cracker,Block polymerizer,Block press) {
         var type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 FabricBitumenPlatform.id("atmospheric_distiller_port"),
-                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker,polymerizer).build());
+                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker,polymerizer,press).build());
         AtmosphericDistillerPortEntity.setType(() -> type);
         FluidStorage.SIDED.registerForBlockEntity((port, side) ->
                 !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)
                         ? ((FabricPortEntity)port).tank : null, type);
         net.fabricmc.fabric.api.transfer.v1.item.ItemStorage.SIDED.registerForBlockEntity((port,side)->
-                !port.isRemoved() && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                !port.isRemoved() && (AtmosphericDistillerBlock.isItemInput(port.getBlockState(),side)||AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    && (MachineLayout.of(port.getBlockState())==MachineLayout.PRESS||!port.productStack().isEmpty()))
                 ? ((FabricPortEntity)port).products : null,type);
     }
 

@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.*;
 final class PolymerizationProcessingTest {
- static final int B=1000*DistillerStorage.UNIT,C=DistillerStorage.CAPACITY;
+ static final int B=1000*DistillerStorage.UNIT,O=2*B,C=DistillerStorage.CAPACITY;
  static final long MJ=PolymerizationProcessing.COST;
  static final Fluid RAW=DistillerRegistry.fluid(Petroleum.ID+":polymer_feedstock"),
                     PLASTIC=DistillerRegistry.fluid(Petroleum.ID+":liquid_plastic"),
@@ -43,11 +43,11 @@ final class PolymerizationProcessingTest {
    a.lit(false);a.initial(B+1,0,MJ);a.ticks(199);a.lit(true);
    ok(a.motor.progress()==199&&a.motor.energy()==MJ&&a.input.amount()==B+1&&a.output.amount()==0,"no early debit");
    a.tick();a.lit(true);
-   ok(a.motor.progress()==0&&a.motor.energy()==0&&a.input.amount()==1&&a.output.amount()==B&&a.output.fluid()==PLASTIC,"exact one-to-one batch");
-   a.ticks(220);a.lit(false);ok(a.output.amount()==B&&a.input.amount()==1,"no free repeats");
-   ok(a.output.extract(PLASTIC,B,false)==B&&a.output.amount()==B,"simulation extract");
-   ok(a.output.extract(PLASTIC,B,true)==B&&a.output.fluid()==Fluids.EMPTY,"output extract");
-   Rig b=new Rig(d);b.initial(B,C-B+1,MJ);b.ticks(220);b.lit(false);
+   ok(a.motor.progress()==0&&a.motor.energy()==0&&a.input.amount()==1&&a.output.amount()==O&&a.output.fluid()==PLASTIC,"exact one-to-two batch");
+   a.ticks(220);a.lit(false);ok(a.output.amount()==O&&a.input.amount()==1,"no free repeats");
+   ok(a.output.extract(PLASTIC,O,false)==O&&a.output.amount()==O,"simulation extract");
+   ok(a.output.extract(PLASTIC,O,true)==O&&a.output.fluid()==Fluids.EMPTY,"output extract");
+   Rig b=new Rig(d);b.initial(B,C-O+1,MJ);b.ticks(220);b.lit(false);
    ok(b.motor.progress()==0&&b.input.amount()==B&&b.motor.energy()==MJ,"one droplet too full blocks batch");
    b.output.extract(PLASTIC,1,true);b.ticks(200);
    ok(b.output.amount()==C&&b.motor.energy()==0&&b.input.fluid()==Fluids.EMPTY,"exact capacity");
@@ -73,16 +73,20 @@ final class PolymerizationProcessingTest {
    saved.motor.restoreProgress(c.motor.savedProgress());
    saved.motor.restoreCrackingBatch("");
    saved.ticks(109);ok(saved.motor.progress()==199&&saved.output.amount()==0,"persisted progress resumes exactly");
-   saved.tick();ok(saved.output.amount()==B&&saved.input.amount()==0&&saved.motor.energy()==0,"reload batch finishes");
+   saved.tick();ok(saved.output.amount()==O&&saved.input.amount()==0&&saved.motor.energy()==0,"reload batch finishes");
    Rig e=new Rig(d);e.initial(B-1,0,MJ);e.ticks(300);ok(e.motor.progress()==0&&e.input.amount()==B-1,"sub-bucket cannot craft");
    e.input.insert(RAW,1,true);e.ticks(50);e.input.extract(RAW,B,true);e.tick();ok(e.motor.progress()==0,"empty input resets");
-   e.input.insert(RAW,B,true);e.ticks(200);ok(e.output.amount()==B,"refill works");
+   e.input.insert(RAW,B,true);e.ticks(200);ok(e.output.amount()==O,"refill works");
    Rig f=new Rig(d);f.initial(C,0,MJ);
-   for(int i=0;i<16;i++){
+   for(int i=0;i<8;i++){
     if(i>0)f.motor.receive(MJ,true);
-    f.ticks(200);ok(f.input.amount()==C-(i+1)*B&&f.output.amount()==(i+1)*B&&f.motor.energy()==0,"16 batches conserved");
+    f.ticks(200);ok(f.input.amount()==C-(i+1)*B&&f.output.amount()==(i+1)*O&&f.motor.energy()==0,"8 batches doubled");
    }
-   ok(f.output.amount()==C&&f.input.fluid()==Fluids.EMPTY,"full output reached");
+   ok(f.output.amount()==C&&f.input.amount()==C/2,"full output reached");
+   f.motor.receive(MJ,true);f.ticks(300);
+   ok(f.output.amount()==C&&f.input.amount()==C/2&&f.motor.energy()==MJ,"full tank stops next batch");
+   f.output.extract(PLASTIC,O,true);f.ticks(200);
+   ok(f.output.amount()==C&&f.input.amount()==C/2-B&&f.motor.energy()==0,"drain and resume");
   }
   System.out.println("POLYMERIZATION PASS "+checks+" JVM checks");
  }

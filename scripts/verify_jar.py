@@ -113,6 +113,23 @@ def verify(target, jar):
             *(f"assets/buildcraftpetroleum/models/block/cracking_unit/part_{part:03d}.json" for part in range(144)),
         }
         require(cracker_assets <= names, target, "industrial machine code, model parts or preview missing")
+        press_assets = {
+            *(prefix + name + ".class" for name in (
+                "PlasticPressShapes", "PlasticPressMenu", "PlasticPressScreen", "PlasticPressProcessing",
+                "PlasticPressRecipes", "PlasticPressAnimation", "PlasticPressRenderer", "PlasticPressRenderFrame",
+                "PlasticPressGuiLayout", "PlasticPressSync")),
+            "assets/buildcraftpetroleum/textures/gui/plastic_press.png",
+            "assets/buildcraftpetroleum/textures/block/plastic_press.png",
+            "assets/buildcraftpetroleum/textures/block/plastic_press_display_active.png",
+            "assets/buildcraftpetroleum/blockstates/plastic_press_part.json",
+            "assets/buildcraftpetroleum/models/block/plastic_press/empty.json",
+            *(f"assets/buildcraftpetroleum/models/block/plastic_press/part_{part:03d}.json" for part in range(60)),
+            *(f"assets/buildcraftpetroleum/models/block/plastic_press/part_{part:03d}_active.json" for part in (33, 34)),
+            *(f"assets/buildcraftpetroleum/preview/plastic_press{suffix}.mesh" for suffix in ("", "_head", "_ram", "_shuttle")),
+        }
+        registration = {"fabric": "Fabric", "forge": "Forge", "neoforge": "Neo"}[row["source.platform"]]
+        press_assets.add(prefix + registration + "PlasticPressRendererRegistration.class")
+        require(press_assets <= names, target, "plastic press GUI, code, moving meshes or machine model missing")
         require(not any(n.endswith(".jar") or n.startswith("buildcraft/") and n.endswith(".class") and not n.startswith(prefix) for n in names),
                 target, "external mod or dependency bundled")
         for clazz in {main, prefix + "Bitumen.class"} | expected_loaders:

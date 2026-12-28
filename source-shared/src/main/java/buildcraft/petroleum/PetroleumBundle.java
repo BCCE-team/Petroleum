@@ -31,6 +31,7 @@ final class PetroleumBundle extends PetroleumBundleBase {
         final String id;
         final int capacity;
         final boolean fireResistant;
+        private PetroleumBundle registeredItem;
 
         Tier(String id, int capacity, boolean fireResistant) {
             this.id = id;
@@ -39,8 +40,11 @@ final class PetroleumBundle extends PetroleumBundleBase {
         }
 
         PetroleumBundle create(Item.Properties properties) {
-            return new PetroleumBundle(this, properties);
+            PetroleumBundle item=new PetroleumBundle(this, properties);
+            registeredItem=item;
+            return item;
         }
+        Item registeredItem(){return registeredItem;}
     }
 
     static final int USE_DURATION = 200;

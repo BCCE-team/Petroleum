@@ -8,5 +8,6 @@ public class Level {
  public boolean hasChunkAt(BlockPos p){return !unloaded.contains(p);}
  public BlockState getBlockState(BlockPos p){return states.getOrDefault(p,new BlockState(new Block()));}
  public Object getBlockEntity(BlockPos p){return entities.get(p);}
+ public int syncs;public void sendBlockUpdated(BlockPos p,BlockState old,BlockState now,int flags){syncs++;}
  public void setBlock(BlockPos p,BlockState s,int flags){states.put(p,s);}
 }

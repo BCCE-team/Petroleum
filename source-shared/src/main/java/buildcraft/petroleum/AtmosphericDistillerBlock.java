@@ -57,14 +57,16 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+        return layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
+                : layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+        return layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
+                : layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
@@ -73,7 +75,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
         MachineLayout kind = MachineLayout.of(state);
         if (kind == null) return false;
         int part=state.getValue(PART);
-        return part == kind.energyPart || kind.fluidSide(part) != null || kind.itemSide(part)!=null;
+        return part == kind.energyPart || kind.fluidSide(part) != null || kind.itemSide(part)!=null || kind.itemInputSide(part)!=null;
     }
 
     private static boolean facesPort(BlockState state, Direction side, Direction canonicalSide) {
@@ -95,6 +97,11 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
         return kind!=null && facesPort(state,side,kind.itemSide(state.getValue(PART)));
     }
 
+    public static boolean isItemInput(BlockState state, Direction side) {
+        MachineLayout kind=MachineLayout.of(state);
+        return kind!=null && facesPort(state,side,kind.itemInputSide(state.getValue(PART)));
+    }
+
     public static boolean isEnergyPort(BlockState state, Direction side) {
         MachineLayout kind = MachineLayout.of(state);
         return kind != null && state.getValue(PART) == kind.energyPart && facesPort(state, side, kind.energySide());
@@ -113,6 +120,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
                 if(layout==MachineLayout.DISTILLER) DistillerProcessing.tick(server, pos, actual, controller);
                 else if(layout==MachineLayout.CRACKER) CrackingUnitProcessing.tick(server,pos,actual,controller);
                 else if(layout==MachineLayout.POLYMERIZER) PolymerizationProcessing.tick(server,pos,actual,controller);
+                else if(layout==MachineLayout.PRESS) PlasticPressProcessing.tick(server,pos,actual,controller);
             }
         };
     }

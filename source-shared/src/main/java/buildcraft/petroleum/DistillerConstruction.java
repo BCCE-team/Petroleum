@@ -29,17 +29,17 @@ public final class DistillerConstruction {
     // Avoid reentrant hooks while replacing the complete pattern. Every interaction is on the world thread.
     private static final ThreadLocal<Boolean> FORMING = ThreadLocal.withInitial(() -> false);
     private static final int QUIET_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
-    private static AtmosphericDistillerBlock distiller, cracker, polymerizer;
+    private static AtmosphericDistillerBlock distiller, cracker, polymerizer, press;
 
     record Selection(MachineLayout layout, BlockPos origin, Direction facing) {}
 
     private DistillerConstruction() {}
 
     static void bind(AtmosphericDistillerBlock block) {
-        switch(block.layout()) { case CRACKER -> cracker=block; case DISTILLER -> distiller=block; case POLYMERIZER -> polymerizer=block; }
+        switch(block.layout()) { case CRACKER -> cracker=block; case DISTILLER -> distiller=block; case POLYMERIZER -> polymerizer=block; case PRESS -> press=block; }
     }
 
-    private static AtmosphericDistillerBlock block(MachineLayout layout) { return switch(layout) { case CRACKER -> cracker; case DISTILLER -> distiller; case POLYMERIZER -> polymerizer; }; }
+    private static AtmosphericDistillerBlock block(MachineLayout layout) { return switch(layout) { case CRACKER -> cracker; case DISTILLER -> distiller; case POLYMERIZER -> polymerizer; case PRESS -> press; }; }
 
     static int turns(Direction facing) {
         switch (facing) {
@@ -70,8 +70,13 @@ public final class DistillerConstruction {
         return ready(level, pos) && level.mayInteract(player, pos) && player.mayUseItemAt(pos, face, stack);
     }
 
-    private static boolean iron(Level level, BlockPos pos) {
-        return ready(level, pos) && level.getBlockState(pos).is(Blocks.IRON_BLOCK);
+    /** Exact unoxidized copper for the press; earlier machines still use iron. */
+    static Block constructionBlock(MachineLayout layout) {
+        return layout==MachineLayout.PRESS?DistillerCopperBlock.value():Blocks.IRON_BLOCK;
+    }
+
+    private static boolean material(Level level, BlockPos pos, MachineLayout layout) {
+        return ready(level, pos) && level.getBlockState(pos).is(constructionBlock(layout));
     }
 
     static boolean ironPattern(Level level, BlockPos origin) {
@@ -82,16 +87,16 @@ public final class DistillerConstruction {
         MachineLayout kind=target.layout(); BlockPos origin=target.origin();
         int width=kind.worldWidth(target.facing()), depth=kind.worldDepth(target.facing()), height=kind.height;
         for (int x : new int[]{0,width-1}) for (int y : new int[]{0,height-1}) for (int z : new int[]{0,depth-1})
-            if (!iron(level,origin.offset(x,y,z))) return false;
+            if (!material(level,origin.offset(x,y,z),kind)) return false;
         for (int y=0;y<height;y++) for (int z=0;z<depth;z++) for (int x=0;x<width;x++)
-            if (!iron(level,origin.offset(x,y,z))) return false;
+            if (!material(level,origin.offset(x,y,z),kind)) return false;
         return true;
     }
 
     private record Search(BlockPos origin,boolean ambiguous) {}
 
     private static Search search(Level level,BlockPos clicked,MachineLayout layout,Direction facing) {
-        if (!iron(level,clicked) || block(layout)==null) return new Search(null,false);
+        if (!material(level,clicked,layout) || block(layout)==null) return new Search(null,false);
         BlockPos found=null;
         for(int y=0;y<layout.height;y++) for(int z=0;z<layout.worldDepth(facing);z++) for(int x=0;x<layout.worldWidth(facing);x++) {
             BlockPos origin=clicked.offset(-x,-y,-z);
@@ -105,6 +110,10 @@ public final class DistillerConstruction {
     /** Prefer the complete cracker before testing the smaller distiller footprint.
      * An ambiguous larger structure must never silently turn into another machine. */
     static Selection findIronTarget(Level level,BlockPos clicked,Direction facing) {
+        if (material(level,clicked,MachineLayout.PRESS)) {
+            Search plastic=search(level,clicked,MachineLayout.PRESS,facing);
+            return plastic.ambiguous()||plastic.origin()==null?null:new Selection(MachineLayout.PRESS,plastic.origin(),facing);
+        }
         Search large=search(level,clicked,MachineLayout.CRACKER,facing);
         if(large.ambiguous()) return null;
         if(large.origin()!=null) return new Selection(MachineLayout.CRACKER,large.origin(),facing);
@@ -212,11 +221,11 @@ public final class DistillerConstruction {
             if(target==null||!machinePattern(level,target)) return InteractionResult.FAIL;
             if(level instanceof ServerLevel server&&!emptyTanks(server,target)) {
                 if(player instanceof ServerPlayer sp&&sp.connection!=null)
-                    sp.sendSystemMessage(Component.translatable(switch(target.layout()) { case CRACKER -> "message.buildcraftpetroleum.cracking_unit.tanks_not_empty"; case POLYMERIZER -> "message.buildcraftpetroleum.polymerization_unit.not_empty"; case DISTILLER -> "message.buildcraftpetroleum.distiller.tanks_not_empty"; }),true);
+                    sp.sendSystemMessage(Component.translatable(switch(target.layout()) { case CRACKER -> "message.buildcraftpetroleum.cracking_unit.tanks_not_empty"; case POLYMERIZER -> "message.buildcraftpetroleum.polymerization_unit.not_empty"; case PRESS -> "message.buildcraftpetroleum.plastic_press.not_empty"; case DISTILLER -> "message.buildcraftpetroleum.distiller.tanks_not_empty"; }),true);
                 return InteractionResult.FAIL;
             }
         } else {
-            if(!clickedState.is(Blocks.IRON_BLOCK)) return InteractionResult.PASS;
+            if(!clickedState.is(Blocks.IRON_BLOCK)&&!clickedState.is(constructionBlock(MachineLayout.PRESS))) return InteractionResult.PASS;
             target=findIronTarget(level,clicked,player.getDirection().getOpposite());
             if(target==null) return InteractionResult.PASS;
         }
@@ -244,14 +253,17 @@ public final class DistillerConstruction {
         if(player==null||player.isSpectator()||!player.isAlive()||FORMING.get()||!player.isShiftKeyDown()||!ready(level,clicked)) return false;
         ItemStack stack=player.getItemInHand(hand);
         if(!DistillerWrench.matches(stack)||!target.equals(formedTarget(clicked,level.getBlockState(clicked)))||!machinePattern(level,target)) return false;
+        // Old presses assembled before the copper recipe retain their original iron investment.
+        boolean copper=target.layout()==MachineLayout.PRESS && pressCopper(level,target);
+        BlockState refund=(copper?constructionBlock(MachineLayout.PRESS):Blocks.IRON_BLOCK).defaultBlockState();
         List<Change> changes=new ArrayList<>(target.layout().count);
         for(int part=0;part<target.layout().count;part++) {
             BlockPos pos=target.origin().offset(target.layout().offset(part,target.facing()));
             if(!permitted(level,player,pos,clickedFace,stack)) return false;
-            changes.add(new Change(pos,level.getBlockState(pos),Blocks.IRON_BLOCK.defaultBlockState()));
+            changes.add(new Change(pos,level.getBlockState(pos),refund));
         }
         if(!machinePattern(level,target)||!emptyTanks(level,target)||!volumeUnoccupied(level,target)) return false;
-        return apply(level,changes);
+        return apply(level,changes,target,false,copper);
     }
 
     static boolean finishHeldFormation(ServerLevel level,Player player,BlockPos clicked,InteractionHand hand,
@@ -263,14 +275,29 @@ public final class DistillerConstruction {
         List<Change> changes=new ArrayList<>(target.layout().count);
         for(int part=0;part<target.layout().count;part++) {
             BlockPos pos=target.origin().offset(target.layout().offset(part,target.facing()));
-            BlockState before=Blocks.IRON_BLOCK.defaultBlockState();
+            BlockState before=constructionBlock(target.layout()).defaultBlockState();
             if(!ready(level,pos)||!level.getBlockState(pos).equals(before)||!permitted(level,player,pos,clickedFace,stack)) return false;
             changes.add(new Change(pos,before,partState(target.layout(),part,target.facing())));
         }
-        return apply(level,changes);
+        return apply(level,changes,target,true,target.layout()==MachineLayout.PRESS);
     }
 
-    private static boolean apply(Level level, List<Change> changes) {
+    private static AtmosphericDistillerPortEntity pressController(Level level,Selection target) {
+        return DistillerProcessing.port(level,target.origin(),target.facing(),target.layout(),target.layout().energyPart);
+    }
+
+    private static boolean pressCopper(Level level,Selection target) {
+        var controller=pressController(level,target);
+        return controller!=null&&controller.pressCopperAssembly();
+    }
+
+    private static void markCopper(Level level,Selection target) {
+        var controller=pressController(level,target);
+        if(controller==null)throw new IllegalStateException("Missing formed press controller");
+        controller.markPressCopperAssembly();
+    }
+
+    private static boolean apply(Level level,List<Change> changes,Selection target,boolean formation,boolean copper) {
         FORMING.set(true);
         List<Change> applied = new ArrayList<>(PART_COUNT);
         boolean complete = false;
@@ -283,6 +310,7 @@ public final class DistillerConstruction {
                 MultiblockIntegrity.replace(level, c.pos(), c.before(), c.after(), QUIET_FLAGS);
                 if (!level.getBlockState(c.pos()).equals(c.after())) return false;
             }
+            if(formation&&copper)markCopper(level,target);
             // The complete column is now visible to pipe/topology neighbors. No updates occur mid-assembly.
             complete = true;
             return true;
@@ -299,6 +327,11 @@ public final class DistillerConstruction {
                         LOG.severe("Multiblock rollback failed at " + c.pos() + ": " + ex);
                     }
                 }
+            }
+            // If rollback recreated the controller, retain the original copper material marker.
+            if(!complete&&!formation&&copper) {
+                try { markCopper(level,target); }
+                catch(RuntimeException ex) { LOG.severe("Press material rollback failed: "+ex); }
             }
             for (Change c : applied) {
                 try { DistillerNeighborUpdates.notify(level, c.pos()); }

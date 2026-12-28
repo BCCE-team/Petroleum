@@ -34,9 +34,9 @@ final class ForgeDistillerPorts {
         @Override public boolean canReceive() { return port.available(); }
     }; }
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get(),polymerizer.get()).build(null));
+                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get(),polymerizer.get(),press.get()).build(null));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, ForgeDistillerPorts::attach);
@@ -65,7 +65,8 @@ final class ForgeDistillerPorts {
         @Override
         public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
             if (port.isRemoved()) return LazyOptional.empty();
-            if(cap==ForgeCapabilities.ITEM_HANDLER && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)){
+            if(cap==ForgeCapabilities.ITEM_HANDLER && (AtmosphericDistillerBlock.isItemInput(port.getBlockState(),side)||AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    && (MachineLayout.of(port.getBlockState())==MachineLayout.PRESS||!port.productStack().isEmpty()))){
                 if(!products.isPresent())products=LazyOptional.of(()->buildcraft.lib.platform.storage.StorageAdapters.toNativeItems(new PolymerizerOutput(port)));
                 return products.cast();
             }

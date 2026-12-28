@@ -20,13 +20,18 @@ final class FabricDistiller {
         String polymerName="polymerization_unit_part";
         var polymerProps=FabricAsphaltIds.blockProperties(polymerName,BlockBehaviour.Properties.of());
         var polymerizer=Registry.register(BuiltInRegistries.BLOCK,FabricBitumenPlatform.id(polymerName),new AtmosphericDistillerBlock(polymerProps,MachineLayout.POLYMERIZER));
-        FabricDistillerPorts.register(block,cracker,polymerizer);
+        String pressName="plastic_press_part";
+        var pressProps=FabricAsphaltIds.blockProperties(pressName,BlockBehaviour.Properties.of());
+        var press=Registry.register(BuiltInRegistries.BLOCK,FabricBitumenPlatform.id(pressName),new AtmosphericDistillerBlock(pressProps,MachineLayout.PRESS));
+        FabricDistillerPorts.register(block,cracker,polymerizer,press);
         var menu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("atmospheric_distiller"),DistillerMenu.createType());
         DistillerMenu.bind(()->menu);
         var crackingMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("cracking_unit"),CrackingUnitMenu.createType());
         CrackingUnitMenu.bind(()->crackingMenu);
         var polymerMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("polymerization_unit"),PolymerizationUnitMenu.createType());
         PolymerizationUnitMenu.bind(()->polymerMenu);
+        var pressMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("plastic_press"),PlasticPressMenu.createType());
+        PlasticPressMenu.bind(()->pressMenu);
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
                 !MultiblockIntegrity.isProtected(state));
         UseBlockCallback.EVENT.register((player, level, hand, hit) ->

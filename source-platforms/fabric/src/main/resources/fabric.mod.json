@@ -8,7 +8,7 @@
   "environment": "*",
   "entrypoints": {
     "main": ["buildcraft.petroleum.PetroleumFabric"],
-    "client": ["buildcraft.petroleum.PetroleumFabricClient"]
+    "client": ["buildcraft.petroleum.PetroleumFabricClient", "buildcraft.petroleum.FabricPlasticPressRendererRegistration"]
   },
   "mixins": ["buildcraftpetroleum.fog.mixins.json", "buildcraftpetroleum.bags.mixins.json"],
   "depends": {

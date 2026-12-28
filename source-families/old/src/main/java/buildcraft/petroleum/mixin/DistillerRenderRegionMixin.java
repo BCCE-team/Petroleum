@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class DistillerRenderRegionMixin {
     @Inject(method = "getBlockState", at = @At("RETURN"), cancellable = true, require = 0)
     private void petroleum$hidePreviewIron(BlockPos pos, CallbackInfoReturnable<BlockState> result) {
-        if (result.getReturnValue().is(Blocks.IRON_BLOCK) && DistillerPreviewOcclusion.hideIron(pos)) {
+        if (DistillerPreviewOcclusion.hideMaterial(pos,result.getReturnValue())) {
             result.setReturnValue(Blocks.AIR.defaultBlockState());
         }
     }

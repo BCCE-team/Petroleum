@@ -1,0 +1,208 @@
+package buildcraft.petroleum;
+
+import java.awt.AlphaComposite;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import javax.imageio.ImageIO;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+
+final class PlasticPressGuiRenderTest {
+    // @TEXTURE@
+    static final int leftPos=3,topPos=5;
+    static final Object font=new Object();
+    static class ResourceLocation {
+        final String namespace,path;
+        ResourceLocation(String ns,String path){this.namespace=ns;this.path=path;}
+        static ResourceLocation fromNamespaceAndPath(String ns,String path){return new ResourceLocation(ns,path);}
+    }
+    static final class Identifier extends ResourceLocation {
+        Identifier(String ns,String path){super(ns,path);}
+        static Identifier fromNamespaceAndPath(String ns,String path){return new Identifier(ns,path);}
+    }
+    static final class GuiPipeline {static final Object TEXTURED=new Object();}
+    static final class RenderPipelines {static final Object GUI_TEXTURED=new Object();}
+    static final class RenderSystem {
+        static ResourceLocation bound;
+        static void enableBlend(){}static void disableBlend(){}static void defaultBlendFunc(){}
+        static void setShaderTexture(int n,ResourceLocation texture){bound=texture;}
+    }
+    static final class DistillerStorage {static final int CAPACITY=16000*81;}
+    static final class PlasticPressMenu {
+        static final int WIDTH=176,HEIGHT=214,TANK_X=8,TANK_Y=52,TANK_W=16,TANK_H=38,FLOW_X=132,FLOW_Y=63,FLOW_W=18,FLOW_H=9;
+    }
+    static final class Fluid {final String id;Fluid(String id){this.id=id;}}
+    static final class Fluids {static final Fluid EMPTY=new Fluid("empty");}
+    static final class DistillerRegistry {static String name(Fluid f){return f.id;}}
+    static final class PetroleumFraction {
+        final String id;PetroleumFraction(String id){this.id=id;}
+        static PetroleumFraction byFluidId(String id){return id.equals("empty")?null:new PetroleumFraction(id);}
+        String stillSprite(){return "blocks/fluids/"+id+"/still";}
+    }
+    static final class ItemStack {
+        final int index;final String color;
+        ItemStack(int index,String color){this.index=index;this.color=color;}
+        boolean isEmpty(){return false;}
+    }
+    static final class Data {
+        int amount,count,selected,progress;
+        String color="none";
+        Fluid fluid=new Fluid("liquid_plastic");
+        int amount(){return amount;}Fluid fluid(){return fluid;}int progress(){return progress;}int recipeCount(){return count;}
+        int selectedRecipe(){return selected;}
+        ItemStack recipeStack(int index){check(index>=0&&index<count,"valid visible recipe");return new ItemStack(index,color);}
+        boolean needsAdditive(int recipe){return false;}
+    }
+    final Data menu=new Data();
+    double scrollRow;
+    static File assets;
+    static final Map<String,BufferedImage> cache=new HashMap<>();
+    static BufferedImage texture(ResourceLocation t){
+        return cache.computeIfAbsent(t.path,p->{try{return ImageIO.read(new File(assets,p));}catch(Exception e){throw new AssertionError(e);}});
+    }
+    record Drawn(int recipe,String color,int x,int y){}
+    static class GuiGraphics {
+        final BufferedImage frame=new BufferedImage(182,224,BufferedImage.TYPE_INT_ARGB);
+        final ArrayList<Drawn> items=new ArrayList<>(),decorations=new ArrayList<>();
+        int liquids,scales,slots,arrow,thumbs,thumbY;
+        boolean thumbEnabled;
+        void blit(ResourceLocation t,int x,int y,int u,int v,int w,int h,int texW,int texH){
+            if(t.namespace.equals("minecraft")){
+                check(w==12&&h==15&&x==leftPos+PlasticPressGuiLayout.SCROLL_X,"exact vanilla thumb geometry");
+                check(v==0,"vanilla thumb v");
+                if(t.path.equals("textures/gui/container/stonecutter.png")){
+                    check(texW==256&&texH==256&&(u==176||u==188),"legacy stonecutter thumb UVs");
+                    thumbEnabled=u==176;
+                }else{
+                    check(t.path.equals("textures/gui/sprites/container/stonecutter/scroller.png")||
+                          t.path.equals("textures/gui/sprites/container/stonecutter/scroller_disabled.png"),"modern vanilla thumb sprite");
+                    check(texW==12&&texH==15&&u==0,"modern thumb samples whole sprite");
+                    thumbEnabled=t.path.endsWith("/scroller.png");
+                }
+                thumbs++;thumbY=y;return;
+            }
+            BufferedImage src=texture(t);
+            check(src.getWidth()==texW&&src.getHeight()==texH,"UV atlas dimensions");
+            if(t.path.endsWith("/still.png")){
+                check(scales==0,"fluid must precede scale");
+                check(u==0&&v>=0&&v+h<=16,"samples only first still frame");liquids++;
+                check(x==leftPos+8&&w==16&&y>=topPos+52&&y+h<=topPos+90,"fluid inside tank");
+            }else if(u==239&&v==216){scales++;check(w==16&&h==38&&x==leftPos+8&&y==topPos+52,"exact tick region");}
+            else if(u==238&&v==0){slots++;check(w==18&&h==18,"user's exact slot background");}
+            else if(u==0&&v==247){arrow++;check(w>=1&&w<=18&&h==9&&x==leftPos+132&&y==topPos+63,"progress arrow region");}
+            Graphics2D g=frame.createGraphics();g.setComposite(AlphaComposite.SrcOver);
+            g.drawImage(src,x,y,x+w,y+h,u,v,u+w,v+h,null);g.dispose();
+        }
+        void blit(Object pipeline,ResourceLocation t,int x,int y,int u,int v,int w,int h,int tw,int th){blit(t,x,y,u,v,w,h,tw,th);}
+        void fill(int x,int y,int X,int Y,int color){Graphics2D g=frame.createGraphics();g.setColor(new Color(color,true));g.fillRect(x,y,X-x,Y-y);g.dispose();}
+        void flush(){}
+        void renderItem(ItemStack stack,int x,int y){items.add(new Drawn(stack.index,stack.color,x,y));}
+        void item(ItemStack stack,int x,int y){renderItem(stack,x,y);}
+        void renderItemDecorations(Object font,ItemStack stack,int x,int y){decorations.add(new Drawn(stack.index,stack.color,x,y));}
+        void itemDecorations(Object font,ItemStack stack,int x,int y){renderItemDecorations(font,stack,x,y);}
+    }
+    static final class GuiGraphicsExtractor extends GuiGraphics {}
+    static final class PoseStack extends GuiGraphics {}
+    static GuiGraphics active;
+    static final class Minecraft {
+        ItemRenderer getItemRenderer(){return new ItemRenderer();}
+    }
+    static final Minecraft minecraft=new Minecraft();
+    static final class ItemRenderer {
+        void renderAndDecorateItem(ItemStack stack,int x,int y){active.renderItem(stack,x,y);}
+        void renderGuiItemDecorations(Object font,ItemStack stack,int x,int y){active.renderItemDecorations(font,stack,x,y);}
+    }
+    static void blit(PoseStack g,int x,int y,int u,int v,int w,int h,int tw,int th){g.blit(RenderSystem.bound,x,y,u,v,w,h,tw,th);}
+    static void fill(PoseStack g,int x,int y,int X,int Y,int color){g.fill(x,y,X,Y,color);}
+    // @DRAW_PANEL@
+    // @GRAPHICS@
+    static int checks;
+    static void check(boolean b,String m){checks++;if(!b)throw new AssertionError(m);}
+    static int over(int front,int back){
+        int a=front>>>24;if(a==0)return back;if(a==255)return front;
+        int result=0xff000000;
+        for(int shift:new int[]{0,8,16}){
+            int f=(front>>>shift)&255,b=(back>>>shift)&255;
+            result|=((f*a+b*(255-a)+127)/255)<<shift;
+        }return result;
+    }
+    static boolean close(int a,int b){
+        for(int i=0;i<32;i+=8)if(Math.abs(((a>>>i)&255)-((b>>>i)&255))>1)return false;
+        return true;
+    }
+    static void solid(BufferedImage image,int x,int y,int w,int h,int color,String region){
+        for(int dy=0;dy<h;dy++)for(int dx=0;dx<w;dx++)
+            check(image.getRGB(x+dx,y+dy)==color,region+" interior");
+    }
+    public static void main(String[] args)throws Exception{
+        assets=new File(args[0]);
+        BufferedImage gui=texture(TEXTURE);
+        BufferedImage plastic=texture(new ResourceLocation("buildcraftpetroleum","textures/blocks/fluids/liquid_plastic/still.png"));
+        // Confirm exact placement against the new user-supplied atlas itself.
+        solid(gui,8,22,16,16,0xff8b8b8b,"dye");
+        solid(gui,8,104,16,16,0xff8b8b8b,"additive");
+        solid(gui,153,60,16,16,0xff8b8b8b,"output");
+        solid(gui,8,52,16,38,0xff8b8b8b,"tank");
+        solid(gui,41,17,72,108,0xff676767,"recipe panel");
+        solid(gui,117,17,12,108,0xff8b8b8b,"scrollbar");
+        for(int c=0;c<9;c++){
+            for(int r=0;r<3;r++)solid(gui,8+c*18,132+r*18,16,16,0xff8b8b8b,"inventory");
+            solid(gui,8+c*18,190,16,16,0xff8b8b8b,"hotbar");
+        }
+        check(gui.getRGB(238,0)==0xffffffff&&gui.getRGB(255,17)==0xff373737,"complete 18x18 slot sprite");
+        check(gui.getRGB(88,213)!=0&&gui.getRGB(88,214)==0,"GUI panel ends before blank atlas section");
+        var test=new PlasticPressGuiRenderTest();
+        int[] amounts={0,1,81000,5690*81,640000,DistillerStorage.CAPACITY-1,DistillerStorage.CAPACITY};
+        for(int n:amounts){
+            test.menu.amount=n;test.menu.count=0;test.menu.selected=-1;test.menu.progress=n==0?0:500;
+            var target=graphics();active=target;
+            test.drawPanel(target,0,0);
+            int h=n<=0?0:Math.max(1,Math.min(38,(int)((long)n*38/DistillerStorage.CAPACITY)));
+            check(target.liquids==(h+15)/16,"expected tile count");
+            check(target.scales==1,"one calibrated tank");
+            check(target.thumbs==1&&!target.thumbEnabled&&target.thumbY==topPos+PlasticPressGuiLayout.SCROLL_Y,"disabled original thumb");
+            check(target.arrow==(n==0?0:1),"arrow only on progress");
+            int changed=0;
+            for(int y=0;y<38;y++)for(int x=0;x<16;x++){
+                int bg=gui.getRGB(8+x,52+y),expected=bg;
+                if(y>=38-h)expected=over(plastic.getRGB(x,(y-38+48)%16),bg);
+                expected=over(gui.getRGB(239+x,216+y),expected);
+                int got=target.frame.getRGB(leftPos+8+x,topPos+52+y);
+                check(close(got,expected),"tank pixel "+x+","+y+" amount "+n);
+                if(y>=38-h&&gui.getRGB(239+x,216+y)>>>24==0&&got!=bg)changed++;
+            }
+            check(h==0?changed==0:changed>0,"visible fluid pixels");
+            int cols=test.menu.progress*18/1000;
+            for(int yy=0;yy<9;yy++)for(int xx=0;xx<18;xx++){
+                int expected=gui.getRGB(132+xx,63+yy);
+                if(xx<cols)expected=over(gui.getRGB(xx,247+yy),expected);
+                check(close(target.frame.getRGB(leftPos+132+xx,topPos+63+yy),expected),"partial progress clipping");
+            }
+        }
+        for(int count:new int[]{0,1,17,20,21,22,24,25,29,100})for(String dye:List.of("none","red","blue")){
+            test.menu.count=count;test.menu.color=dye;test.menu.selected=Math.min(5,count-1);test.menu.amount=0;
+            for(int row=0;row<=PlasticPressGuiLayout.maxRows(count);row++){
+                test.scrollRow=row;
+                var target=graphics();active=target;test.drawPanel(target,0,0);
+                int first=row*4,n=Math.min(24,Math.max(0,count-first));
+                check(target.items.size()==n&&target.slots==n,"visible item count");
+                check(target.decorations.equals(target.items),"native count decoration for every visible stack");
+                check(target.thumbs==1&&target.thumbEnabled==(count>24),"vanilla thumb state");
+                check(target.thumbY==topPos+PlasticPressGuiLayout.thumbY(row,count),"scroll thumb follows selected row");
+                for(int i=0;i<n;i++){
+                    var actual=target.items.get(i);
+                    check(actual.recipe==first+i&&actual.color.equals(dye),"correct colored recipe identity");
+                    check(actual.x==leftPos+42+i%4*18&&actual.y==topPos+18+i/4*18,"item and slot alignment");
+                    int sx=actual.x-1,sy=actual.y-1;
+                    check(sx>=leftPos+41&&sy>=topPos+17&&sx+18<=leftPos+113&&sy+18<=topPos+125,"complete slot inside grid border");
+                    check(target.frame.getRGB(sx,sy)==gui.getRGB(238,0)&&target.frame.getRGB(sx+17,sy+17)==gui.getRGB(255,17),"complete sprite corners");
+                }
+            }
+        }
+        System.out.println("PRESS_GUI_RENDER_PASS "+checks+" pixel/command checks");
+    }
+}

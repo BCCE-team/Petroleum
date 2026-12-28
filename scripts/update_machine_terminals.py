@@ -11,6 +11,7 @@ ASSETS=Path(__file__).resolve().parents[1]/'source-shared/src/main/resources/ass
 LAYOUT={
     'cracking_unit':('Screen',(37,)),
     'polymerization_unit':('Display inset',(18,19)),
+    'plastic_press':('Terminal active LCD',(33,34)),
 }
 
 def png(path,rows):

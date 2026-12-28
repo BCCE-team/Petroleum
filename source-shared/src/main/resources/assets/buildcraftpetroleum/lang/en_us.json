@@ -1,4 +1,6 @@
 {
+  "block.buildcraftpetroleum.plastic_press_part": "Plastic Press",
+  "message.buildcraftpetroleum.plastic_press.not_empty": "Empty the plastic press before dismantling.",
   "block.buildcraftpetroleum.cracking_unit_part": "Cracking Unit",
   "message.buildcraftpetroleum.cracking_unit.tanks_not_empty": "Empty the cracking unit tanks before dismantling.",
   "block.buildcraftpetroleum.atmospheric_distiller_part": "Atmospheric Distiller",
@@ -395,5 +397,15 @@
   "block.buildcraftpetroleum.polymerization_unit_part": "Polymerization Unit",
   "message.buildcraftpetroleum.polymerization_unit.not_empty": "Empty the polymerization unit before dismantling.",
   "container.buildcraftpetroleum.polymerization_unit": "Polymerization Unit",
-  "gui.buildcraftpetroleum.polymerization_unit.output": "Output"
+  "gui.buildcraftpetroleum.polymerization_unit.output": "Output",
+  "container.buildcraftpetroleum.plastic_press": "Plastic Press",
+  "gui.buildcraftpetroleum.plastic_press.liquid_plastic": "Liquid plastic",
+  "gui.buildcraftpetroleum.plastic_press.dye": "Dye (optional)",
+  "gui.buildcraftpetroleum.plastic_press.additive": "Additional material",
+  "gui.buildcraftpetroleum.plastic_press.obsidian_required": "Requires 1 obsidian",
+  "gui.buildcraftpetroleum.plastic_press.obsidian_cost": "Requires %s obsidian",
+  "gui.buildcraftpetroleum.plastic_press.cost": "Plastic: 1000 mB",
+  "gui.buildcraftpetroleum.plastic_press.liquid_cost": "Plastic: %s mB",
+  "gui.buildcraftpetroleum.plastic_press.not_colorable": "This product has no dyed variant",
+  "gui.buildcraftpetroleum.plastic_press.clear_selection": "Right-click to clear selection"
 }

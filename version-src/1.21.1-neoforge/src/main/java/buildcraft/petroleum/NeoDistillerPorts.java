@@ -20,9 +20,9 @@ final class NeoDistillerPorts {
     // BCCE's native power pipes still query the legacy connector and receiver capabilities.
 
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                BlockEntityType.Builder.<AtmosphericDistillerPortEntity>of(NeoPortEntity::new, block.get(),cracker.get(),polymerizer.get()).build(null));
+                BlockEntityType.Builder.<AtmosphericDistillerPortEntity>of(NeoPortEntity::new, block.get(),cracker.get(),polymerizer.get(),press.get()).build(null));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
@@ -31,7 +31,8 @@ final class NeoDistillerPorts {
                         !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)
                                 ? ((NeoPortEntity)port).tank : null);
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, portType.get(), (port,side)->
-                    !port.isRemoved() && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    !port.isRemoved() && (AtmosphericDistillerBlock.isItemInput(port.getBlockState(),side)||AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    && (MachineLayout.of(port.getBlockState())==MachineLayout.PRESS||!port.productStack().isEmpty()))
                     ? ((NeoPortEntity)port).products : null);
             event.registerBlockEntity(MjCapabilities.CAP_CONNECTOR, portType.get(), (port, side) ->
                     port.mjPort(side).isPresent() ? ((NeoPortEntity)port).mj : null);

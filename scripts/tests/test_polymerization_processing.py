@@ -29,8 +29,8 @@ class PolymerizationProcessingTest(unittest.TestCase):
                 self.assertIn('PetroleumFraction.LIQUID_PLASTIC',source('CrackingUnitProcessing'))
                 self.assertIn('PetroleumFraction.POLYMER_FEEDSTOCK',source('DistillerStorage'))
                 self.assertIn('progress()*1000/DistillerProcessing.TICKS',source('PolymerizationUnitMenu'))
-                self.assertIn('output.produce(plastic,BATCH,false)!=BATCH',source('PolymerizationProcessing'))
-                self.assertIn('1000*DistillerStorage.UNIT',source('PolymerizationProcessing'))
+                self.assertIn('output.produce(plastic,OUTPUT_BATCH,false)!=OUTPUT_BATCH',source('PolymerizationProcessing'))
+                self.assertIn('INPUT_BATCH=1000*DistillerStorage.UNIT, OUTPUT_BATCH=2000*DistillerStorage.UNIT',source('PolymerizationProcessing'))
                 self.assertIn('"BatchProgress"',source('DistillerStoragePersistence'))
 
     def test_processing_actual_java(self):
@@ -50,8 +50,10 @@ class PolymerizationProcessingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             work=Path(work)
             fixture=Path(__file__).parent/'polymer_fixture'
-            production=[SHARED/(n+'.java') for n in ('DistillerStorage','MachineLayout','PetroleumFraction','CrackingMode','CrackingUnitProcessing','DistillerProcessing','PolymerizationProcessing')]
+            production=[SHARED/(n+'.java') for n in ('DistillerStorage','MachineLayout','PetroleumFraction','CrackingMode','CrackingUnitProcessing','DistillerProcessing','PolymerizationProcessing','PlasticPressRecipes','PlasticPressProcessing','PlasticPressDyes')]
             subprocess.run(javac+['--release','17','-d',str(work)]+[str(p) for p in (*production,*fixture.rglob('*.java'))],check=True)
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.PolymerizationProcessingTest'],check=True)
+            subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.CrackingBalanceTest'],check=True)
+            subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.PlasticPressProcessingTest'],check=True)
 
 if __name__=='__main__':unittest.main()

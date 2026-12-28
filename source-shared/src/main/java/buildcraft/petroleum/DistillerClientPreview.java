@@ -33,10 +33,15 @@ public final class DistillerClientPreview {
     static int depth() { Preview p=preview; return p==null?4:p.layout().worldDepth(p.facing()); }
     public static float progress() { Preview p = preview; return p == null ? 0.0F : p.progress(); }
 
-    /** Test only positions; callers must additionally confirm the rendered state is an iron block. */
+    /** Position-only query for preview renderers. Chunk concealment also checks the material. */
     public static boolean hides(BlockPos pos) {
         Preview p = preview;
         return p != null && !p.dismantle() && contains(p, pos);
+    }
+
+    public static boolean hides(BlockPos pos,BlockState state) {
+        Preview p=preview;
+        return p!=null&&!p.dismantle()&&state.is(DistillerConstruction.constructionBlock(p.layout()))&&contains(p,pos);
     }
 
     /** Cancel only the target's vanilla single-block outline, not another block's outline. */
@@ -72,7 +77,7 @@ public final class DistillerClientPreview {
         // A successful world transition must never automatically start the inverse operation.
         if (heldOrigin != null && mc.level != null && mc.level.hasChunkAt(heldOrigin)) {
             BlockState transitioned = mc.level.getBlockState(heldOrigin);
-            if (heldDismantle ? transitioned.is(Blocks.IRON_BLOCK) : transitioned.getBlock() instanceof AtmosphericDistillerBlock) {
+            if (heldDismantle ? (transitioned.is(Blocks.IRON_BLOCK)||heldLayout==MachineLayout.PRESS&&transitioned.is(DistillerConstruction.constructionBlock(MachineLayout.PRESS))) : transitioned.getBlock() instanceof AtmosphericDistillerBlock) {
                 waitRelease = mc.options.keyUse.isDown();
                 resetHold(true);
             }

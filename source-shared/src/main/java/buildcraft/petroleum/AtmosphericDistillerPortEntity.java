@@ -27,6 +27,10 @@ public class AtmosphericDistillerPortEntity extends DistillerStorage implements 
         type = Objects.requireNonNull(supplier);
     }
 
+    static BlockEntityType<AtmosphericDistillerPortEntity> registeredType() {
+        return Objects.requireNonNull(type, "Atmospheric distiller port type has not been registered").get();
+    }
+
     public static AtmosphericDistillerPortEntity create(BlockPos pos, BlockState state) {
         return Objects.requireNonNull(type, "Atmospheric distiller port type has not been registered").get().create(pos, state);
     }

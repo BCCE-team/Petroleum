@@ -55,7 +55,7 @@ class CrackingGuiTest(unittest.TestCase):
             ],
             "POLYMER_RECIPES": [
                 ("PETROLEUM_GAS","POLYMER_FEEDSTOCK",1000,None,0),
-                ("NAPHTHA","POLYMER_FEEDSTOCK",750,"PETROLEUM_GAS",250),
+                ("NAPHTHA","POLYMER_FEEDSTOCK",2000,None,0),
             ],
         }
         for key, recipes in expected.items():
@@ -63,7 +63,7 @@ class CrackingGuiTest(unittest.TestCase):
             rows=re.findall(r"new Recipe\(PetroleumFraction\.([A-Z_0-9]+),PetroleumFraction\.([A-Z_0-9]+),(\d+),(?:PetroleumFraction\.([A-Z_0-9]+)|null),(\d+)\)",text)
             actual=[(feed,primary,int(a),secondary or None,int(b)) for feed,primary,a,secondary,b in rows]
             self.assertEqual(actual,recipes)
-            self.assertTrue(all(a+b==1000 for _,_,a,_,b in actual))
+            if key=="FUEL_RECIPES":self.assertTrue(all(a+b==1000 for _,_,a,_,b in actual))
             self.assertEqual(len({r[0] for r in actual}),len(actual))
         self.assertIn("second>0&&(two==Fluids.EMPTY||b.produce(two,second,false)!=second)",processing)
         self.assertIn("if(second>0)b.replaceContents",processing)

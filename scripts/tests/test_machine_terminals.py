@@ -46,8 +46,8 @@ class MachineTerminalsTest(unittest.TestCase):
                             b=states[f'facing={facing},lit=false,part={i}'];a=states[f'facing={facing},lit=true,part={i}']
                             self.assertEqual(a['model'],b['model']+'_active')
                             self.assertEqual(a.get('y'),b.get('y'))
-                    width=10 if kind=='cracking_unit' else 9
-                    self.assertEqual(faces,{(x,y) for x in range(width) for y in range(4)})
+                    width,height={'cracking_unit':(10,4),'polymerization_unit':(9,4),'plastic_press':(12,5)}[kind]
+                    self.assertEqual(faces,{(x,y) for x in range(width) for y in range(height)})
                     for key,state in states.items():
                         part=int(key.rsplit('=',1)[1])
                         self.assertEqual(state['model'].endswith('_active'),part in parts and 'lit=true' in key)

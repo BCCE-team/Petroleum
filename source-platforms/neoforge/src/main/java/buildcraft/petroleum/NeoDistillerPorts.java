@@ -21,9 +21,9 @@ final class NeoDistillerPorts {
     // BCCE's native power pipes still query the legacy connector and receiver capabilities.
 
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                new BlockEntityType<AtmosphericDistillerPortEntity>(NeoPortEntity::new, Set.of(block.get(),cracker.get(),polymerizer.get())));
+                new BlockEntityType<AtmosphericDistillerPortEntity>(NeoPortEntity::new, Set.of(block.get(),cracker.get(),polymerizer.get(),press.get())));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
@@ -32,7 +32,8 @@ final class NeoDistillerPorts {
                         !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)
                                 ? ((NeoPortEntity)port).tank : null);
             event.registerBlockEntity(Capabilities.Item.BLOCK, portType.get(), (port,side)->
-                    !port.isRemoved() && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    !port.isRemoved() && (AtmosphericDistillerBlock.isItemInput(port.getBlockState(),side)||AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    && (MachineLayout.of(port.getBlockState())==MachineLayout.PRESS||!port.productStack().isEmpty()))
                     ? ((NeoPortEntity)port).products : null);
             event.registerBlockEntity(MjCapabilities.CAP_CONNECTOR, portType.get(), (port, side) ->
                     port.mjPort(side).isPresent() ? ((NeoPortEntity)port).mj : null);
@@ -50,9 +51,17 @@ final class NeoDistillerPorts {
         public int size(){return 1;}
         public net.neoforged.neoforge.transfer.item.ItemResource getResource(int i){return i==0?net.neoforged.neoforge.transfer.item.ItemResource.of(port.productStack()):net.neoforged.neoforge.transfer.item.ItemResource.EMPTY;}
         public long getAmountAsLong(int i){return i==0?port.productStack().getCount():0;}
-        public long getCapacityAsLong(int i,net.neoforged.neoforge.transfer.item.ItemResource resource){return i==0?64:0;}
-        public boolean isValid(int i,net.neoforged.neoforge.transfer.item.ItemResource resource){return false;}
-        public int insert(int i,net.neoforged.neoforge.transfer.item.ItemResource resource,int n,net.neoforged.neoforge.transfer.transaction.TransactionContext tx){return 0;}
+        public long getCapacityAsLong(int i,net.neoforged.neoforge.transfer.item.ItemResource resource){return i==0?(resource.isEmpty()?64:resource.toStack(1).getMaxStackSize()):0;}
+        public boolean isValid(int i,net.neoforged.neoforge.transfer.item.ItemResource resource){return i==0&&!resource.isEmpty()&&port.itemPortAccepts(resource.toStack(1));}
+        public int insert(int i,net.neoforged.neoforge.transfer.item.ItemResource resource,int n,net.neoforged.neoforge.transfer.transaction.TransactionContext tx){
+            if(i!=0||n<=0||!isValid(i,resource))return 0;
+            int request=Math.min(n,resource.toStack(1).getMaxStackSize());
+            var stack=resource.toStack(request);
+            int accepted=request-port.insertProduct(stack,false).getCount();
+            if(accepted<=0)return 0;
+            if(tx!=null){updateSnapshots(tx);var next=resource.toStack(port.productStack().getCount()+accepted);port.replaceProduct(next,false);}
+            return accepted;
+        }
         public int extract(int i,net.neoforged.neoforge.transfer.item.ItemResource resource,int n,net.neoforged.neoforge.transfer.transaction.TransactionContext tx){
             if(i!=0||n<=0||resource.isEmpty()||!resource.equals(getResource(i)))return 0;
             var result=port.extractProduct(n,false);if(result.isEmpty())return 0;

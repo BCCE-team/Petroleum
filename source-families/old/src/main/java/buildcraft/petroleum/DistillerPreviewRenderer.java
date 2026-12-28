@@ -19,12 +19,14 @@ public final class DistillerPreviewRenderer {
     private static final RenderType CRACKER_GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.CRACKER_TEXTURE+".png"));
 
     private static final RenderType POLYMERIZER_GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.POLYMERIZER_TEXTURE+".png"));
+    private static final RenderType PRESS_GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.PRESS_TEXTURE+".png"));
 
     // A render-type-local depth policy avoids touching global render state outside
     // this batch. The normal depth-tested path is used when vanilla mesh concealment works.
     private static final RenderType XRAY=xray(GHOST,"petroleum_distiller_preview_xray");
     private static final RenderType CRACKER_XRAY=xray(CRACKER_GHOST,"petroleum_cracker_preview_xray");
     private static final RenderType POLYMERIZER_XRAY=xray(POLYMERIZER_GHOST,"petroleum_polymerizer_preview_xray");
+    private static final RenderType PRESS_XRAY=xray(PRESS_GHOST,"petroleum_plastic_press_preview_xray");
     private static RenderType xray(RenderType ghost,String name) {
         return new RenderType(name,ghost.format(),ghost.mode(),ghost.bufferSize(),false,true,
             () -> { ghost.setupRenderState(); RenderSystem.disableDepthTest(); RenderSystem.depthMask(false); },
@@ -67,7 +69,7 @@ public final class DistillerPreviewRenderer {
         try {
             pose.translate(pos.getX()-eye.x, pos.getY()-eye.y, pos.getZ()-eye.z);
             var buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-            RenderType type = layout==MachineLayout.POLYMERIZER ? (DistillerPreviewOcclusion.concealed(pos)?POLYMERIZER_GHOST:POLYMERIZER_XRAY) : layout==MachineLayout.CRACKER
+            RenderType type = layout==MachineLayout.PRESS ? (DistillerPreviewOcclusion.concealed(pos)?PRESS_GHOST:PRESS_XRAY) : layout==MachineLayout.POLYMERIZER ? (DistillerPreviewOcclusion.concealed(pos)?POLYMERIZER_GHOST:POLYMERIZER_XRAY) : layout==MachineLayout.CRACKER
                     ? (DistillerPreviewOcclusion.concealed(pos)?CRACKER_GHOST:CRACKER_XRAY)
                     : (DistillerPreviewOcclusion.concealed(pos)?GHOST:XRAY);
             VertexConsumer ghost = buffer.getBuffer(type);

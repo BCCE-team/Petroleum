@@ -19,6 +19,8 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     private int progress;
     private CrackingMode crackingMode=CrackingMode.FUEL;
     private String crackingBatch="";
+    private int pressRecipe=-1;
+    private ItemStack pressPreview=ItemStack.EMPTY;
     DistillerStorage(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type,pos,state); }
     final boolean input() { MachineLayout layout=MachineLayout.of(getBlockState()); return layout!=null && getBlockState().getValue(AtmosphericDistillerBlock.PART)==layout.inputPart; }
     final boolean canExtractExternally() { return !input() || MachineLayout.of(getBlockState())!=MachineLayout.DISTILLER; }
@@ -56,6 +58,37 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     @Override final int savedCrackingMode(){return crackingController()?crackingMode.id:CrackingMode.FUEL.id;}
     @Override final void restoreCrackingMode(int id){crackingMode=crackingController()?CrackingMode.byId(id):CrackingMode.FUEL;}
 
+    final boolean pressController(){return MachineLayout.of(getBlockState())==MachineLayout.PRESS&&energyCapacity()>0;}
+    final int pressRecipe(){return pressController()?pressRecipe:-1;}
+    final boolean selectPressRecipe(int recipe){
+        if(!available()||!pressController()||recipe!=-1&&!PlasticPressRecipes.valid(recipe))return false;
+        if(pressRecipe!=recipe){pressRecipe=recipe;resetPressBatch();setChanged();}
+        return true;
+    }
+    final void preparePressBatch(ItemStack result){
+        if(pressPreview.isEmpty()||!BundleStorage.sameItem(pressPreview,result)||pressPreview.getCount()!=result.getCount()){
+            progress=0;pressPreview=result.copy();setChanged();
+        }
+    }
+    final void advancePressProgress(){progress++;setChanged();if(progress==1||(progress&1)==0)syncPress();}
+    final void resetPressBatch(){
+        if(progress!=0||!pressPreview.isEmpty()){progress=0;pressPreview=ItemStack.EMPTY;setChanged();syncPress();}
+    }
+    final void finishPressBatch(long cost){finishBatch(cost);pressPreview=ItemStack.EMPTY;}
+    final int pressRenderProgress(){return pressController()&&!pressPreview.isEmpty()?progress:0;}
+    final ItemStack pressRenderStack(){return pressController()?pressPreview.copy():ItemStack.EMPTY;}
+    final void syncPress(){
+        if(available()&&pressController())
+            PlasticPressSync.send(this);
+    }
+    @Override final int savedPressRecipe(){return pressRecipe();}
+    @Override final ItemStack savedPressPreview(){return pressRenderStack();}
+    @Override final void restorePressRecipe(int id,ItemStack preview){
+        pressRecipe=pressController()&&PlasticPressRecipes.valid(id)?id:-1;
+        pressPreview=pressRecipe>=0&&progress>0?preview.copy():ItemStack.EMPTY;
+        if(pressController()&&pressPreview.isEmpty())progress=0;
+    }
+
     final void advanceProgress() { progress++; setChanged(); }
     // Called only after all batch participants have passed preflight, before change notifications.
     final void finishBatch() { finishBatch(DistillerProcessing.COST); }
@@ -66,12 +99,39 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
         if(MachineLayout.of(getBlockState())==MachineLayout.DISTILLER) return DistillerRegistry.isOil(candidate);
         if(MachineLayout.of(getBlockState())==MachineLayout.POLYMERIZER)
             return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.POLYMER_FEEDSTOCK;
+        if(MachineLayout.of(getBlockState())==MachineLayout.PRESS)
+            return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.LIQUID_PLASTIC;
         return CrackingUnitProcessing.acceptsFeed(candidate);
     }
     final boolean productPort(){MachineLayout kind=MachineLayout.of(getBlockState()); return kind!=null && kind.itemSide(getBlockState().getValue(AtmosphericDistillerBlock.PART))!=null;}
+    final boolean itemInputPort(){
+        MachineLayout kind=MachineLayout.of(getBlockState());
+        return kind==MachineLayout.PRESS&&kind.itemInputSide(getBlockState().getValue(AtmosphericDistillerBlock.PART))!=null;
+    }
+    final boolean itemPortAccepts(ItemStack stack){
+        if(!itemInputPort()||stack.isEmpty())return false;
+        return getBlockState().getValue(AtmosphericDistillerBlock.PART)==PlasticPressProcessing.DYE_PART
+                ?PlasticPressRecipes.isDye(stack):PlasticPressRecipes.isAdditive(stack);
+    }
     final ItemStack productStack(){return product.copy();}
+    // Vanilla menu slots require the live stack for split/merge operations.
+    final ItemStack menuProductStack(){return product;}
+    final void menuProductChanged(){
+        if(product.isEmpty())product=ItemStack.EMPTY;
+        else if(itemInputPort()&&!itemPortAccepts(product))throw new IllegalStateException("Invalid press ingredient slot");
+        setChanged();
+    }
+    /** Native adapters share the same transactional insertion/preflight. */
+    final ItemStack insertProduct(ItemStack offered,boolean execute){
+        if(!available()||!itemPortAccepts(offered)||!product.isEmpty()&&!BundleStorage.sameItem(product,offered))return offered.copy();
+        int n=Math.min(offered.getCount(),offered.getMaxStackSize()-product.getCount());
+        if(n<=0)return offered.copy();
+        if(execute){ItemStack next=product.isEmpty()?offered.copy():product.copy();next.setCount(product.getCount()+n);replaceProduct(next,true);}
+        ItemStack rest=offered.copy();rest.shrink(n);return rest;
+    }
     final void replaceProduct(ItemStack stack,boolean dirty){
-        product=productPort()?stack.copy():ItemStack.EMPTY;
+        product=productPort()||itemPortAccepts(stack)?stack.copy():ItemStack.EMPTY;
+        if(!product.isEmpty()&&product.getCount()>product.getMaxStackSize())product.setCount(product.getMaxStackSize());
         if(dirty)setChanged();
     }
     final ItemStack extractProduct(int requested,boolean execute){
@@ -96,7 +156,7 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     }
     /** Internal production preflight. Output pipes may extract but may never insert. */
     final int produce(Fluid candidate,int offered,boolean execute) {
-        if(!available() || input() || energyCapacity()!=0 || candidate==Fluids.EMPTY || offered<=0 || (amount>0 && candidate!=fluid)) return 0;
+        if(!available() || input() || energyCapacity()!=0 || itemInputPort() || MachineLayout.of(getBlockState())==MachineLayout.PRESS || candidate==Fluids.EMPTY || offered<=0 || (amount>0 && candidate!=fluid)) return 0;
         int n=Math.min(offered,CAPACITY-amount);
         if(execute && n>0) replaceContents(candidate,amount+n,true);
         return n;
@@ -116,7 +176,7 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     @Override final int savedAmount(){return amount;}
     @Override final long savedEnergy(){return energy;}
     @Override final int savedProgress(){return progress;}
-    @Override final void restoreProgress(int ticks){progress=Math.max(0,Math.min(DistillerProcessing.TICKS-1,ticks));}
+    @Override final void restoreProgress(int ticks){progress=Math.max(0,Math.min((pressController()?PlasticPressProcessing.TICKS:DistillerProcessing.TICKS)-1,ticks));}
     @Override final void restore(String id,int n,long mj){
         Fluid f=DistillerRegistry.fluid(id);
         replaceContents(f,f==Fluids.EMPTY?0:n,false);

@@ -191,6 +191,8 @@ def write(model):
     (ASSETS/'preview/polymerization_unit.mesh').write_bytes(mesh)
     atlas=base64.b64decode(model['textures'][0]['source'].split(',',1)[1],validate=True)
     (ASSETS/'textures/block/polymerization_unit.png').write_bytes(atlas)
+    from recolor_machine_ports import recolor_machine
+    recolor_machine('polymerization_unit', ASSETS)
     src=SHAPES.read_text()
     head, rest=src.split('    private static final double[][] BOXES = {\n',1)
     _, tail=rest.split('    };\n',1)

@@ -35,6 +35,8 @@ final class DistillerMenu extends AbstractContainerMenu {
     static MenuType<DistillerMenu> type(){return Objects.requireNonNull(type).get();}
     static MenuType<DistillerMenu> createType(){return PlatformMenus.create((id,inventory,buf)->new DistillerMenu(id,inventory));}
     static SimpleMenuProvider provider(ServerPlayer player,BlockPos origin,Direction facing,BlockPos clicked){
+        if(MachineLayout.of(DistillerMenuPlatform.level(player).getBlockState(clicked))==MachineLayout.PRESS)
+            return PlasticPressMenu.provider(player,origin,facing,clicked);
         if(MachineLayout.of(DistillerMenuPlatform.level(player).getBlockState(clicked))==MachineLayout.POLYMERIZER)
             return PolymerizationUnitMenu.provider(player,origin,facing,clicked);
         if(MachineLayout.of(DistillerMenuPlatform.level(player).getBlockState(clicked))==MachineLayout.CRACKER)

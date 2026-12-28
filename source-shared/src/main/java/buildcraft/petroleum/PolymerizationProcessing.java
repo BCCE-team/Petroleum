@@ -7,11 +7,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
-/** One bucket of polymer feedstock becomes one bucket of liquid plastic. */
+/** One bucket of polymer feedstock becomes two buckets of liquid plastic. */
 final class PolymerizationProcessing {
     static final int TICKS=DistillerProcessing.TICKS;
     static final long COST=DistillerProcessing.COST; // 800 MJ per bucket, 200 ticks
-    static final int BATCH=1000*DistillerStorage.UNIT;
+    static final int INPUT_BATCH=1000*DistillerStorage.UNIT, OUTPUT_BATCH=2000*DistillerStorage.UNIT;
 
     private PolymerizationProcessing(){}
 
@@ -30,19 +30,19 @@ final class PolymerizationProcessing {
         var input=DistillerProcessing.port(level,origin,facing,layout,layout.inputPart);
         if(input==null)return false;
         if(!input.accepts(input.fluid())){controller.resetProgress();return false;}
-        if(controller.energy()<COST||input.amount()<BATCH)return false;
+        if(controller.energy()<COST||input.amount()<INPUT_BATCH)return false;
 
         var output=DistillerProcessing.port(level,origin,facing,layout,9);
         String id=Petroleum.ID+":"+PetroleumFraction.LIQUID_PLASTIC.id;
         Fluid plastic=DistillerRegistry.fluid(id);
         if(output==null||plastic==null||plastic==Fluids.EMPTY||!id.equals(DistillerRegistry.name(plastic))
-                ||output.produce(plastic,BATCH,false)!=BATCH
+                ||output.produce(plastic,OUTPUT_BATCH,false)!=OUTPUT_BATCH
                 ||!DistillerConstruction.machinePattern(level,new DistillerConstruction.Selection(layout,origin,facing)))return false;
 
         if(controller.progress()+1<TICKS){controller.advanceProgress();return true;}
         // Preflight succeeded. Change all three participants before sending any notification.
-        input.replaceContents(input.fluid(),input.amount()-BATCH,false);
-        output.replaceContents(plastic,output.amount()+BATCH,false);
+        input.replaceContents(input.fluid(),input.amount()-INPUT_BATCH,false);
+        output.replaceContents(plastic,output.amount()+OUTPUT_BATCH,false);
         controller.finishBatch(COST);
         input.setChanged();
         output.setChanged();

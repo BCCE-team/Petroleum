@@ -8,7 +8,8 @@ import net.minecraft.world.level.block.state.BlockState;
 enum MachineLayout {
     DISTILLER(4,4,8,1,8,17),
     CRACKER(6,3,8,6,3,37),
-    POLYMERIZER(5,3,4,12,5,18,19);
+    POLYMERIZER(5,3,4,12,5,18,19),
+    PRESS(5,4,3,17,5,33,34);
 
     final int width, depth, height, count, energyPart, inputPart;
     final int[] terminalParts;
@@ -52,9 +53,11 @@ enum MachineLayout {
     float rotateZ(float x,float z,Direction facing) {
         return switch(facing) { case EAST -> x; case SOUTH -> depth-z; case WEST -> width-x; default -> z; };
     }
-    Direction energySide() { return this==POLYMERIZER ? Direction.SOUTH : this==CRACKER ? Direction.WEST : Direction.NORTH; }
-    Direction itemSide(int part) { return this==POLYMERIZER && part==9 ? Direction.EAST : null; }
+    Direction energySide() { return this==POLYMERIZER ? Direction.SOUTH : this==PRESS ? Direction.SOUTH : this==CRACKER ? Direction.WEST : Direction.NORTH; }
+    Direction itemSide(int part) { return this==PRESS && part==9 ? Direction.EAST : this==POLYMERIZER && part==9 ? Direction.EAST : null; }
+    Direction itemInputSide(int part) { return this==PRESS && (part==1 || part==3) ? Direction.NORTH : null; }
     Direction fluidSide(int part) {
+        if (this==PRESS) return part==inputPart ? Direction.WEST : null;
         if (this==POLYMERIZER) return part==inputPart ? Direction.WEST : part==9 ? Direction.EAST : null;
         if (this==CRACKER) {
             // Generated from the physical flange centers: x + 6*z + 18*y.

@@ -21,12 +21,14 @@ final class ForgeDistiller {
         var block = BLOCKS.register(NAME, () -> new AtmosphericDistillerBlock(ForgeDistillerProperties.create()));
         var cracker = BLOCKS.register("cracking_unit_part", () -> new AtmosphericDistillerBlock(ForgeDistillerProperties.create(), MachineLayout.CRACKER));
         var polymerizer=BLOCKS.register("polymerization_unit_part", () -> new AtmosphericDistillerBlock(ForgeDistillerProperties.create(), MachineLayout.POLYMERIZER));
+        var press=BLOCKS.register("plastic_press_part", () -> new AtmosphericDistillerBlock(ForgeDistillerProperties.create(), MachineLayout.PRESS));
         BLOCKS.register(modBus);
         var menu=MENUS.register("atmospheric_distiller",DistillerMenu::createType);DistillerMenu.bind(menu);
         var crackingMenu=MENUS.register("cracking_unit",CrackingUnitMenu::createType);CrackingUnitMenu.bind(crackingMenu);
         var polymerMenu=MENUS.register("polymerization_unit",PolymerizationUnitMenu::createType);PolymerizationUnitMenu.bind(polymerMenu);
+        var pressMenu=MENUS.register("plastic_press",PlasticPressMenu::createType);PlasticPressMenu.bind(pressMenu);
         MENUS.register(modBus);
-        ForgeDistillerPorts.register(modBus, block, cracker,polymerizer);
+        ForgeDistillerPorts.register(modBus, block, cracker,polymerizer,press);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, ForgeDistiller::rightClickBlock);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (BlockEvent.BreakEvent event) -> {
             if (MultiblockIntegrity.isProtected(event.getState())) event.setCanceled(true);

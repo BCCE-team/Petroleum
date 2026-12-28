@@ -10,12 +10,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Conceal iron only from the client chunk mesh, never from the game world. */
+/** Conceal construction material only from the client chunk mesh, never from the game world. */
 @Mixin(RenderSectionRegion.class)
 public abstract class DistillerGhostRegionMixin {
     @Inject(method="getBlockState", at=@At("RETURN"), cancellable=true)
     private void petroleum$previewIron(BlockPos pos, CallbackInfoReturnable<BlockState> cir) {
-        if (cir.getReturnValue().is(Blocks.IRON_BLOCK) && DistillerPreviewOcclusion.hideIron(pos)) {
+        if (DistillerPreviewOcclusion.hideMaterial(pos,cir.getReturnValue())) {
             cir.setReturnValue(Blocks.AIR.defaultBlockState());
         }
     }

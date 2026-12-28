@@ -10,7 +10,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -132,7 +131,7 @@ public final class DistillerHoldServer {
             boolean valid = target.dismantle()
                     ? DistillerConstruction.machinePattern(target.level(), target.selection())
                       && DistillerConstruction.emptyTanks(target.level(), target.selection())
-                    : target.level().getBlockState(hit.getBlockPos()).is(Blocks.IRON_BLOCK)
+                    : target.level().getBlockState(hit.getBlockPos()).is(DistillerConstruction.constructionBlock(target.selection().layout()))
                       && DistillerConstruction.ironPattern(target.level(), target.selection());
             if (!valid) it.remove();
         }
