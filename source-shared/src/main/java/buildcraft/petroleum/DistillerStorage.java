@@ -1,6 +1,7 @@
 package buildcraft.petroleum;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -12,6 +13,7 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     static final long MJ_CAPACITY = 1000_000_000L;
     static final int[] TANK_PARTS = {8, 107, 88, 75, 56, 43};
     private Fluid fluid = Fluids.EMPTY;
+    private ItemStack product=ItemStack.EMPTY;
     private int amount;
     private long energy;
     private int progress;
@@ -19,7 +21,7 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     private String crackingBatch="";
     DistillerStorage(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type,pos,state); }
     final boolean input() { MachineLayout layout=MachineLayout.of(getBlockState()); return layout!=null && getBlockState().getValue(AtmosphericDistillerBlock.PART)==layout.inputPart; }
-    final boolean canExtractExternally() { return !input() || MachineLayout.of(getBlockState())==MachineLayout.CRACKER; }
+    final boolean canExtractExternally() { return !input() || MachineLayout.of(getBlockState())!=MachineLayout.DISTILLER; }
     final long energyCapacity() {
         MachineLayout layout=MachineLayout.of(getBlockState());
         return layout!=null && getBlockState().getValue(AtmosphericDistillerBlock.PART)==layout.energyPart?MJ_CAPACITY:0;
@@ -62,8 +64,24 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     final boolean accepts(Fluid candidate) {
         if(!input() || candidate==Fluids.EMPTY) return false;
         if(MachineLayout.of(getBlockState())==MachineLayout.DISTILLER) return DistillerRegistry.isOil(candidate);
+        if(MachineLayout.of(getBlockState())==MachineLayout.POLYMERIZER)
+            return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.POLYMER_FEEDSTOCK;
         return CrackingUnitProcessing.acceptsFeed(candidate);
     }
+    final boolean productPort(){MachineLayout kind=MachineLayout.of(getBlockState()); return kind!=null && kind.itemSide(getBlockState().getValue(AtmosphericDistillerBlock.PART))!=null;}
+    final ItemStack productStack(){return product.copy();}
+    final void replaceProduct(ItemStack stack,boolean dirty){
+        product=productPort()?stack.copy():ItemStack.EMPTY;
+        if(dirty)setChanged();
+    }
+    final ItemStack extractProduct(int requested,boolean execute){
+        if(!available()||!productPort()||requested<=0||product.isEmpty())return ItemStack.EMPTY;
+        ItemStack extracted=product.copy(); extracted.setCount(Math.min(requested,product.getCount()));
+        if(execute){ItemStack rest=product.copy();rest.shrink(extracted.getCount());replaceProduct(rest,true);}
+        return extracted;
+    }
+    @Override final ItemStack savedProduct(){return productStack();}
+    @Override final void restoreProduct(ItemStack stack){replaceProduct(stack,false);}
     final int insert(Fluid candidate, int offered, boolean execute) {
         if (!available() || !accepts(candidate) || offered <= 0 || (amount > 0 && fluid != candidate)) return 0;
         int n=Math.min(offered,CAPACITY-amount);
@@ -78,7 +96,7 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     }
     /** Internal production preflight. Output pipes may extract but may never insert. */
     final int produce(Fluid candidate,int offered,boolean execute) {
-        if(!available() || input() || candidate==Fluids.EMPTY || offered<=0 || (amount>0 && candidate!=fluid)) return 0;
+        if(!available() || input() || energyCapacity()!=0 || candidate==Fluids.EMPTY || offered<=0 || (amount>0 && candidate!=fluid)) return 0;
         int n=Math.min(offered,CAPACITY-amount);
         if(execute && n>0) replaceContents(candidate,amount+n,true);
         return n;

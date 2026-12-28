@@ -11,6 +11,6 @@ public final class NeoDistillerPreviewBootstrap {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) { event.enqueueWork(DistillerGhostRenderer::register); }
     @SubscribeEvent public static void registerScreens(net.neoforged.neoforge.registries.RegisterEvent event){
         if(!event.getRegistryKey().equals(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN))return;
-        buildcraft.lib.platform.client.PlatformClientRegistration.screens(event).register(DistillerMenu.type(),DistillerScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.screens(event).register(CrackingUnitMenu.type(),CrackingUnitScreen::new);
+        buildcraft.lib.platform.client.PlatformClientRegistration.screens(event).register(DistillerMenu.type(),DistillerScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.screens(event).register(CrackingUnitMenu.type(),CrackingUnitScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.screens(event).register(PolymerizationUnitMenu.type(),PolymerizationUnitScreen::new);
     }
 }

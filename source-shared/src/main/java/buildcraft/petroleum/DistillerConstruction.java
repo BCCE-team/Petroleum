@@ -29,17 +29,17 @@ public final class DistillerConstruction {
     // Avoid reentrant hooks while replacing the complete pattern. Every interaction is on the world thread.
     private static final ThreadLocal<Boolean> FORMING = ThreadLocal.withInitial(() -> false);
     private static final int QUIET_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
-    private static AtmosphericDistillerBlock distiller, cracker;
+    private static AtmosphericDistillerBlock distiller, cracker, polymerizer;
 
     record Selection(MachineLayout layout, BlockPos origin, Direction facing) {}
 
     private DistillerConstruction() {}
 
     static void bind(AtmosphericDistillerBlock block) {
-        if (block.layout() == MachineLayout.CRACKER) cracker = block; else distiller = block;
+        switch(block.layout()) { case CRACKER -> cracker=block; case DISTILLER -> distiller=block; case POLYMERIZER -> polymerizer=block; }
     }
 
-    private static AtmosphericDistillerBlock block(MachineLayout layout) { return layout == MachineLayout.CRACKER ? cracker : distiller; }
+    private static AtmosphericDistillerBlock block(MachineLayout layout) { return switch(layout) { case CRACKER -> cracker; case DISTILLER -> distiller; case POLYMERIZER -> polymerizer; }; }
 
     static int turns(Direction facing) {
         switch (facing) {
@@ -109,7 +109,10 @@ public final class DistillerConstruction {
         if(large.ambiguous()) return null;
         if(large.origin()!=null) return new Selection(MachineLayout.CRACKER,large.origin(),facing);
         Search small=search(level,clicked,MachineLayout.DISTILLER,facing);
-        return small.ambiguous() || small.origin()==null?null:new Selection(MachineLayout.DISTILLER,small.origin(),facing);
+        if(small.ambiguous()) return null;
+        if(small.origin()!=null) return new Selection(MachineLayout.DISTILLER,small.origin(),facing);
+        Search polymer=search(level,clicked,MachineLayout.POLYMERIZER,facing);
+        return polymer.ambiguous()||polymer.origin()==null?null:new Selection(MachineLayout.POLYMERIZER,polymer.origin(),facing);
     }
 
     public static BlockPos findUniqueIronOrigin(Level level, BlockPos clicked) {
@@ -133,27 +136,10 @@ public final class DistillerConstruction {
 
     /** Update the visual terminal only on a complete, intact server-side machine. No processing is performed here. */
     public static boolean setTerminalLit(Level level, BlockPos anyMachinePart, boolean lit) {
-        if (distiller == null || level.isClientSide() || FORMING.get() || !ready(level, anyMachinePart)) return false;
-        BlockState clicked = level.getBlockState(anyMachinePart);
-        if (!clicked.is(distiller)) return false;
-        Direction facing = clicked.getValue(AtmosphericDistillerBlock.FACING);
-        BlockPos origin = originOf(anyMachinePart, clicked.getValue(AtmosphericDistillerBlock.PART), facing);
-        BlockPos terminal = origin.offset(rotatedOffset(AtmosphericDistillerBlock.TERMINAL_PART, facing));
-        for (int part = 0; part < PART_COUNT; part++) {
-            BlockPos pos = origin.offset(rotatedOffset(part, facing));
-            if (!ready(level, pos)) return false;
-            BlockState actual = level.getBlockState(pos);
-            if (!actual.is(distiller)) return false;
-            BlockState expected = partState(part, facing);
-            if (part == AtmosphericDistillerBlock.TERMINAL_PART) expected = expected.setValue(AtmosphericDistillerBlock.LIT,
-                    actual.getValue(AtmosphericDistillerBlock.LIT));
-            if (!actual.equals(expected)) return false;
-        }
-        BlockState before = level.getBlockState(terminal);
-        BlockState after = before.setValue(AtmosphericDistillerBlock.LIT, lit);
-        if (before.equals(after)) return true;
-        level.setBlock(terminal, after, Block.UPDATE_CLIENTS);
-        return level.getBlockState(terminal).equals(after);
+        if (!(level instanceof ServerLevel server) || FORMING.get() || !ready(level, anyMachinePart)) return false;
+        Selection target=formedTarget(anyMachinePart,level.getBlockState(anyMachinePart));
+        if(target==null||!machinePattern(level,target))return false;
+        return DistillerProcessing.terminal(server,target.origin(),target.facing(),target.layout(),lit);
     }
 
     private record Change(BlockPos pos, BlockState before, BlockState after) {}
@@ -172,7 +158,7 @@ public final class DistillerConstruction {
             BlockState actual=level.getBlockState(pos);
             if(!actual.is(expectedBlock)) return false;
             BlockState expected=partState(kind,part,facing);
-            if(part==kind.terminalPart) expected=expected.setValue(AtmosphericDistillerBlock.LIT,actual.getValue(AtmosphericDistillerBlock.LIT));
+            if(kind.isTerminalPart(part)) expected=expected.setValue(AtmosphericDistillerBlock.LIT,actual.getValue(AtmosphericDistillerBlock.LIT));
             if(!actual.equals(expected)) return false;
         }
         return true;
@@ -190,7 +176,7 @@ public final class DistillerConstruction {
             BlockState state=level.getBlockState(pos);
             if(!state.is(block(kind))) return false;
             if(!AtmosphericDistillerBlock.isPortPart(state)) continue;
-            if(!(level.getBlockEntity(pos) instanceof AtmosphericDistillerPortEntity port) || port.isRemoved() || port.amount()!=0) return false;
+            if(!(level.getBlockEntity(pos) instanceof AtmosphericDistillerPortEntity port) || port.isRemoved() || port.amount()!=0 || !port.productStack().isEmpty()) return false;
             for(Direction side:Direction.values())
                 if(AtmosphericDistillerBlock.isFluidPort(state,side)&&!DistillerTankAccess.empty(level,pos,state,port,side)) return false;
         }
@@ -226,7 +212,7 @@ public final class DistillerConstruction {
             if(target==null||!machinePattern(level,target)) return InteractionResult.FAIL;
             if(level instanceof ServerLevel server&&!emptyTanks(server,target)) {
                 if(player instanceof ServerPlayer sp&&sp.connection!=null)
-                    sp.sendSystemMessage(Component.translatable(target.layout()==MachineLayout.CRACKER?"message.buildcraftpetroleum.cracking_unit.tanks_not_empty":"message.buildcraftpetroleum.distiller.tanks_not_empty"),true);
+                    sp.sendSystemMessage(Component.translatable(switch(target.layout()) { case CRACKER -> "message.buildcraftpetroleum.cracking_unit.tanks_not_empty"; case POLYMERIZER -> "message.buildcraftpetroleum.polymerization_unit.not_empty"; case DISTILLER -> "message.buildcraftpetroleum.distiller.tanks_not_empty"; }),true);
                 return InteractionResult.FAIL;
             }
         } else {

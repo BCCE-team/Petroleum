@@ -46,7 +46,7 @@ class CrackingUnitTest(unittest.TestCase):
             for turn,d in enumerate(DIRECTIONS):
                 for lit in ('false','true'):
                     item=variants[f'facing={d},lit={lit},part={part}']
-                    self.assertEqual(item['model'],p['model'])
+                    self.assertEqual(item['model'],p['model']+('_active' if part==37 and lit=='true' else ''))
                     self.assertEqual(item.get('y',0),90*turn)
         self.assertGreater(total_faces,1000)
 
@@ -126,7 +126,7 @@ class CrackingUnitTest(unittest.TestCase):
         self.assertEqual({p['center_xyz_model_pixels'][1] for p in ports},{8})
         # The block adapter and geometry must agree; the old upper and rear ports are gone.
         java=(SHARED/'MachineLayout.java').read_text()
-        self.assertIn('CRACKER(6,3,8,6,3,-1)',java)
+        self.assertIn('CRACKER(6,3,8,6,3,37)',java)
         self.assertIn('case 3 -> Direction.NORTH; case 11 -> Direction.EAST; case 15 -> Direction.SOUTH;',java)
         self.assertIn('this==CRACKER ? Direction.WEST : Direction.NORTH',java)
         delta={'north':(0,-1),'east':(1,0),'south':(0,1),'west':(-1,0)}

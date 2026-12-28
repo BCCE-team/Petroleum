@@ -12,7 +12,9 @@ public final class DistillerPreviewMesh {
     public static final float[] VERTICES = load("atmospheric_distiller");
     public static final String CRACKER_TEXTURE = "block/cracking_unit";
     private static final float[] CRACKER_VERTICES = load("cracking_unit");
-    static float[] vertices(MachineLayout layout) { return layout==MachineLayout.CRACKER?CRACKER_VERTICES:VERTICES; }
+    public static final String POLYMERIZER_TEXTURE = "block/polymerization_unit";
+    private static final float[] POLYMERIZER_VERTICES=load("polymerization_unit");
+    static float[] vertices(MachineLayout layout) { return switch(layout) {case POLYMERIZER -> POLYMERIZER_VERTICES; case CRACKER -> CRACKER_VERTICES; case DISTILLER -> VERTICES;}; }
     private DistillerPreviewMesh() {}
 
     private static float[] load(String name) {

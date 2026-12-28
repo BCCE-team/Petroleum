@@ -66,7 +66,7 @@ class MultiblockIntegrityTest(unittest.TestCase):
         self.assertIn("MultiblockIntegrity.replace(level, c.pos(), c.after(), c.before(), QUIET_FLAGS)", use)
         block = (java / "AtmosphericDistillerBlock.java").read_text()
         self.assertIn("extends ProtectedMultiblockBlock", block)
-        self.assertIn("before.getValue(PART) == TERMINAL_PART", block)
+        self.assertIn("layout.isTerminalPart(before.getValue(PART))", block)
 
 
 if __name__ == "__main__":

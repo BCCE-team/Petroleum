@@ -87,6 +87,14 @@
     {
       "type": "minecraft:single",
       "resource": "buildcraftpetroleum:blocks/fluids/vacuum_gas_oil/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/liquid_plastic/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/liquid_plastic/flow"
     }
   ]
 }

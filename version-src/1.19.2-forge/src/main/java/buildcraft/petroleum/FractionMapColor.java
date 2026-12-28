@@ -6,6 +6,7 @@ final class FractionMapColor {
     private FractionMapColor() {}
     static MaterialColor of(PetroleumFraction fraction) {
         return switch (fraction) {
+            case LIQUID_PLASTIC -> MaterialColor.SNOW;
             case PETROLEUM_GAS, POLYMER_FEEDSTOCK -> MaterialColor.COLOR_LIGHT_GRAY;
             case NAPHTHA, KEROSENE_FRACTION, AI_92 -> MaterialColor.COLOR_YELLOW;
             case GAS_OIL -> MaterialColor.COLOR_ORANGE;

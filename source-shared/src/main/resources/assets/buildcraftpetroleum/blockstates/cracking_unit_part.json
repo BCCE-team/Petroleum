@@ -1114,14 +1114,14 @@
       "model": "buildcraftpetroleum:block/cracking_unit/part_037"
     },
     "facing=north,lit=true,part=37": {
-      "model": "buildcraftpetroleum:block/cracking_unit/part_037"
+      "model": "buildcraftpetroleum:block/cracking_unit/part_037_active"
     },
     "facing=east,lit=false,part=37": {
       "model": "buildcraftpetroleum:block/cracking_unit/part_037",
       "y": 90
     },
     "facing=east,lit=true,part=37": {
-      "model": "buildcraftpetroleum:block/cracking_unit/part_037",
+      "model": "buildcraftpetroleum:block/cracking_unit/part_037_active",
       "y": 90
     },
     "facing=south,lit=false,part=37": {
@@ -1129,7 +1129,7 @@
       "y": 180
     },
     "facing=south,lit=true,part=37": {
-      "model": "buildcraftpetroleum:block/cracking_unit/part_037",
+      "model": "buildcraftpetroleum:block/cracking_unit/part_037_active",
       "y": 180
     },
     "facing=west,lit=false,part=37": {
@@ -1137,7 +1137,7 @@
       "y": 270
     },
     "facing=west,lit=true,part=37": {
-      "model": "buildcraftpetroleum:block/cracking_unit/part_037",
+      "model": "buildcraftpetroleum:block/cracking_unit/part_037_active",
       "y": 270
     },
     "facing=north,lit=false,part=38": {

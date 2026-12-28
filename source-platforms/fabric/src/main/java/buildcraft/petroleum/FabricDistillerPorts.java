@@ -19,19 +19,23 @@ import net.minecraft.world.level.block.Block;
 final class FabricDistillerPorts {
     private FabricDistillerPorts() {}
 
-    static void register(Block block,Block cracker) {
+    static void register(Block block,Block cracker,Block polymerizer) {
         var type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 FabricBitumenPlatform.id("atmospheric_distiller_port"),
-                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker).build());
+                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker,polymerizer).build());
         AtmosphericDistillerPortEntity.setType(() -> type);
         FluidStorage.SIDED.registerForBlockEntity((port, side) ->
                 !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)
                         ? ((FabricPortEntity)port).tank : null, type);
+        net.fabricmc.fabric.api.transfer.v1.item.ItemStorage.SIDED.registerForBlockEntity((port,side)->
+                !port.isRemoved() && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                ? ((FabricPortEntity)port).products : null,type);
     }
 
     // BCCE Fabric pipes resolve their native MJ capability through this provider.
     private static final class FabricPortEntity extends AtmosphericDistillerPortEntity implements IBCCapabilityProvider {
         private final DistillerNativeTank tank=new DistillerNativeTank(this);
+        private final PolymerizerNativeOutput products=new PolymerizerNativeOutput(this);
         private final IMjReceiver MJ_INPUT = new IMjReceiver() {
             @Override public boolean canConnect(IMjConnector other) { return true; }
             @Override public long getPowerRequested() { return energyCapacity()-energy(); }

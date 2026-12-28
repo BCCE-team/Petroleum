@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from materialize_sources import ROOT, registry, materialize
 
 PACKAGE = 'src/main/java/buildcraft/petroleum'
-IDS = ('petroleum_gas', 'naphtha', 'kerosene_fraction', 'gas_oil', 'mazut', 'polymer_feedstock', 'ai_92', 'ai_95', 'ai_98', 'vacuum_gas_oil')
+IDS = ('petroleum_gas', 'naphtha', 'kerosene_fraction', 'gas_oil', 'mazut', 'polymer_feedstock', 'ai_92', 'ai_95', 'ai_98', 'vacuum_gas_oil', 'liquid_plastic')
 
 
 class FractionRegistrationTest(unittest.TestCase):

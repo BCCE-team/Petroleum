@@ -1,0 +1,130 @@
+package buildcraft.petroleum;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import javax.imageio.ImageIO;
+import java.util.*;
+
+final class PolymerizationTankRenderTest {
+    static final ResourceLocation TEXTURE=new ResourceLocation("buildcraftpetroleum","textures/gui/polymerization.png");
+    static final int leftPos=0,topPos=0;
+    static final class ResourceLocation {
+        final String path;
+        ResourceLocation(String ns,String path){this.path=path;}
+        static ResourceLocation fromNamespaceAndPath(String ns,String path){return new ResourceLocation(ns,path);}
+    }
+    static final class Identifier {
+        static ResourceLocation fromNamespaceAndPath(String ns,String path){return new ResourceLocation(ns,path);}
+    }
+    static final class GuiPipeline {static final Object TEXTURED=new Object();}
+    static final class RenderPipelines {static final Object GUI_TEXTURED=new Object();}
+    static final class RenderSystem {
+        static ResourceLocation bound;
+        static void enableBlend(){} static void disableBlend(){} static void defaultBlendFunc(){}
+        static void setShaderTexture(int slot,ResourceLocation texture){bound=texture;}
+    }
+    static final class DistillerStorage {static final int CAPACITY=16000*81;}
+    static final class PolymerizationUnitMenu {
+        static final int WIDTH=176,HEIGHT=161,TANK_COUNT=2,FLOW_X=70,FLOW_Y=38,FLOW_W=36,FLOW_H=9;
+        static final int[] X={53,107},Y={25,25},W={16,16},H={38,38};
+    }
+    static final class Fluid {final String id;Fluid(String id){this.id=id;}}
+    static final class Fluids {static final Fluid EMPTY=new Fluid("empty");}
+    static final class DistillerRegistry {static String name(Fluid f){return f.id;}}
+    static final class PetroleumFraction {
+        final String id;PetroleumFraction(String id){this.id=id;}
+        static PetroleumFraction byFluidId(String id){return id.equals("empty")?null:new PetroleumFraction(id);}
+        String stillSprite(){return "blocks/fluids/"+id+"/still";}
+        boolean isGas(){return id.equals("petroleum_gas");}
+    }
+    static final class Data {
+        final int[] amounts={0,0};final Fluid[] fluids={new Fluid("polymer_feedstock"),new Fluid("liquid_plastic")};
+        int amount(int i){return amounts[i];}Fluid fluid(int i){return fluids[i];}int progress(){return 0;}
+    }
+    static final Data menu=new Data();
+    static File assets;
+    static final Map<String,BufferedImage> cache=new HashMap<>();
+    static BufferedImage texture(ResourceLocation t){
+        return cache.computeIfAbsent(t.path,p->{try{return ImageIO.read(new File(assets,p));}catch(Exception e){throw new AssertionError(e);}});
+    }
+    static class GuiGraphics {
+        final BufferedImage frame=new BufferedImage(176,161,BufferedImage.TYPE_INT_ARGB);
+        int liquidBlits=0;boolean overlayStarted=false;
+        void blit(ResourceLocation t,int x,int y,int u,int v,int w,int h,int texW,int texH){
+            BufferedImage src=texture(t);
+            check(src.getWidth()==texW&&src.getHeight()==texH,"UV atlas dimensions");
+            if(t.path.endsWith("/still.png")){
+                check(!overlayStarted,"fluid must precede scale");
+                check(u==0&&v>=0&&v+h<=16,"samples only the first frame");liquidBlits++;
+            }
+            if(t==TEXTURE&&v==161)overlayStarted=true;
+            Graphics2D g=frame.createGraphics();
+            g.setComposite(AlphaComposite.SrcOver);
+            g.drawImage(src,x,y,x+w,y+h,u,v,u+w,v+h,null);g.dispose();
+        }
+        void blit(Object pipeline,ResourceLocation t,int x,int y,int u,int v,int w,int h,int tw,int th){blit(t,x,y,u,v,w,h,tw,th);}
+        void fill(int x,int y,int X,int Y,int color){Graphics2D g=frame.createGraphics();g.setColor(new Color(color,true));g.fillRect(x,y,X-x,Y-y);g.dispose();}
+        void flush(){} GuiGraphics pose(){return this;} GuiGraphics last(){return this;}
+    }
+    static final class GuiGraphicsExtractor extends GuiGraphics {}
+    static final class PoseStack extends GuiGraphics {}
+    static void blit(PoseStack g,int x,int y,int u,int v,int w,int h){g.blit(RenderSystem.bound,x,y,u,v,w,h,256,256);}
+    static void blit(PoseStack g,int x,int y,int u,int v,int w,int h,int tw,int th){g.blit(RenderSystem.bound,x,y,u,v,w,h,tw,th);}
+    static void fill(PoseStack g,int x,int y,int X,int Y,int color){g.fill(x,y,X,Y,color);}
+    static final class FluidRenderer {
+        static int gases;
+        static void drawFluidForGui(Fluid f,int x,int y,int X,int Y,GuiGraphics g){
+            check(f.id.equals("petroleum_gas"),"ordinary liquid may not use native atlas renderer");
+            check(x<X && y>Y,"gas must fill top-down");gases++;
+        }
+    }
+    // @DRAW_PANEL@
+    // @GRAPHICS@
+    static int checks;
+    static void check(boolean b,String m){checks++;if(!b)throw new AssertionError(m);}
+    static int over(int front,int back){
+        int a=front>>>24;if(a==0)return back;if(a==255)return front;
+        int result=0xff000000;
+        for(int shift:new int[]{0,8,16}){
+            int f=(front>>>shift)&255,b=(back>>>shift)&255;
+            result|=((f*a+b*(255-a)+127)/255)<<shift;
+        }return result;
+    }
+    static boolean close(int a,int b){
+        for(int i=0;i<32;i+=8)if(Math.abs(((a>>>i)&255)-((b>>>i)&255))>1)return false;
+        return true;
+    }
+    public static void main(String[] args)throws Exception{
+        assets=new File(args[0]);
+        var gui=texture(TEXTURE);
+        int[] amounts={0,1,81000,5690*81,640000,DistillerStorage.CAPACITY-1,DistillerStorage.CAPACITY};
+        for(int n:amounts){
+            menu.amounts[0]=n;menu.amounts[1]=n;
+            var target=graphics();
+            new PolymerizationTankRenderTest().drawPanel(target,0,0);
+            int h=n<=0?0:Math.max(1,Math.min(38,(int)((long)n*38/DistillerStorage.CAPACITY)));
+            check(target.liquidBlits==2*((h+15)/16),"expected tile count");
+            for(int i=0;i<2;i++){
+                int x=PolymerizationUnitMenu.X[i],y=25;
+                var liquid=texture(new ResourceLocation("buildcraftpetroleum","textures/blocks/fluids/"+menu.fluids[i].id+"/still.png"));
+                int changed=0;
+                for(int yy=0;yy<38;yy++)for(int xx=0;xx<16;xx++){
+                    int bg=gui.getRGB(x+xx,y+yy);
+                    int expected=bg;
+                    if(yy>=38-h)expected=over(liquid.getRGB(xx,(yy-38+48)%16),bg);
+                    expected=over(gui.getRGB(xx,161+yy),expected);
+                    int got=target.frame.getRGB(x+xx,y+yy);
+                    check(close(got,expected),"pixel mismatch at "+x+","+yy+" amount "+n);
+                    if(yy>=38-h&&gui.getRGB(xx,161+yy)>>>24==0&&got!=bg)changed++;
+                }
+                check(h==0?changed==0:changed>0,"visible fluid pixels");
+            }
+            if(n==5690*81&&args.length>1)ImageIO.write(target.frame,"png",new File(args[1]));
+        }
+        menu.fluids[0]=new Fluid("petroleum_gas");menu.amounts[0]=81000;menu.amounts[1]=0;
+        new PolymerizationTankRenderTest().drawPanel(graphics(),0,0);
+        check(FluidRenderer.gases==1,"native renderer retained for gas");
+        System.out.println("POLYMER_GUI_PASS "+checks+" pixel/command checks");
+    }
+}

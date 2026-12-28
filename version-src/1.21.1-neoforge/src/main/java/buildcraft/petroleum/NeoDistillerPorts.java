@@ -20,9 +20,9 @@ final class NeoDistillerPorts {
     // BCCE's native power pipes still query the legacy connector and receiver capabilities.
 
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                BlockEntityType.Builder.<AtmosphericDistillerPortEntity>of(NeoPortEntity::new, block.get(),cracker.get()).build(null));
+                BlockEntityType.Builder.<AtmosphericDistillerPortEntity>of(NeoPortEntity::new, block.get(),cracker.get(),polymerizer.get()).build(null));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> {
@@ -30,6 +30,9 @@ final class NeoDistillerPorts {
                 Capabilities.FluidHandler.BLOCK, portType.get(), (port, side) ->
                         !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)
                                 ? ((NeoPortEntity)port).tank : null);
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, portType.get(), (port,side)->
+                    !port.isRemoved() && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)
+                    ? ((NeoPortEntity)port).products : null);
             event.registerBlockEntity(MjCapabilities.CAP_CONNECTOR, portType.get(), (port, side) ->
                     port.mjPort(side).isPresent() ? ((NeoPortEntity)port).mj : null);
             event.registerBlockEntity(MjCapabilities.CAP_RECEIVER, portType.get(), (port, side) ->
@@ -38,6 +41,7 @@ final class NeoDistillerPorts {
     }
     private static final class NeoPortEntity extends AtmosphericDistillerPortEntity {
         final DistillerNativeTank tank=new DistillerNativeTank(this);
+        final net.neoforged.neoforge.items.IItemHandler products=buildcraft.lib.platform.storage.StorageAdapters.toNativeItems(new PolymerizerOutput(this));
         final IMjReceiver mj=new NeoDistillerMjReceiver(this);
         NeoPortEntity(net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state){super(pos,state);}
     }

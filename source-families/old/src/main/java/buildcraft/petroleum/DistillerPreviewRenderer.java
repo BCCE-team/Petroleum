@@ -18,10 +18,13 @@ public final class DistillerPreviewRenderer {
     private static final RenderType GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.TEXTURE+".png"));
     private static final RenderType CRACKER_GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.CRACKER_TEXTURE+".png"));
 
+    private static final RenderType POLYMERIZER_GHOST = RenderType.entityTranslucent(new ResourceLocation(Petroleum.ID, "textures/"+DistillerPreviewMesh.POLYMERIZER_TEXTURE+".png"));
+
     // A render-type-local depth policy avoids touching global render state outside
     // this batch. The normal depth-tested path is used when vanilla mesh concealment works.
     private static final RenderType XRAY=xray(GHOST,"petroleum_distiller_preview_xray");
     private static final RenderType CRACKER_XRAY=xray(CRACKER_GHOST,"petroleum_cracker_preview_xray");
+    private static final RenderType POLYMERIZER_XRAY=xray(POLYMERIZER_GHOST,"petroleum_polymerizer_preview_xray");
     private static RenderType xray(RenderType ghost,String name) {
         return new RenderType(name,ghost.format(),ghost.mode(),ghost.bufferSize(),false,true,
             () -> { ghost.setupRenderState(); RenderSystem.disableDepthTest(); RenderSystem.depthMask(false); },
@@ -51,7 +54,7 @@ public final class DistillerPreviewRenderer {
         if (pos == null || client.level == null) return;
         // A one-block margin recompiles neighbouring faces which become visible.
         client.levelRenderer.setBlocksDirty(pos.getX()-1, pos.getY()-1, pos.getZ()-1,
-                pos.getX()+4, pos.getY()+8, pos.getZ()+4);
+                pos.getX()+6, pos.getY()+8, pos.getZ()+6);
     }
 
     static void render(PoseStack pose, Camera camera) {
@@ -64,7 +67,7 @@ public final class DistillerPreviewRenderer {
         try {
             pose.translate(pos.getX()-eye.x, pos.getY()-eye.y, pos.getZ()-eye.z);
             var buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-            RenderType type = layout==MachineLayout.CRACKER
+            RenderType type = layout==MachineLayout.POLYMERIZER ? (DistillerPreviewOcclusion.concealed(pos)?POLYMERIZER_GHOST:POLYMERIZER_XRAY) : layout==MachineLayout.CRACKER
                     ? (DistillerPreviewOcclusion.concealed(pos)?CRACKER_GHOST:CRACKER_XRAY)
                     : (DistillerPreviewOcclusion.concealed(pos)?GHOST:XRAY);
             VertexConsumer ghost = buffer.getBuffer(type);

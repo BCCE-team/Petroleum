@@ -34,9 +34,9 @@ final class ForgeDistillerPorts {
         @Override public boolean canReceive() { return port.available(); }
     }; }
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get()).build(null));
+                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get(),polymerizer.get()).build(null));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, ForgeDistillerPorts::attach);
@@ -53,16 +53,22 @@ final class ForgeDistillerPorts {
         private final AtmosphericDistillerPortEntity port;
         private LazyOptional<IFluidHandler> endpoint;
         private LazyOptional<IMjReceiver> mj;
+        private LazyOptional<net.minecraftforge.items.IItemHandler> products;
 
         PortProvider(AtmosphericDistillerPortEntity port) {
             this.port = port;
             endpoint=LazyOptional.of(() -> new DistillerNativeTank(port));
             mj=LazyOptional.of(() -> mjInput(port));
+            products=LazyOptional.of(() -> buildcraft.lib.platform.storage.StorageAdapters.toNativeItems(new PolymerizerOutput(port)));
         }
 
         @Override
         public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
             if (port.isRemoved()) return LazyOptional.empty();
+            if(cap==ForgeCapabilities.ITEM_HANDLER && !port.productStack().isEmpty() && AtmosphericDistillerBlock.isItemOutput(port.getBlockState(),side)){
+                if(!products.isPresent())products=LazyOptional.of(()->buildcraft.lib.platform.storage.StorageAdapters.toNativeItems(new PolymerizerOutput(port)));
+                return products.cast();
+            }
             if ((cap == MjCapabilities.CAP_CONNECTOR || cap == MjCapabilities.CAP_RECEIVER)
                     && AtmosphericDistillerBlock.isEnergyPort(port.getBlockState(), side)) {
                 if (!mj.isPresent()) mj = LazyOptional.of(() -> mjInput(port));
@@ -79,6 +85,7 @@ final class ForgeDistillerPorts {
         void invalidate() {
             endpoint.invalidate();
             mj.invalidate();
+            products.invalidate();
         }
     }
 }

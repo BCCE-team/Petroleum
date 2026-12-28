@@ -15,6 +15,7 @@ import net.minecraft.world.phys.Vec3;
 public final class DistillerGhostModern {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum", "textures/block/atmospheric_distiller_atlas.png");
     private static final Identifier CRACKER_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum", "textures/block/cracking_unit.png");
+    private static final Identifier POLYMERIZER_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum","textures/block/polymerization_unit.png");
     private static ClientLevel previousLevel;
 
     private DistillerGhostModern() {}
@@ -40,7 +41,7 @@ public final class DistillerGhostModern {
     private static void dirty(ClientLevel level, BlockPos p) {
         if (level != null && p != null) {
             level.setSectionRangeDirty((p.getX()-1)>>4, (p.getY()-1)>>4, (p.getZ()-1)>>4,
-                    (p.getX()+4)>>4, (p.getY()+8)>>4, (p.getZ()+4)>>4);
+                    (p.getX()+6)>>4, (p.getY()+8)>>4, (p.getZ()+6)>>4);
         }
     }
 
@@ -51,7 +52,7 @@ public final class DistillerGhostModern {
         MachineLayout layout=DistillerClientPreview.layout();
         stack.pushPose();
         stack.translate(origin.getX()-camera.x, origin.getY()-camera.y, origin.getZ()-camera.z);
-        submits.submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(layout==MachineLayout.CRACKER?CRACKER_TEXTURE:TEXTURE), (pose, consumer) -> body(pose, consumer, facing,layout));
+        submits.submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(layout==MachineLayout.POLYMERIZER?POLYMERIZER_TEXTURE:layout==MachineLayout.CRACKER?CRACKER_TEXTURE:TEXTURE), (pose, consumer) -> body(pose, consumer, facing,layout));
         submits.submitCustomGeometry(stack, RenderTypes.linesTranslucent(), (pose,consumer)->outline(pose,consumer,layout,facing));
         stack.popPose();
     }

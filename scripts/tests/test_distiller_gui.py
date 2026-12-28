@@ -55,7 +55,7 @@ class DistillerGuiTest(unittest.TestCase):
                 self.assertIn("handleInventoryButtonClick", screen)
                 native = effective("DistillerNativeTank")
                 self.assertIn("port.canExtractExternally()", native)
-                self.assertIn("return !input() || MachineLayout.of(getBlockState())==MachineLayout.CRACKER", effective("DistillerStorage"))
+                self.assertIn("return !input() || MachineLayout.of(getBlockState())!=MachineLayout.DISTILLER", effective("DistillerStorage"))
                 self.assertIn("port.insert(", native)
                 self.assertIn("port.extract(", native)
                 self.assertIn("TankAmount", effective("DistillerStoragePersistence"))

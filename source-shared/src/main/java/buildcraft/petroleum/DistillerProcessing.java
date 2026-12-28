@@ -56,13 +56,13 @@ final class DistillerProcessing {
         BlockPos origin = DistillerConstruction.originOf(pos, AtmosphericDistillerBlock.ENERGY_PORT_PART, facing);
         if (port(level, origin, facing, AtmosphericDistillerBlock.ENERGY_PORT_PART) != controller
                 || controller.energy() < COST) {
-            terminal(level, origin, facing, false);
+            terminal(level, origin, facing, MachineLayout.DISTILLER, false);
             return;
         }
 
         AtmosphericDistillerPortEntity input = port(level, origin, facing, DistillerStorage.TANK_PARTS[0]);
         if (input == null || !input.accepts(input.fluid()) || input.amount() < INPUT) {
-            terminal(level, origin, facing, false);
+            terminal(level, origin, facing, MachineLayout.DISTILLER, false);
             return;
         }
 
@@ -75,19 +75,19 @@ final class DistillerProcessing {
             if (outputs[i] == null || products[i] == null || products[i] == Fluids.EMPTY
                     || !DistillerRegistry.name(products[i]).equals(Petroleum.ID + ":" + PRODUCTS[i])
                     || outputs[i].produce(products[i], quantity, false) != quantity) {
-                terminal(level, origin, facing, false);
+                terminal(level, origin, facing, MachineLayout.DISTILLER, false);
                 return;
             }
         }
         // No partial loading, broken structure or ticking on a stale controller can consume a batch.
         if (!DistillerConstruction.machinePattern(level, origin, facing)) {
-            terminal(level, origin, facing, false);
+            terminal(level, origin, facing, MachineLayout.DISTILLER, false);
             return;
         }
 
         if (controller.progress() + 1 < TICKS) {
             controller.advanceProgress();
-            terminal(level, origin, facing, true);
+            terminal(level, origin, facing, MachineLayout.DISTILLER, true);
             return;
         }
 
@@ -102,18 +102,24 @@ final class DistillerProcessing {
         for (AtmosphericDistillerPortEntity output : outputs) output.setChanged();
         controller.setChanged();
         // Keep the terminal lit during the completion tick; the next tick switches it off if idle.
-        terminal(level, origin, facing, true);
+        terminal(level, origin, facing, MachineLayout.DISTILLER, true);
     }
 
-    private static void terminal(ServerLevel level, BlockPos origin, Direction facing, boolean lit) {
-        BlockPos pos = origin.offset(DistillerConstruction.rotatedOffset(AtmosphericDistillerBlock.TERMINAL_PART, facing));
-        // Never load chunks to update a visual. A loaded terminal may be cleared while another chunk is unavailable.
-        if (!level.hasChunkAt(pos)) return;
-        BlockState state = level.getBlockState(pos);
-        if (MachineLayout.of(state)!=MachineLayout.DISTILLER
-                || state.getValue(AtmosphericDistillerBlock.PART) != AtmosphericDistillerBlock.TERMINAL_PART
-                || state.getValue(AtmosphericDistillerBlock.FACING) != facing
-                || state.getValue(AtmosphericDistillerBlock.LIT) == lit) return;
-        level.setBlock(pos, state.setValue(AtmosphericDistillerBlock.LIT, lit), Block.UPDATE_CLIENTS);
+    /** Update all screen fragments without loading chunks or modifying unrelated blocks.
+     * When processing stalls, clear even the loaded fragments of an incomplete machine. */
+    static boolean terminal(ServerLevel level,BlockPos origin,Direction facing,MachineLayout layout,boolean lit) {
+        boolean complete=true;
+        for(int part:layout.terminalParts){
+            BlockPos pos=origin.offset(layout.offset(part,facing));
+            if(!level.hasChunkAt(pos)){complete=false;continue;}
+            BlockState state=level.getBlockState(pos);
+            if(MachineLayout.of(state)!=layout||state.getValue(AtmosphericDistillerBlock.PART)!=part
+                    ||state.getValue(AtmosphericDistillerBlock.FACING)!=facing){complete=false;continue;}
+            if(state.getValue(AtmosphericDistillerBlock.LIT)==lit)continue;
+            BlockState desired=state.setValue(AtmosphericDistillerBlock.LIT,lit);
+            level.setBlock(pos,desired,Block.UPDATE_CLIENTS);
+            if(!level.getBlockState(pos).equals(desired))complete=false;
+        }
+        return complete;
     }
 }

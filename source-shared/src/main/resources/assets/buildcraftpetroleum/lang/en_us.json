@@ -386,5 +386,14 @@
   "fluid.buildcraftpetroleum.vacuum_gas_oil": "Vacuum Gas Oil",
   "fluid_type.buildcraftpetroleum.vacuum_gas_oil": "Vacuum Gas Oil",
   "fluid.buildcraftpetroleum.flowing_vacuum_gas_oil": "Vacuum Gas Oil",
-  "item.buildcraftpetroleum.vacuum_gas_oil_bucket": "Vacuum Gas Oil Bucket"
+  "item.buildcraftpetroleum.vacuum_gas_oil_bucket": "Vacuum Gas Oil Bucket",
+  "block.buildcraftpetroleum.liquid_plastic": "Liquid Plastic",
+  "fluid.buildcraftpetroleum.liquid_plastic": "Liquid Plastic",
+  "fluid_type.buildcraftpetroleum.liquid_plastic": "Liquid Plastic",
+  "fluid.buildcraftpetroleum.flowing_liquid_plastic": "Liquid Plastic",
+  "item.buildcraftpetroleum.liquid_plastic_bucket": "Liquid Plastic Bucket",
+  "block.buildcraftpetroleum.polymerization_unit_part": "Polymerization Unit",
+  "message.buildcraftpetroleum.polymerization_unit.not_empty": "Empty the polymerization unit before dismantling.",
+  "container.buildcraftpetroleum.polymerization_unit": "Polymerization Unit",
+  "gui.buildcraftpetroleum.polymerization_unit.output": "Output"
 }

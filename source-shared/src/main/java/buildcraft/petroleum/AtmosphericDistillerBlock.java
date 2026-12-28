@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A part of the 4x4x8 atmospheric distiller. Only the energy port owns the processing ticker. */
+/** A part of a protected industrial multiblock. Processing belongs to its energy port. */
 public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock implements EntityBlock {
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, Math.max(MachineLayout.DISTILLER.count, MachineLayout.CRACKER.count) - 1);
     public static final Property<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -35,7 +35,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
     AtmosphericDistillerBlock(BlockBehaviour.Properties properties, MachineLayout layout) {
         super(properties.noOcclusion()
                 .isValidSpawn((state, level, pos, entityType) -> false)
-                .lightLevel(state -> layout == MachineLayout.DISTILLER && state.getValue(PART) == TERMINAL_PART && state.getValue(LIT) ? 8 : 0));
+                .lightLevel(state -> layout.isTerminalPart(state.getValue(PART)) && state.getValue(LIT) ? 8 : 0));
         registerDefaultState(stateDefinition.any().setValue(PART, 0).setValue(FACING, Direction.NORTH).setValue(LIT, false));
         this.layout = layout;
         DistillerConstruction.bind(this);
@@ -45,9 +45,9 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public boolean isSameMultiblockPart(BlockState before, BlockState after) {
-        // The terminal is the only mutable visual state of the complete structure.
-        return layout == MachineLayout.DISTILLER && after.is(this) && before.getValue(PART) == TERMINAL_PART
-                && after.getValue(PART) == TERMINAL_PART && before.getValue(FACING) == after.getValue(FACING);
+        // The terminal faces are the only mutable visual states of the complete structure.
+        return after.is(this) && layout.isTerminalPart(before.getValue(PART))
+                && after.getValue(PART).equals(before.getValue(PART)) && before.getValue(FACING) == after.getValue(FACING);
     }
 
     @Override
@@ -57,13 +57,15 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+        return layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+                : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+        return layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+                : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
 
@@ -71,7 +73,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
         MachineLayout kind = MachineLayout.of(state);
         if (kind == null) return false;
         int part=state.getValue(PART);
-        return part == kind.energyPart || kind.fluidSide(part) != null;
+        return part == kind.energyPart || kind.fluidSide(part) != null || kind.itemSide(part)!=null;
     }
 
     private static boolean facesPort(BlockState state, Direction side, Direction canonicalSide) {
@@ -86,6 +88,11 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
     public static boolean isFluidPort(BlockState state, Direction side) {
         MachineLayout kind = MachineLayout.of(state);
         return kind != null && facesPort(state, side, kind.fluidSide(state.getValue(PART)));
+    }
+
+    public static boolean isItemOutput(BlockState state, Direction side) {
+        MachineLayout kind=MachineLayout.of(state);
+        return kind!=null && facesPort(state,side,kind.itemSide(state.getValue(PART)));
     }
 
     public static boolean isEnergyPort(BlockState state, Direction side) {
@@ -104,7 +111,8 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
         return (world, pos, actual, entity) -> {
             if (world instanceof ServerLevel server && entity instanceof AtmosphericDistillerPortEntity controller) {
                 if(layout==MachineLayout.DISTILLER) DistillerProcessing.tick(server, pos, actual, controller);
-                else CrackingUnitProcessing.tick(server,pos,actual,controller);
+                else if(layout==MachineLayout.CRACKER) CrackingUnitProcessing.tick(server,pos,actual,controller);
+                else if(layout==MachineLayout.POLYMERIZER) PolymerizationProcessing.tick(server,pos,actual,controller);
             }
         };
     }

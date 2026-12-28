@@ -8,5 +8,5 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 @Mod.EventBusSubscriber(modid = Petroleum.ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ForgeDistillerPreviewBootstrap {
     private ForgeDistillerPreviewBootstrap() {}
-    @SubscribeEvent public static void setup(FMLClientSetupEvent event) { event.enqueueWork(()->{ForgeDistillerPreview.register();buildcraft.lib.platform.client.PlatformClientRegistration.directScreens().register(DistillerMenu.type(),DistillerScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.directScreens().register(CrackingUnitMenu.type(),CrackingUnitScreen::new);}); }
+    @SubscribeEvent public static void setup(FMLClientSetupEvent event) { event.enqueueWork(()->{ForgeDistillerPreview.register();buildcraft.lib.platform.client.PlatformClientRegistration.directScreens().register(DistillerMenu.type(),DistillerScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.directScreens().register(CrackingUnitMenu.type(),CrackingUnitScreen::new);buildcraft.lib.platform.client.PlatformClientRegistration.directScreens().register(PolymerizationUnitMenu.type(),PolymerizationUnitScreen::new);}); }
 }

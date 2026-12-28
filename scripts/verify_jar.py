@@ -84,15 +84,35 @@ def verify(target, jar):
             require(prefix + extension + ".class" in names, target, "bitumen fog extension missing")
         cracker_assets = {
             prefix + "MachineLayout.class", prefix + "CrackingUnitShapes.class",
+            prefix + "PolymerizationUnitShapes.class", prefix + "PolymerizerOutput.class",
+            prefix + "PolymerizationUnitMenu.class", prefix + "PolymerizationUnitScreen.class",
+            prefix + "PolymerizationProcessing.class",
+            "assets/buildcraftpetroleum/textures/block/cracking_unit_display_active.png",
+            "assets/buildcraftpetroleum/textures/block/polymerization_unit_display_active.png",
+            "assets/buildcraftpetroleum/models/block/cracking_unit/part_037_active.json",
+            "assets/buildcraftpetroleum/models/block/polymerization_unit/part_018_active.json",
+            "assets/buildcraftpetroleum/models/block/polymerization_unit/part_019_active.json",
+            "assets/buildcraftpetroleum/blockstates/liquid_plastic.json",
+            "assets/buildcraftpetroleum/models/block/liquid_plastic.json",
+            "assets/buildcraftpetroleum/models/item/liquid_plastic_bucket.json",
+            "assets/buildcraftpetroleum/textures/item/liquid_plastic_bucket_contents.png",
+            *(f"assets/buildcraftpetroleum/textures/blocks/fluids/liquid_plastic/{kind}.png{suffix}"
+              for kind in ("still", "flow") for suffix in ("", ".mcmeta")),
+            "assets/buildcraftpetroleum/textures/gui/polymerization.png",
             prefix + "CrackingUnitMenu.class", prefix + "CrackingUnitScreen.class", prefix + "CrackingUnitProcessing.class",
             "assets/buildcraftpetroleum/textures/gui/cracking.png",
+            "assets/buildcraftpetroleum/blockstates/polymerization_unit_part.json",
+            "assets/buildcraftpetroleum/textures/block/polymerization_unit.png",
+            "assets/buildcraftpetroleum/preview/polymerization_unit.mesh",
+            "assets/buildcraftpetroleum/models/block/polymerization_unit/empty.json",
+            *(f"assets/buildcraftpetroleum/models/block/polymerization_unit/part_{part:03d}.json" for part in range(60)),
             "assets/buildcraftpetroleum/blockstates/cracking_unit_part.json",
             "assets/buildcraftpetroleum/textures/block/cracking_unit.png",
             "assets/buildcraftpetroleum/preview/cracking_unit.mesh",
             "assets/buildcraftpetroleum/models/block/cracking_unit/empty.json",
             *(f"assets/buildcraftpetroleum/models/block/cracking_unit/part_{part:03d}.json" for part in range(144)),
         }
-        require(cracker_assets <= names, target, "cracking unit code, model parts or preview missing")
+        require(cracker_assets <= names, target, "industrial machine code, model parts or preview missing")
         require(not any(n.endswith(".jar") or n.startswith("buildcraft/") and n.endswith(".class") and not n.startswith(prefix) for n in names),
                 target, "external mod or dependency bundled")
         for clazz in {main, prefix + "Bitumen.class"} | expected_loaders:

@@ -7,15 +7,21 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Canonical model grid and connection layout shared by all loaders and the preview. */
 enum MachineLayout {
     DISTILLER(4,4,8,1,8,17),
-    CRACKER(6,3,8,6,3,-1);
+    CRACKER(6,3,8,6,3,37),
+    POLYMERIZER(5,3,4,12,5,18,19);
 
-    final int width, depth, height, count, energyPart, inputPart, terminalPart;
-    MachineLayout(int width,int depth,int height,int energyPart,int inputPart,int terminalPart) {
+    final int width, depth, height, count, energyPart, inputPart;
+    final int[] terminalParts;
+    MachineLayout(int width,int depth,int height,int energyPart,int inputPart,int... terminalParts) {
         this.width=width; this.depth=depth; this.height=height; this.count=width*depth*height;
-        this.energyPart=energyPart; this.inputPart=inputPart; this.terminalPart=terminalPart;
+        this.energyPart=energyPart; this.inputPart=inputPart; this.terminalParts=terminalParts;
     }
     static MachineLayout of(BlockState state) {
         return state.getBlock() instanceof AtmosphericDistillerBlock block ? block.layout() : null;
+    }
+    boolean isTerminalPart(int part) {
+        for(int terminal:terminalParts)if(part==terminal)return true;
+        return false;
     }
     boolean validPart(int part) { return part>=0 && part<count; }
     int worldWidth(Direction facing) { return (DistillerConstruction.turns(facing)&1)==0?width:depth; }
@@ -46,8 +52,10 @@ enum MachineLayout {
     float rotateZ(float x,float z,Direction facing) {
         return switch(facing) { case EAST -> x; case SOUTH -> depth-z; case WEST -> width-x; default -> z; };
     }
-    Direction energySide() { return this==CRACKER ? Direction.WEST : Direction.NORTH; }
+    Direction energySide() { return this==POLYMERIZER ? Direction.SOUTH : this==CRACKER ? Direction.WEST : Direction.NORTH; }
+    Direction itemSide(int part) { return this==POLYMERIZER && part==9 ? Direction.EAST : null; }
     Direction fluidSide(int part) {
+        if (this==POLYMERIZER) return part==inputPart ? Direction.WEST : part==9 ? Direction.EAST : null;
         if (this==CRACKER) {
             // Generated from the physical flange centers: x + 6*z + 18*y.
             return switch(part) {case 3 -> Direction.NORTH; case 11 -> Direction.EAST; case 15 -> Direction.SOUTH; default -> null;};

@@ -30,7 +30,7 @@ class CrackingGuiTest(unittest.TestCase):
         self.assertIn("FUEL_RECIPES=List.of(",processing)
         self.assertIn("POLYMER_RECIPES=List.of(",processing)
         self.assertIn("recipe(controller.crackingMode(),input.fluid())",processing)
-        self.assertIn("if(r==null){controller.resetProgress();return;}",processing)
+        self.assertIn("if(r==null){controller.resetProgress();return false;}",processing)
         self.assertLess(processing.index("if(r==null)"),processing.index("controller.advanceProgress()"))
         for token in ("a.produce(one,first,false)","b.produce(two,second,false)","machinePattern"):
             self.assertLess(processing.index(token),processing.index("input.replaceContents"))

@@ -20,7 +20,8 @@ public enum PetroleumFraction {
     AI_92("ai_92", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xD9B655, 15F, true),
     AI_95("ai_95", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xB8C78D, 15F, true),
     AI_98("ai_98", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xD5A39A, 15F, true),
-    VACUUM_GAS_OIL("vacuum_gas_oil", 930, 4200, 300, 20, 2, 2, .76F, .78, .80, 0x61432D, 3.5F, false);
+    VACUUM_GAS_OIL("vacuum_gas_oil", 930, 4200, 300, 20, 2, 2, .76F, .78, .80, 0x61432D, 3.5F, false),
+    LIQUID_PLASTIC("liquid_plastic", 970, 5000, 300, 25, 2, 2, .78F, .80, .83, 0xD6DBDF, 3.5F, false);
 
     public final String id;
     public final int density, viscosity, temperature, tickDelay, slopeDistance, levelDrop, fogColor;
