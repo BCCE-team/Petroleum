@@ -25,13 +25,13 @@ import net.minecraft.world.level.material.Fluids;
 
 /** Two persistent tanks, a persistent by-product slot, and server-authoritative transfers. */
 final class FuelPurifierMenu extends AbstractContainerMenu {
-    static final int WIDTH=176,HEIGHT=161,TANK_COUNT=2,COUNT=9;
+    static final int WIDTH=176,HEIGHT=162,TANK_COUNT=2,COUNT=9;
     static final int BUCKET=1000*DistillerStorage.UNIT;
     // The supplied PNG includes one-pixel borders around each tank and slot.
-    static final int[] X={53,107},Y={25,11},W={16,16},H={38,38};
+    static final int[] X={53,107},Y={27,13},W={16,16},H={38,38};
     static final int[] TANK_PARTS={5,FuelPurifierProcessing.OUTPUT_PART};
-    static final int FLOW_X=70,FLOW_Y=38,FLOW_W=36,FLOW_H=29;
-    static final int OUTPUT_X=107,OUTPUT_Y=55,OUTPUT_SLOT=0;
+    static final int FLOW_X=70,FLOW_Y=40,FLOW_W=36,FLOW_H=29;
+    static final int OUTPUT_X=107,OUTPUT_Y=57,OUTPUT_SLOT=0;
     static final int INVENTORY_FIRST=1,HOTBAR_FIRST=28,SLOT_COUNT=37;
     private static Supplier<? extends MenuType<FuelPurifierMenu>> type;
     private final ContainerData data;
@@ -71,8 +71,8 @@ final class FuelPurifierMenu extends AbstractContainerMenu {
         }
         addDataSlots(data);
         addSlot(DistillerMenuPlatform.outputSlot(items,OUTPUT_SLOT,OUTPUT_X,OUTPUT_Y));
-        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(DistillerMenuPlatform.slot(inv,9+r*9+c,8+c*18,79+r*18,false));
-        for(int c=0;c<9;c++)addSlot(DistillerMenuPlatform.slot(inv,c,8+c*18,137,true));
+        for(int r=0;r<3;r++)for(int c=0;c<9;c++)addSlot(DistillerMenuPlatform.slot(inv,9+r*9+c,8+c*18,80+r*18,false));
+        for(int c=0;c<9;c++)addSlot(DistillerMenuPlatform.slot(inv,c,8+c*18,138,true));
     }
 
     private AtmosphericDistillerPortEntity port(int part){

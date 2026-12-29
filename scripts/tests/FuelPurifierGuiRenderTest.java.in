@@ -26,8 +26,8 @@ final class FuelPurifierGuiRenderTest {
     }
     static final class DistillerStorage {static final int CAPACITY=16000*81;}
     static final class FuelPurifierMenu {
-        static final int WIDTH=176,HEIGHT=161,TANK_COUNT=2,FLOW_X=70,FLOW_Y=38,FLOW_W=36,FLOW_H=29;
-        static final int[] X={53,107},Y={25,11},W={16,16},H={38,38};
+        static final int WIDTH=176,HEIGHT=162,TANK_COUNT=2,FLOW_X=70,FLOW_Y=40,FLOW_W=36,FLOW_H=29;
+        static final int[] X={53,107},Y={27,13},W={16,16},H={38,38};
     }
     static final class Fluid {final String id;Fluid(String id){this.id=id;}}
     static final class Fluids {static final Fluid EMPTY=new Fluid("empty");}
@@ -49,7 +49,7 @@ final class FuelPurifierGuiRenderTest {
         return cache.computeIfAbsent(t.path,p->{try{return ImageIO.read(new File(assets,p));}catch(Exception e){throw new AssertionError(e);}});
     }
     static class GuiGraphics {
-        final BufferedImage frame=new BufferedImage(176,161,BufferedImage.TYPE_INT_ARGB);
+        final BufferedImage frame=new BufferedImage(176,162,BufferedImage.TYPE_INT_ARGB);
         int liquidBlits=0;boolean overlayStarted=false;
         void blit(ResourceLocation t,int x,int y,int u,int v,int w,int h,int texW,int texH){
             BufferedImage src=texture(t);
@@ -58,7 +58,7 @@ final class FuelPurifierGuiRenderTest {
                 check(!overlayStarted,"fluid must precede scale");
                 check(u==0&&v>=0&&v+h<=16,"samples only the first frame");liquidBlits++;
             }
-            if(t==TEXTURE&&v==161)overlayStarted=true;
+            if(t==TEXTURE&&v==162)overlayStarted=true;
             Graphics2D g=frame.createGraphics();
             g.setComposite(AlphaComposite.SrcOver);
             g.drawImage(src,x,y,x+w,y+h,u,v,u+w,v+h,null);g.dispose();
@@ -98,6 +98,18 @@ final class FuelPurifierGuiRenderTest {
     public static void main(String[] args)throws Exception{
         assets=new File(args[0]);
         var gui=texture(TEXTURE);
+        // Pixel-level layout against the supplied texture, independent of the blit calls.
+        int[][] interiors={{53,27,16,38},{107,13,16,38},{107,57,16,16}};
+        for(int[] r:interiors)for(int y=r[1];y<r[1]+r[3];y++)for(int x=r[0];x<r[0]+r[2];x++)
+            check(gui.getRGB(x,y)==0xff8b8b8b,"tank/output interior "+x+","+y);
+        for(int row=0;row<4;row++)for(int col=0;col<9;col++){
+            int top=row==3?138:80+row*18,left=8+col*18;
+            for(int y=top;y<top+16;y++)for(int x=left;x<left+16;x++)
+                check(gui.getRGB(x,y)==0xff8b8b8b,"inventory slot interior "+x+","+y);
+        }
+        check(gui.getRGB(8,161)==0xff000000,"full bottom border");
+        for(int y=0;y<38;y++)for(int x=0;x<16;x++)
+            check((gui.getRGB(x,162+y)>>>24)==((y==19||(y==9||y==29)&&x<7)?255:0),"scale UV must not sample panel");
         int[] amounts={0,1,81000,950*81,980*81,5690*81,640000,DistillerStorage.CAPACITY-1,DistillerStorage.CAPACITY};
         int[] progress={0,1,27,28,499,500,971,999,1000};
         for(int i=0;i<amounts.length;i++){
@@ -111,16 +123,16 @@ final class FuelPurifierGuiRenderTest {
             check(target.liquidBlits==(heights[0]+15)/16+(heights[1]+15)/16,"expected tile count");
             var liquids=new BufferedImage[2];
             for(int t=0;t<2;t++)liquids[t]=texture(new ResourceLocation("buildcraftpetroleum","textures/blocks/fluids/"+menu.fluids[t].id+"/still.png"));
-            for(int y=0;y<161;y++)for(int x=0;x<176;x++){
+            for(int y=0;y<162;y++)for(int x=0;x<176;x++){
                 int expected=gui.getRGB(x,y);
                 for(int t=0;t<2;t++){
                     int xx=x-FuelPurifierMenu.X[t],yy=y-FuelPurifierMenu.Y[t],h=heights[t];
                     if(xx<0||xx>=16||yy<0||yy>=38)continue;
                     if(yy>=38-h)expected=over(liquids[t].getRGB(xx,(yy-38+48)%16),expected);
-                    expected=over(gui.getRGB(xx,161+yy),expected);
+                    expected=over(gui.getRGB(xx,162+yy),expected);
                 }
-                if(x>=70&&x<70+cols&&y>=38&&y<67)
-                    expected=over(gui.getRGB(220+x-70,y-38),expected);
+                if(x>=70&&x<70+cols&&y>=40&&y<69)
+                    expected=over(gui.getRGB(220+x-70,y-40),expected);
                 check(close(target.frame.getRGB(x,y),expected),"pixel mismatch at "+x+","+y+" amounts "+n+","+m+" progress "+menu.progress);
             }
             if(i==4&&args.length>1)ImageIO.write(target.frame,"png",new File(args[1]));
@@ -133,9 +145,9 @@ final class FuelPurifierGuiRenderTest {
             var liquid=texture(new ResourceLocation("buildcraftpetroleum","textures/blocks/fluids/"+id+"/still.png"));
             check(target.liquidBlits==3,"three tiles for a full tank");
             for(int yy=0;yy<38;yy++)for(int xx=0;xx<16;xx++){
-                int expected=over(liquid.getRGB(xx,(yy-38+48)%16),gui.getRGB(53+xx,25+yy));
-                expected=over(gui.getRGB(xx,161+yy),expected);
-                check(close(target.frame.getRGB(53+xx,25+yy),expected),"new fuel "+id+" wrong pixels");
+                int expected=over(liquid.getRGB(xx,(yy-38+48)%16),gui.getRGB(53+xx,27+yy));
+                expected=over(gui.getRGB(xx,162+yy),expected);
+                check(close(target.frame.getRGB(53+xx,27+yy),expected),"new fuel "+id+" wrong pixels");
             }
         }
         System.out.println("PURIFIER_GUI_PASS "+checks+" pixel/command checks");

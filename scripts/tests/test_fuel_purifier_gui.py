@@ -19,12 +19,12 @@ class FuelPurifierGuiTest(unittest.TestCase):
  def test_original_texture_and_layout(self):
   p=ROOT/'source-shared/src/main/resources/assets/buildcraftpetroleum/textures/gui/fuel_purifier.png'
   png=p.read_bytes()
-  self.assertEqual(hashlib.sha256(png).hexdigest(),'26cf96022f4808a78023332b4a5b4d9b88b432b31b1b0592dd41e3559d37bb57')
+  self.assertEqual(hashlib.sha256(png).hexdigest(),'26a891015b64f11caf9c313e014cc0c55fc4a6f5e113a969eaef068c18d2c9b8')
   self.assertEqual(struct.unpack('>II',png[16:24]),(256,256))
   menu=(SHARED/'FuelPurifierMenu.java').read_text()
-  for token in ('WIDTH=176,HEIGHT=161,TANK_COUNT=2,COUNT=9','X={53,107},Y={25,11},W={16,16},H={38,38}',
-                'FLOW_X=70,FLOW_Y=38,FLOW_W=36,FLOW_H=29','OUTPUT_X=107,OUTPUT_Y=55,OUTPUT_SLOT=0',
-                'INVENTORY_FIRST=1,HOTBAR_FIRST=28,SLOT_COUNT=37','79+r*18','137,true',
+  for token in ('WIDTH=176,HEIGHT=162,TANK_COUNT=2,COUNT=9','X={53,107},Y={27,13},W={16,16},H={38,38}',
+                'FLOW_X=70,FLOW_Y=40,FLOW_W=36,FLOW_H=29','OUTPUT_X=107,OUTPUT_Y=57,OUTPUT_SLOT=0',
+                'INVENTORY_FIRST=1,HOTBAR_FIRST=28,SLOT_COUNT=37','80+r*18','138,true',
                 'DistillerMenuPlatform.outputSlot(items,OUTPUT_SLOT,OUTPUT_X,OUTPUT_Y)',
                 'menuProductStack()','port.extractProduct(amount,true)','MachineLayout.PURIFIER,origin,facing',
                 'stillValid(player)','tank.insert(f,BUCKET,false)!=BUCKET','tank.extract(f,BUCKET,true)!=BUCKET',
@@ -62,10 +62,10 @@ class FuelPurifierGuiTest(unittest.TestCase):
     if row['source.family']=='26.X' and 'Slot.Section.RESULT' in source('DistillerMenuPlatform'):
      self.assertIn('Slot.Section.RESULT',slot)
     screen=source('FuelPurifierScreen')
-    for token in ('textures/gui/fuel_purifier.png','topPos+FuelPurifierMenu.Y[i],0,161,16,38',
+    for token in ('textures/gui/fuel_purifier.png','topPos+FuelPurifierMenu.Y[i],0,162,16,38',
                   '220,0,cols,FuelPurifierMenu.FLOW_H','textures/"+fraction.stillSprite()+".png',
                   '16-rows,width,rows,16,512','handleInventoryButtonClick','item.buildcraftpetroleum.sulfur',
-                  '(imageWidth-font.width(title))/2,2'):
+                  '(imageWidth-font.width(title))/2,4'):
      self.assertIn(token,screen)
     self.assertNotIn('topPos+25',screen)
     self.assertNotIn('176,205',screen)

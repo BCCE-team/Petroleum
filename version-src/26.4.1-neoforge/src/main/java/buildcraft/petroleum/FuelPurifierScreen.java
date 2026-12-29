@@ -37,8 +37,8 @@ final class FuelPurifierScreen extends AbstractContainerScreen<FuelPurifierMenu>
                 }
             }else{g.fill(x,y+height-h,x+width,y+height,0xff343434);}
         }
-        // Overlay only the supplied transparent scale, not row 160 of the window border.
-        for(int i=0;i<FuelPurifierMenu.TANK_COUNT;i++)g.blit(GuiPipeline.TEXTURED,TEXTURE,leftPos+FuelPurifierMenu.X[i],topPos+FuelPurifierMenu.Y[i],0,161,16,38,256,256);
+        // Overlay only the supplied transparent scale, not row 161 of the window border.
+        for(int i=0;i<FuelPurifierMenu.TANK_COUNT;i++)g.blit(GuiPipeline.TEXTURED,TEXTURE,leftPos+FuelPurifierMenu.X[i],topPos+FuelPurifierMenu.Y[i],0,162,16,38,256,256);
         // Supplied 36x29 branching progress arrow fills from left to right.
         int cols=Math.min(FuelPurifierMenu.FLOW_W,Math.max(0,menu.progress()*FuelPurifierMenu.FLOW_W/1000));
         if(cols>0){g.blit(GuiPipeline.TEXTURED,TEXTURE,leftPos+FuelPurifierMenu.FLOW_X,topPos+FuelPurifierMenu.FLOW_Y,220,0,cols,FuelPurifierMenu.FLOW_H,256,256);}
@@ -65,6 +65,6 @@ final class FuelPurifierScreen extends AbstractContainerScreen<FuelPurifierMenu>
         return false;
     }
     @Override public void extractContents(GuiGraphicsExtractor g){drawPanel(g,g.mouseX(),g.mouseY());super.extractContents(g);tankHover(g,g.mouseX(),g.mouseY());}
-    @Override protected void extractLabels(GuiGraphicsExtractor g){g.text(font,title,(imageWidth-font.width(title))/2,2,0x404040,false);}
+    @Override protected void extractLabels(GuiGraphicsExtractor g){g.text(font,title,(imageWidth-font.width(title))/2,4,0x404040,false);}
     @Override public boolean mouseClicked(MouseButtonEvent e,boolean doubleClick){return tankClick(e.x(),e.y(),e.button())||super.mouseClicked(e,doubleClick);}
 }

@@ -41,9 +41,9 @@ final class FuelPurifierScreen extends AbstractContainerScreen<FuelPurifierMenu>
                 RenderSystem.disableBlend();
             }else{fill(g,x,y+height-h,x+width,y+height,0xff343434);}
         }
-        // Overlay only the supplied transparent scale, not row 160 of the window border.
+        // Overlay only the supplied transparent scale, not row 161 of the window border.
         RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();RenderSystem.setShaderTexture(0,TEXTURE);
-        for(int i=0;i<FuelPurifierMenu.TANK_COUNT;i++)blit(g,leftPos+FuelPurifierMenu.X[i],topPos+FuelPurifierMenu.Y[i],0,161,16,38);
+        for(int i=0;i<FuelPurifierMenu.TANK_COUNT;i++)blit(g,leftPos+FuelPurifierMenu.X[i],topPos+FuelPurifierMenu.Y[i],0,162,16,38);
         RenderSystem.disableBlend();
         // Supplied 36x29 branching progress arrow fills from left to right.
         int cols=Math.min(FuelPurifierMenu.FLOW_W,Math.max(0,menu.progress()*FuelPurifierMenu.FLOW_W/1000));
@@ -71,7 +71,7 @@ final class FuelPurifierScreen extends AbstractContainerScreen<FuelPurifierMenu>
         return false;
     }
     @Override protected void renderBg(PoseStack g,float delta,int mx,int my){drawPanel(g,mx,my);}
-    @Override protected void renderLabels(PoseStack g,int mx,int my){font.draw(g,title,(imageWidth-font.width(title))/2,2,0x404040);}
+    @Override protected void renderLabels(PoseStack g,int mx,int my){font.draw(g,title,(imageWidth-font.width(title))/2,4,0x404040);}
     @Override public void render(PoseStack g,int mx,int my,float delta){renderBackground(g);super.render(g,mx,my,delta);renderTooltip(g,mx,my);tankHover(g,mx,my);}
     @Override public boolean mouseClicked(double x,double y,int button){return tankClick(x,y,button)||super.mouseClicked(x,y,button);}
 }
