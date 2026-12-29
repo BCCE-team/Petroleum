@@ -9,4 +9,7 @@ final class DistillerWrench {
     static boolean matches(ItemStack stack) {
         return !stack.isEmpty() && "buildcraftcore:wrench".equals(Registry.ITEM.getKey(stack.getItem()).toString());
     }
+    static boolean scraper(ItemStack stack) {
+        return !stack.isEmpty() && "buildcraftcore:scraper".equals(Registry.ITEM.getKey(stack.getItem()).toString());
+    }
 }

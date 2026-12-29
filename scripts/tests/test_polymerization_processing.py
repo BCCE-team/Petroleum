@@ -50,10 +50,22 @@ class PolymerizationProcessingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             work=Path(work)
             fixture=Path(__file__).parent/'polymer_fixture'
-            production=[SHARED/(n+'.java') for n in ('DistillerStorage','MachineLayout','PetroleumFraction','CrackingMode','CrackingUnitProcessing','DistillerProcessing','PolymerizationProcessing','PlasticPressRecipes','PlasticPressProcessing','PlasticPressDyes')]
-            subprocess.run(javac+['--release','17','-d',str(work)]+[str(p) for p in (*production,*fixture.rglob('*.java'))],check=True)
+            production=[SHARED/(n+'.java') for n in ('DistillerStorage','MachineLayout','PetroleumFraction','CrackingMode','CrackingUnitProcessing','DistillerProcessing','PolymerizationProcessing','PlasticPressRecipes','PlasticPressProcessing','PlasticPressDyes','FuelPurifierProcessing')]
+            args=['-d',str(work)]+[str(p) for p in (*production,*fixture.rglob('*.java'))]
+            # Some slim JDK module images include javac but omit historical platform symbols.
+            # Keep Java 17 source and bytecode targets for isolated fixtures in that case.
+            flags=['--release','17']
+            probe=work/'ReleaseProbe.java'
+            probe.write_text('final class ReleaseProbe {}')
+            attempt=subprocess.run(javac+flags+['-d',str(work),str(probe)],capture_output=True,text=True)
+            if attempt.returncode and 'release version 17 not supported' in attempt.stderr:
+                flags=['-source','17','-target','17']
+            elif attempt.returncode:
+                self.fail(attempt.stderr)
+            subprocess.run(javac+flags+args,check=True)
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.PolymerizationProcessingTest'],check=True)
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.CrackingBalanceTest'],check=True)
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.PlasticPressProcessingTest'],check=True)
+            subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.FuelPurifierProcessingTest'],check=True)
 
 if __name__=='__main__':unittest.main()

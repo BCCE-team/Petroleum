@@ -19,10 +19,10 @@ import net.minecraft.world.level.block.Block;
 final class FabricDistillerPorts {
     private FabricDistillerPorts() {}
 
-    static void register(Block block,Block cracker,Block polymerizer,Block press) {
+    static void register(Block block,Block cracker,Block polymerizer,Block press,Block purifier) {
         var type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 FabricBitumenPlatform.id("atmospheric_distiller_port"),
-                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker,polymerizer,press).build());
+                FabricBlockEntityTypeBuilder.<AtmosphericDistillerPortEntity>create(FabricPortEntity::new, block, cracker,polymerizer,press,purifier).build());
         AtmosphericDistillerPortEntity.setType(() -> type);
         FluidStorage.SIDED.registerForBlockEntity((port, side) ->
                 !port.isRemoved() && AtmosphericDistillerBlock.isFluidPort(port.getBlockState(), side)

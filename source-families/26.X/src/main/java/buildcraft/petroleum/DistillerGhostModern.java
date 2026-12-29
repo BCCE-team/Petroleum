@@ -17,6 +17,7 @@ public final class DistillerGhostModern {
     private static final Identifier CRACKER_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum", "textures/block/cracking_unit.png");
     private static final Identifier POLYMERIZER_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum","textures/block/polymerization_unit.png");
     private static final Identifier PRESS_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum","textures/block/plastic_press.png");
+    private static final Identifier PURIFIER_TEXTURE = Identifier.fromNamespaceAndPath("buildcraftpetroleum","textures/block/fuel_purifier.png");
     private static ClientLevel previousLevel;
 
     private DistillerGhostModern() {}
@@ -53,7 +54,7 @@ public final class DistillerGhostModern {
         MachineLayout layout=DistillerClientPreview.layout();
         stack.pushPose();
         stack.translate(origin.getX()-camera.x, origin.getY()-camera.y, origin.getZ()-camera.z);
-        submits.submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(layout==MachineLayout.PRESS?PRESS_TEXTURE:layout==MachineLayout.POLYMERIZER?POLYMERIZER_TEXTURE:layout==MachineLayout.CRACKER?CRACKER_TEXTURE:TEXTURE), (pose, consumer) -> body(pose, consumer, facing,layout));
+        submits.submitCustomGeometry(stack, RenderTypes.entityTranslucentEmissive(layout==MachineLayout.PURIFIER?PURIFIER_TEXTURE:layout==MachineLayout.PRESS?PRESS_TEXTURE:layout==MachineLayout.POLYMERIZER?POLYMERIZER_TEXTURE:layout==MachineLayout.CRACKER?CRACKER_TEXTURE:TEXTURE), (pose, consumer) -> body(pose, consumer, facing,layout));
         submits.submitCustomGeometry(stack, RenderTypes.linesTranslucent(), (pose,consumer)->outline(pose,consumer,layout,facing));
         stack.popPose();
     }

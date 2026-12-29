@@ -81,7 +81,7 @@ class PolymerizationUnitTest(unittest.TestCase):
   self.assertIn('POLYMERIZER(5,3,4,12,5,18,19)',layout)
   self.assertIn('part==9 ? Direction.EAST',layout)
   self.assertIn('part==inputPart ? Direction.WEST : part==9 ? Direction.EAST',layout)
-  self.assertIn('this==POLYMERIZER ? Direction.SOUTH',layout)
+  self.assertIn('this==POLYMERIZER || this==PURIFIER ? Direction.SOUTH',layout)
   for turns in range(4):
    w,d=(5,3) if turns%2==0 else (3,5)
    def rotate(x,z): return [(x,z),(2-z,x),(4-x,2-z),(z,4-x)][turns]

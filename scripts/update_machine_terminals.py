@@ -12,6 +12,7 @@ LAYOUT={
     'cracking_unit':('Screen',(37,)),
     'polymerization_unit':('Display inset',(18,19)),
     'plastic_press':('Terminal active LCD',(33,34)),
+    'fuel_purifier':('LCD display',(17,)),
 }
 
 def png(path,rows):
@@ -32,14 +33,16 @@ def write_terminal(kind):
     if len(faces)!=len(parts):raise ValueError(f'{kind}: display fragments/terminal part layout changed')
     u=min(f['uv'][0] for f in faces); v=min(f['uv'][1] for f in faces)
     U=max(f['uv'][2] for f in faces); V=max(f['uv'][3] for f in faces)
-    # Both original model textures are 1024 x 1024 and Minecraft uses 0..16 UV units.
+    # Minecraft uses 0..16 UV units. Purifier atlas is 512 x 512; other machines use 1024.
     atlas=ASSETS/'textures/block'/f'{kind}.png'
-    if struct.unpack('>II',atlas.read_bytes()[16:24])!=(1024,1024):raise ValueError('unexpected screen atlas resolution')
-    w,h=round((U-u)*64),round((V-v)*64)
+    aw,ah=struct.unpack('>II',atlas.read_bytes()[16:24])
+    if (aw,ah)!=((512,512) if kind=='fuel_purifier' else (1024,1024)):raise ValueError('unexpected screen atlas resolution')
+    scale=aw/16
+    w,h=round((U-u)*scale),round((V-v)*scale)
     if not (4<=w<=16 and 4<=h<=16):raise ValueError('unexpected screen dimensions')
     covered=set()
     for f in faces:
-        a,b,A,B=[round((value-base)*64) for value,base in zip(f['uv'],(u,v,u,v))]
+        a,b,A,B=[round((value-base)*scale) for value,base in zip(f['uv'],(u,v,u,v))]
         region={(x,y) for x in range(a,A) for y in range(b,B)}
         if covered & region:raise ValueError('overlapping screen UVs')
         covered|=region

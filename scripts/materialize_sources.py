@@ -133,7 +133,7 @@ def materialize(name, output):
     distiller_mixin = "buildcraftpetroleum.distiller.mixins.json"
     integrity_mixin = "buildcraftpetroleum.integrity.mixins.json"
     loader = row["source.platform"]
-    common_mixins = [distiller_mixin, integrity_mixin]
+    common_mixins = [distiller_mixin, integrity_mixin, "buildcraftpetroleum.engine.mixins.json"]
     if loader == "fabric":
         file = resources / "fabric.mod.json"
         meta = json.loads(file.read_text(encoding="utf-8"))

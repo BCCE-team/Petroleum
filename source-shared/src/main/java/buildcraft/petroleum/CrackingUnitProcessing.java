@@ -53,7 +53,11 @@ final class CrackingUnitProcessing {
         PetroleumFraction feed=PetroleumFraction.byFluidId(DistillerRegistry.name(fluid));
         // Preserve the existing five fraction inlet contract, and allow the new
         // intermediate grades on either mode. Unsupported feeds remain idle.
-        return feed!=null&&feed!=PetroleumFraction.POLYMER_FEEDSTOCK&&feed!=PetroleumFraction.AI_98&&feed!=PetroleumFraction.LIQUID_PLASTIC;
+        if(feed==null||feed==PetroleumFraction.POLYMER_FEEDSTOCK||feed==PetroleumFraction.AI_98||feed==PetroleumFraction.LIQUID_PLASTIC)return false;
+        return switch(feed){
+            case PETROLEUM_GAS,NAPHTHA,KEROSENE_FRACTION,GAS_OIL,MAZUT,AI_92,AI_95,VACUUM_GAS_OIL -> true;
+            default -> false;
+        };
     }
 
     private static Fluid registered(PetroleumFraction fraction){

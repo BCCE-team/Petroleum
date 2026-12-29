@@ -34,9 +34,9 @@ final class ForgeDistillerPorts {
         @Override public boolean canReceive() { return port.available(); }
     }; }
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press, Supplier<? extends Block> purifier) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get(),polymerizer.get(),press.get()).build(null));
+                BlockEntityType.Builder.of(AtmosphericDistillerPortEntity::new, block.get(), cracker.get(),polymerizer.get(),press.get(),purifier.get()).build(null));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, ForgeDistillerPorts::attach);

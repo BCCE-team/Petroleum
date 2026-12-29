@@ -29,17 +29,17 @@ public final class DistillerConstruction {
     // Avoid reentrant hooks while replacing the complete pattern. Every interaction is on the world thread.
     private static final ThreadLocal<Boolean> FORMING = ThreadLocal.withInitial(() -> false);
     private static final int QUIET_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
-    private static AtmosphericDistillerBlock distiller, cracker, polymerizer, press;
+    private static AtmosphericDistillerBlock distiller, cracker, polymerizer, press, purifier;
 
     record Selection(MachineLayout layout, BlockPos origin, Direction facing) {}
 
     private DistillerConstruction() {}
 
     static void bind(AtmosphericDistillerBlock block) {
-        switch(block.layout()) { case CRACKER -> cracker=block; case DISTILLER -> distiller=block; case POLYMERIZER -> polymerizer=block; case PRESS -> press=block; }
+        switch(block.layout()) { case CRACKER -> cracker=block; case DISTILLER -> distiller=block; case POLYMERIZER -> polymerizer=block; case PRESS -> press=block; case PURIFIER -> purifier=block; }
     }
 
-    private static AtmosphericDistillerBlock block(MachineLayout layout) { return switch(layout) { case CRACKER -> cracker; case DISTILLER -> distiller; case POLYMERIZER -> polymerizer; case PRESS -> press; }; }
+    private static AtmosphericDistillerBlock block(MachineLayout layout) { return switch(layout) { case CRACKER -> cracker; case DISTILLER -> distiller; case POLYMERIZER -> polymerizer; case PRESS -> press; case PURIFIER -> purifier; }; }
 
     static int turns(Direction facing) {
         switch (facing) {
@@ -121,7 +121,10 @@ public final class DistillerConstruction {
         if(small.ambiguous()) return null;
         if(small.origin()!=null) return new Selection(MachineLayout.DISTILLER,small.origin(),facing);
         Search polymer=search(level,clicked,MachineLayout.POLYMERIZER,facing);
-        return polymer.ambiguous()||polymer.origin()==null?null:new Selection(MachineLayout.POLYMERIZER,polymer.origin(),facing);
+        if(polymer.ambiguous()) return null;
+        if(polymer.origin()!=null) return new Selection(MachineLayout.POLYMERIZER,polymer.origin(),facing);
+        Search clean=search(level,clicked,MachineLayout.PURIFIER,facing);
+        return clean.ambiguous()||clean.origin()==null?null:new Selection(MachineLayout.PURIFIER,clean.origin(),facing);
     }
 
     public static BlockPos findUniqueIronOrigin(Level level, BlockPos clicked) {
@@ -221,7 +224,7 @@ public final class DistillerConstruction {
             if(target==null||!machinePattern(level,target)) return InteractionResult.FAIL;
             if(level instanceof ServerLevel server&&!emptyTanks(server,target)) {
                 if(player instanceof ServerPlayer sp&&sp.connection!=null)
-                    sp.sendSystemMessage(Component.translatable(switch(target.layout()) { case CRACKER -> "message.buildcraftpetroleum.cracking_unit.tanks_not_empty"; case POLYMERIZER -> "message.buildcraftpetroleum.polymerization_unit.not_empty"; case PRESS -> "message.buildcraftpetroleum.plastic_press.not_empty"; case DISTILLER -> "message.buildcraftpetroleum.distiller.tanks_not_empty"; }),true);
+                    sp.sendSystemMessage(Component.translatable(switch(target.layout()) { case CRACKER -> "message.buildcraftpetroleum.cracking_unit.tanks_not_empty"; case POLYMERIZER -> "message.buildcraftpetroleum.polymerization_unit.not_empty"; case PRESS -> "message.buildcraftpetroleum.plastic_press.not_empty"; case PURIFIER -> "message.buildcraftpetroleum.fuel_purifier.not_empty"; case DISTILLER -> "message.buildcraftpetroleum.distiller.tanks_not_empty"; }),true);
                 return InteractionResult.FAIL;
             }
         } else {

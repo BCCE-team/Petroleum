@@ -73,13 +73,14 @@ def get_masks(machine, size, assets=ASSETS):
     return {r: masks[r] - masks['other'] for r in PALETTES}, masks['other']
 
 
-def decode_png(data):
+def decode_png(data, allow_rgb=False):
     chunks = list(png_chunks(data))
     width, height, depth, color, compression, filtering, interlace = struct.unpack('>IIBBBBB', chunks[0][1])
-    if (depth, color, compression, filtering, interlace) != (8, 6, 0, 0, 0):
-        raise ValueError('expected non-interlaced RGBA8 atlas')
+    if (depth, compression, filtering, interlace) != (8, 0, 0, 0) or color not in ((2, 6) if allow_rgb else (6,)):
+        raise ValueError('expected non-interlaced RGB(A)8 atlas')
+    channels = 3 if color == 2 else 4
     raw = zlib.decompress(b''.join(content for kind, content in chunks if kind == b'IDAT'))
-    stride = width * 4
+    stride = width * channels
     if len(raw) != height * (stride + 1):
         raise ValueError('invalid atlas scanline data')
     rows = []
@@ -91,9 +92,9 @@ def decode_png(data):
             raise ValueError('unknown PNG scanline filter')
         if method:
             for index, value in enumerate(row):
-                left = row[index - 4] if index >= 4 else 0
+                left = row[index - channels] if index >= channels else 0
                 above = previous[index]
-                diagonal = previous[index - 4] if index >= 4 else 0
+                diagonal = previous[index - channels] if index >= channels else 0
                 if method == 4:
                     p = left + above - diagonal
                     addend = min((left, above, diagonal), key=lambda v: abs(p - v))

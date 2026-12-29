@@ -12,8 +12,8 @@ minecraft {
                 buildcraftpetroleum { source sourceSets.main }
             }
         }
-        client { args '--mixin.config', 'buildcraftpetroleum.distiller.mixins.json', '--mixin.config', 'buildcraftpetroleum.integrity.mixins.json' }
-        server { args '--nogui', '--mixin.config', 'buildcraftpetroleum.integrity.mixins.json' }
+        client { args '--mixin.config', 'buildcraftpetroleum.distiller.mixins.json', '--mixin.config', 'buildcraftpetroleum.integrity.mixins.json', '--mixin.config', 'buildcraftpetroleum.engine.mixins.json' }
+        server { args '--nogui', '--mixin.config', 'buildcraftpetroleum.integrity.mixins.json', '--mixin.config', 'buildcraftpetroleum.engine.mixins.json' }
     }
 }
 if (pet.localJar) {
@@ -29,7 +29,7 @@ dependencies {
     }
 }
 tasks.named('jar') {
-    manifest.attributes('MixinConfigs': 'buildcraftpetroleum.distiller.mixins.json,buildcraftpetroleum.integrity.mixins.json')
+    manifest.attributes('MixinConfigs': 'buildcraftpetroleum.distiller.mixins.json,buildcraftpetroleum.integrity.mixins.json,buildcraftpetroleum.engine.mixins.json')
     finalizedBy 'reobfJar'
 }
 collectPetroleum('jar')

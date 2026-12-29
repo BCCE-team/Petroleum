@@ -28,11 +28,11 @@ def mesh_verify(mesh):
 class PressGeometryTest(unittest.TestCase):
     def test_exact_model_and_meshes(self):
         full,static,moving=split(MODEL)
-        self.assertEqual(len(full),180)
+        self.assertEqual(len(full),179)
         self.assertEqual(set(moving),{'head','ram','shuttle'})
         self.assertEqual(sum(map(len,moving.values())),12)
         _,collision,full_mesh,volume,_=export(full)
-        self.assertAlmostEqual(volume,63320.85)
+        self.assertAlmostEqual(volume,63296.85)
         self.assertEqual((ASSETS/'preview/plastic_press.mesh').read_bytes(),full_mesh)
         mesh_verify(full_mesh)
         parts,_,_,_,_=export(static)
@@ -56,6 +56,14 @@ class PressGeometryTest(unittest.TestCase):
         atlas=(ASSETS/'textures/block/plastic_press.png').read_bytes()
         self.assertEqual(base64.b64decode(MODEL['textures'][0]['source'].split(',',1)[1]),atlas)
         self.assertEqual(struct.unpack('>II',atlas[16:24]),(1024,1024))
+
+    def test_mj_marker_removed_but_port_preserved(self):
+        full,static,moving=split(MODEL)
+        self.assertFalse(any(e['name']=='MJ power marker' for e in full))
+        self.assertEqual(len([e for e in static if e['name'].startswith('MJ IN')]),9)
+        self.assertEqual(next(e for e in static if e['name']=='MJ power box')['to'],[46,16,58])
+        parts,_,_,_,_=export(static)
+        self.assertFalse(any(e['name']=='MJ power marker' for part in parts for e in part))
 
     def test_operator_view_and_outlet_clearance(self):
         full,static,moving=split(MODEL)

@@ -50,7 +50,7 @@ class MultiblockIntegrityTest(unittest.TestCase):
                     self.assertIn(f'config="{CONFIG}"', (resources / "META-INF/neoforge.mods.toml").read_text())
                 else:
                     forge = (ROOT / "build-logic/loaders/forge.gradle").read_text()
-                    self.assertIn(f"server {{ args '--nogui', '--mixin.config', '{CONFIG}' }}", forge)
+                    self.assertIn(f"server {{ args '--nogui', '--mixin.config', '{CONFIG}'", forge)
                     self.assertIn("buildcraftpetroleum.distiller.mixins.json," + CONFIG, forge)
 
     def test_exact_transaction_bypass(self):

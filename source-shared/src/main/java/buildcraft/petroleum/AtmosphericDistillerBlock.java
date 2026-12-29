@@ -59,6 +59,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
                 : layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+                : layout == MachineLayout.PURIFIER ? FuelPurifierShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
@@ -67,6 +68,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
                 : layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
+                : layout == MachineLayout.PURIFIER ? FuelPurifierShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : AtmosphericDistillerShapes.shape(state.getValue(PART), state.getValue(FACING));
     }
@@ -121,6 +123,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
                 else if(layout==MachineLayout.CRACKER) CrackingUnitProcessing.tick(server,pos,actual,controller);
                 else if(layout==MachineLayout.POLYMERIZER) PolymerizationProcessing.tick(server,pos,actual,controller);
                 else if(layout==MachineLayout.PRESS) PlasticPressProcessing.tick(server,pos,actual,controller);
+                else if(layout==MachineLayout.PURIFIER) FuelPurifierProcessing.tick(server,pos,actual,controller);
             }
         };
     }

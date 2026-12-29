@@ -14,4 +14,10 @@ final class DistillerMenuPlatform {
             @Override public boolean mayPlace(ItemStack stack){return accepts.test(stack);}
         };
     }
+    static Slot outputSlot(Container container,int index,int x,int y){
+        return new Slot(container,index,x,y){
+            @Override public boolean mayPlace(ItemStack stack){return false;}
+            @Override public boolean mayPickup(Player player){return container.stillValid(player);}
+        };
+    }
 }

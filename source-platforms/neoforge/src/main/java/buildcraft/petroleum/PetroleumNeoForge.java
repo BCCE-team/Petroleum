@@ -12,6 +12,7 @@ public final class PetroleumNeoForge {
         NeoBundles.registerContents(modBus);
         NeoBitumen.register(modBus);
         NeoFraction.register(modBus);
+        NeoPurifierItems.register(modBus);
         NeoDistiller.register(modBus);
         modBus.addListener(DistillerHoldNetwork::register);
         DistillerHoldNetwork.registerTicks();

@@ -21,7 +21,19 @@ public enum PetroleumFraction {
     AI_95("ai_95", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xB8C78D, 15F, true),
     AI_98("ai_98", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xD5A39A, 15F, true),
     VACUUM_GAS_OIL("vacuum_gas_oil", 930, 4200, 300, 20, 2, 2, .76F, .78, .80, 0x61432D, 3.5F, false),
-    LIQUID_PLASTIC("liquid_plastic", 970, 5000, 300, 25, 2, 2, .78F, .80, .83, 0xD6DBDF, 3.5F, false);
+    LIQUID_PLASTIC("liquid_plastic", 970, 5000, 300, 25, 2, 2, .78F, .80, .83, 0xD6DBDF, 3.5F, false),
+    AI_92_EURO_3("ai_92_euro_3", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xE0C880, 15F, true),
+    AI_92_EURO_5("ai_92_euro_5", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xEDE0B5, 15F, true),
+    AI_95_EURO_3("ai_95_euro_3", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xCBD3A1, 15F, true),
+    AI_95_EURO_5("ai_95_euro_5", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xE0E7C3, 15F, true),
+    AI_98_EURO_3("ai_98_euro_3", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xDFB9AD, 15F, true),
+    AI_98_EURO_5("ai_98_euro_5", 740, 600, 300, 3, 4, 1, .96F, .96, .98, 0xEED3CB, 15F, true),
+    DIESEL("diesel", 855, 2400, 300, 10, 3, 2, .83F, .86, .88, 0xB08141, 5F, false),
+    DIESEL_EURO_3("diesel_euro_3", 855, 2400, 300, 10, 3, 2, .83F, .86, .88, 0xCAA45F, 5F, false),
+    DIESEL_EURO_5("diesel_euro_5", 855, 2400, 300, 10, 3, 2, .83F, .86, .88, 0xE2C688, 5F, false),
+    KEROSENE("kerosene", 800, 1250, 300, 6, 4, 1, .91F, .91, .94, 0xD6BF73, 9F, true),
+    CLEANED_KEROSENE("cleaned_kerosene", 800, 1250, 300, 6, 4, 1, .91F, .91, .94, 0xE6D79A, 9F, true),
+    DEEP_CLEANED_KEROSENE("deep_cleaned_kerosene", 800, 1250, 300, 6, 4, 1, .91F, .91, .94, 0xF5E9BF, 9F, true);
 
     public final String id;
     public final int density, viscosity, temperature, tickDelay, slopeDistance, levelDrop, fogColor;

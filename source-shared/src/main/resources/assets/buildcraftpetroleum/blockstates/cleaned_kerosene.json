@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "buildcraftpetroleum:block/cleaned_kerosene"
+    }
+  }
+}

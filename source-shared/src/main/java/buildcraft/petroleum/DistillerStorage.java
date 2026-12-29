@@ -34,6 +34,8 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
     final long energy() { return energy; }
     final int progress() { return progress; }
     private boolean crackingController() {return MachineLayout.of(getBlockState())==MachineLayout.CRACKER && energyCapacity()>0;}
+    private boolean purifierController(){return MachineLayout.of(getBlockState())==MachineLayout.PURIFIER&&energyCapacity()>0;}
+    private boolean batchFeedController(){return crackingController()||purifierController();}
     final CrackingMode crackingMode(){return crackingMode;}
     final boolean selectCrackingMode(CrackingMode mode){
         if(!available()||!crackingController()||mode==null)return false;
@@ -50,10 +52,12 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
             progress=0;crackingBatch=feed;setChanged();
         }
     }
-    @Override final String savedCrackingBatch(){return crackingController()?crackingBatch:"";}
+    @Override final String savedCrackingBatch(){return batchFeedController()?crackingBatch:"";}
     @Override final void restoreCrackingBatch(String feed){
-        crackingBatch=crackingController()&&PetroleumFraction.byId(feed)!=null?feed:"";
-        if(crackingController()&&crackingBatch.isEmpty())progress=0;
+        PetroleumFraction fraction=PetroleumFraction.byId(feed);
+        boolean valid=crackingController()?fraction!=null:purifierController()&&FuelPurifierProcessing.recipe(fraction)!=null;
+        crackingBatch=valid?feed:"";
+        if(batchFeedController()&&crackingBatch.isEmpty())progress=0;
     }
     @Override final int savedCrackingMode(){return crackingController()?crackingMode.id:CrackingMode.FUEL.id;}
     @Override final void restoreCrackingMode(int id){crackingMode=crackingController()?CrackingMode.byId(id):CrackingMode.FUEL;}
@@ -101,9 +105,15 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
             return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.POLYMER_FEEDSTOCK;
         if(MachineLayout.of(getBlockState())==MachineLayout.PRESS)
             return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.LIQUID_PLASTIC;
+        if(MachineLayout.of(getBlockState())==MachineLayout.PURIFIER)
+            return FuelPurifierProcessing.acceptsFeed(candidate);
         return CrackingUnitProcessing.acceptsFeed(candidate);
     }
-    final boolean productPort(){MachineLayout kind=MachineLayout.of(getBlockState()); return kind!=null && kind.itemSide(getBlockState().getValue(AtmosphericDistillerBlock.PART))!=null;}
+    // Purifier sulfur shares the fluid output's persistent inventory; there is no separate item flange.
+    private boolean purifierProductPort(){return MachineLayout.of(getBlockState())==MachineLayout.PURIFIER
+            && getBlockState().getValue(AtmosphericDistillerBlock.PART)==FuelPurifierProcessing.OUTPUT_PART;}
+    final boolean productPort(){MachineLayout kind=MachineLayout.of(getBlockState()); return kind!=null
+            && (kind.itemSide(getBlockState().getValue(AtmosphericDistillerBlock.PART))!=null||purifierProductPort());}
     final boolean itemInputPort(){
         MachineLayout kind=MachineLayout.of(getBlockState());
         return kind==MachineLayout.PRESS&&kind.itemInputSide(getBlockState().getValue(AtmosphericDistillerBlock.PART))!=null;
@@ -130,7 +140,8 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
         ItemStack rest=offered.copy();rest.shrink(n);return rest;
     }
     final void replaceProduct(ItemStack stack,boolean dirty){
-        product=productPort()||itemPortAccepts(stack)?stack.copy():ItemStack.EMPTY;
+        product=(productPort()||itemPortAccepts(stack))&&(!purifierProductPort()||stack.isEmpty()||stack.is(FuelPurifierContent.sulfur()))
+                ?stack.copy():ItemStack.EMPTY;
         if(!product.isEmpty()&&product.getCount()>product.getMaxStackSize())product.setCount(product.getMaxStackSize());
         if(dirty)setChanged();
     }

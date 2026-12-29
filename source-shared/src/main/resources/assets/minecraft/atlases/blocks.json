@@ -95,6 +95,102 @@
     {
       "type": "minecraft:single",
       "resource": "buildcraftpetroleum:blocks/fluids/liquid_plastic/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_92_euro_3/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_92_euro_3/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_92_euro_5/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_92_euro_5/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_95_euro_3/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_95_euro_3/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_95_euro_5/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_95_euro_5/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_98_euro_3/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_98_euro_3/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_98_euro_5/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/ai_98_euro_5/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/diesel/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/diesel/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/diesel_euro_3/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/diesel_euro_3/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/diesel_euro_5/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/diesel_euro_5/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/kerosene/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/kerosene/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/cleaned_kerosene/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/cleaned_kerosene/flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/deep_cleaned_kerosene/still"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "buildcraftpetroleum:blocks/fluids/deep_cleaned_kerosene/flow"
     }
   ]
 }

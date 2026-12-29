@@ -130,6 +130,30 @@ def verify(target, jar):
         registration = {"fabric": "Fabric", "forge": "Forge", "neoforge": "Neo"}[row["source.platform"]]
         press_assets.add(prefix + registration + "PlasticPressRendererRegistration.class")
         require(press_assets <= names, target, "plastic press GUI, code, moving meshes or machine model missing")
+        purifier_assets = {
+            *(prefix + name + ".class" for name in ("FuelPurifierShapes", "FuelPurifierMenu", "FuelPurifierScreen", "FuelPurifierProcessing", "FuelPurifierContent", "PetroleumFuelProfiles", "EngineContamination", "EngineFuelLookup", "ContaminatedEngine", "EngineScraper")),
+            "assets/buildcraftpetroleum/textures/gui/fuel_purifier.png",
+            "assets/buildcraftpetroleum/textures/block/fuel_purifier.png",
+            "assets/buildcraftpetroleum/textures/block/fuel_purifier_display_active.png",
+            "assets/buildcraftpetroleum/blockstates/fuel_purifier_part.json",
+            "assets/buildcraftpetroleum/models/block/fuel_purifier/empty.json",
+            "assets/buildcraftpetroleum/models/block/fuel_purifier/part_017_active.json",
+            "assets/buildcraftpetroleum/preview/fuel_purifier.mesh",
+            "assets/buildcraftpetroleum/models/item/sulfur.json",
+            "assets/buildcraftpetroleum/textures/item/sulfur.png",
+            *(f"assets/buildcraftpetroleum/models/block/fuel_purifier/part_{part:03d}.json" for part in range(45)),
+        }
+        require(purifier_assets <= names, target, "fuel purifier resources, menu, processing or sulfur missing")
+        contamination_config = "buildcraftpetroleum.engine.mixins.json"
+        contamination_classes = {prefix + "mixin/" + name + ".class" for name in (
+            "EngineContaminationMixin", "EngineContaminationPersistenceMixin", "EngineContaminationLedgerMixin")}
+        require({contamination_config, *contamination_classes} <= names, target, "missing engine contamination mixin")
+        if row["source.platform"] == "fabric":
+            require(contamination_config in json.loads(z.read("fabric.mod.json")).get("mixins", []), target, "unregistered engine mixin")
+        elif row["source.platform"] == "forge":
+            require(contamination_config in manifest, target, "unregistered engine mixin")
+        else:
+            require(contamination_config in z.read("META-INF/neoforge.mods.toml").decode(), target, "unregistered engine mixin")
         require(not any(n.endswith(".jar") or n.startswith("buildcraft/") and n.endswith(".class") and not n.startswith(prefix) for n in names),
                 target, "external mod or dependency bundled")
         for clazz in {main, prefix + "Bitumen.class"} | expected_loaders:

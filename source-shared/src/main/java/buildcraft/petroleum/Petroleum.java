@@ -11,6 +11,7 @@ public final class Petroleum {
 
     public static void initialize() {
         PlasticPaintRegistration.register();
+        PetroleumFuelProfiles.register();
         LOGGER.info("BuildCraft Petroleum initialized");
     }
 }

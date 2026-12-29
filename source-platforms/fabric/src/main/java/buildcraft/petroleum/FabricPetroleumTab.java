@@ -22,6 +22,7 @@ final class FabricPetroleumTab {
                             output.accept(FabricBitumen.HOT.bucket);
                             output.accept(FabricBitumen.BOILING.bucket);
                             FabricFraction.FRACTIONS.values().forEach(fraction -> output.accept(fraction.bucket));
+                            output.accept(FuelPurifierContent.sulfur());
                             asphaltItems.forEach(output::accept);
                         }).build());
     }
