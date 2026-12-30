@@ -1,5 +1,6 @@
 """Generate plastic models, loot and dyed palettes from the shared block textures."""
 import json
+from itertools import product
 import struct
 import zlib
 from pathlib import Path
@@ -204,6 +205,74 @@ def glass_surface_atlas(original, corrugated):
             + png_chunk(b"IEND", b""))
 
 
+# Treat the inward-facing side as a thin shell: a small inset keeps the two
+# translucent windings out of the same depth plane, and both remain in the
+# outward culling group. Neither face introduces a second coplanar surface
+# at joints. Use consistent flat lighting on both sides.
+GLASS_INSET = 1 / 64  # model units (1/1024 block).
+OPPOSITE = {"down": "up", "up": "down", "north": "south", "south": "north", "west": "east", "east": "west"}
+AXIS = {"down": 1, "up": 1, "north": 2, "south": 2, "west": 0, "east": 0}
+POSITIVE = {"up", "south", "east"}
+
+
+def face_uv(lo, hi, face):
+    x, y, z = lo
+    X, Y, Z = hi
+    return {"down": [x, 16-Z, X, 16-z], "up": [x, z, X, Z],
+            "north": [16-X, 16-Y, 16-x, 16-y], "south": [x, 16-Y, X, 16-y],
+            "west": [z, 16-Y, Z, 16-y], "east": [16-Z, 16-Y, 16-z, 16-y]}[face]
+
+
+def double_sided(elements):
+    result = [{**element, "shade": False} for element in elements]
+    for element in elements:
+        for face, original in element["faces"].items():
+            lo, hi = element["from"][:], element["to"][:]
+            a = AXIS[face]
+            lo[a] = hi[a] = hi[a] if face in POSITIVE else lo[a]
+            uv = original.get("uv", face_uv(lo, hi, face))[:]
+            # Opposite face mirrors U on a vertical plane, V on a horizontal plane.
+            if a == 1:
+                uv[1], uv[3] = uv[3], uv[1]
+            else:
+                uv[0], uv[2] = uv[2], uv[0]
+            reverse = {**original, "uv": uv}
+            # Displace only the inward face. The visible exterior geometry,
+            # texture coordinates and original cullface remain unchanged.
+            lo[a] = hi[a] = lo[a] + (-GLASS_INSET if face in POSITIVE else GLASS_INSET)
+            result.append({"from": lo, "to": hi, "shade": False, "faces": {OPPOSITE[face]: reverse}})
+    return result
+
+
+def plastic_shell(form):
+    # Match Minecraft's unrotated slabs and stair shapes; draw only the surface
+    # of the union. An upper stair must not show the buried half of the tread.
+    cells = {c for c in product(range(2), repeat=3) if
+             (form == "cube" or
+              form == "slab" and c[1] == 0 or
+              form == "slab_top" and c[1] == 1 or
+              form in ("stairs", "inner_stairs", "outer_stairs") and
+              (c[1] == 0 or (c[0] == 1 and (form != "outer_stairs" or c[2] == 1))
+               or (form == "inner_stairs" and c[2] == 1)))}
+    elements = []
+    for cell in sorted(cells):
+        lo = [8*v for v in cell]
+        hi = [v+8 for v in lo]
+        faces = {}
+        for face, a in AXIS.items():
+            neighbor = list(cell)
+            neighbor[a] += 1 if face in POSITIVE else -1
+            if tuple(neighbor) in cells:
+                continue
+            at_boundary = neighbor[a] not in (0, 1)
+            tex = "#bottom" if face == "down" else "#top" if face == "up" else "#side"
+            faces[face] = {"texture": tex, "uv": face_uv(lo, hi, face),
+                           **({"cullface": face} if at_boundary else {})}
+        if faces:
+            elements.append({"from": lo, "to": hi, "faces": faces})
+    return double_sided(elements)
+
+
 def connected_glass_states(base, corrugated, textures, sprite, block_model):
     for mask, texture in glass_edge_tiles((textures / f"{base}.png").read_bytes(), corrugated):
         (textures / f"{base}_joined_{mask}.png").write_bytes(texture)
@@ -217,7 +286,7 @@ def connected_glass_states(base, corrugated, textures, sprite, block_model):
             texture_name = f"{base}_joined_{mask}" if mask else base
             box = {"from": [0, 0, 0], "to": [16, 16, 16],
                    "faces": {face: {"texture": "#face", "cullface": face}}}
-            block_model(model, "block", elements=[box], face=sprite(texture_name), particle=sprite(base))
+            block_model(model, "block", elements=double_sided([box]), ambientocclusion=False, optional_shell=True, face=sprite(texture_name), particle=sprite(base))
     return {"multipart": parts}
 
 
@@ -268,7 +337,7 @@ def pane_states(base, block, sprite, block_model):
         name = f"{block}_{part}_{mask}"
         if name not in generated:
             pane = base if not mask else f"{base}_joined_{mask}"
-            block_model(name, "block", elements=[pane_box(part)], ambientocclusion=False,
+            block_model(name, "block", elements=double_sided([pane_box(part)]), ambientocclusion=False, optional_shell=True,
                         pane=sprite(pane), edge=sprite(base + "_edge"), particle=sprite(base))
             generated.add(name)
         return name
@@ -341,7 +410,7 @@ def generate(resources: Path, row):
         def sprite(name):
             return {"force_translucent": True, "sprite": ref(name)} if transparent and family == "26.X" else ref(name)
 
-        def block_model(name, parent, *, elements=None, ambientocclusion=None, **mapping):
+        def block_model(name, parent, *, elements=None, ambientocclusion=None, optional_shell=False, single_parent=None, **mapping):
             model = {"parent": f"minecraft:block/{parent}", "textures": mapping}
             if elements is not None:
                 model["elements"] = elements
@@ -349,6 +418,22 @@ def generate(resources: Path, row):
                 model["ambientocclusion"] = ambientocclusion
             if transparent and family != "26.X" and row["source.platform"] != "fabric":
                 model["render_type"] = "minecraft:translucent"
+            if optional_shell:
+                # Keep the normal world model cheap and the enhanced shell in
+                # a separate resource directory, not in the vanilla bake list.
+                write(assets / "petroleum_double_sided/models/block" / f"{name}.json", model)
+                model["elements"] = [
+                    {k: v for k, v in e.items() if k != "shade"}
+                    for e in elements if all(lo != hi for lo, hi in zip(e["from"], e["to"]))
+                ]
+                # Panes had flat ambient lighting before the two-sided feature.
+                if shape != "_pane":
+                    model.pop("ambientocclusion", None)
+                if single_parent:
+                    model["parent"] = f"minecraft:block/{single_parent}"
+                    model.pop("elements")
+                    if single_parent == "cube_all":
+                        model["textures"] = {"all": mapping["side"]}
             write(assets / "models/block" / f"{name}.json", model)
 
         texture = sprite(base)
@@ -360,15 +445,27 @@ def generate(resources: Path, row):
             state = (connected_glass_states(base, material == MATERIALS[1], textures, sprite, block_model)
                      if transparent else {"variants": {"": {"model": ref(block)}}})
             block_model(block, "cube_all", all=texture)
+            if transparent:
+                block_model(base + "_world", "block", elements=plastic_shell("cube"), ambientocclusion=False, optional_shell=True, single_parent="cube_all",
+                            bottom=texture, top=texture, side=texture, particle=texture)
         elif shape == "_slab":
-            state = {"variants": {f"type={kind}": {"model": ref(name)} for kind, name in
+            state = {"variants": {f"type={kind}": {"model": ref(name + ("_world" if transparent else ""))} for kind, name in
                                   (("bottom", block), ("top", block + "_top"), ("double", base))}}
             for suffix, model in (("", "slab"), ("_top", "slab_top")):
                 block_model(block + suffix, model, bottom=texture, top=texture, side=texture)
+                if transparent:
+                    block_model(block + suffix + "_world", "block", elements=plastic_shell(model), ambientocclusion=False, optional_shell=True, single_parent=model,
+                                bottom=texture, top=texture, side=texture, particle=texture)
         elif shape == "_stairs":
             state = stairs_states(block)
+            if transparent:
+                for item in state["variants"].values():
+                    item["model"] += "_world"
             for suffix, model in (("", "stairs"), ("_inner", "inner_stairs"), ("_outer", "outer_stairs")):
                 block_model(block + suffix, model, bottom=texture, top=texture, side=texture)
+                if transparent:
+                    block_model(block + suffix + "_world", "block", elements=plastic_shell(model), ambientocclusion=False, optional_shell=True, single_parent=model,
+                                bottom=texture, top=texture, side=texture, particle=texture)
         else:
             state = pane_states(base, block, sprite, block_model)
         write(assets / "blockstates" / f"{block}.json", state)

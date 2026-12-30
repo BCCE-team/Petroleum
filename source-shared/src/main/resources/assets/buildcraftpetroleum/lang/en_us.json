@@ -1,4 +1,8 @@
 {
+  "gui.buildcraft.configuration.category.buildcraftpetroleum": "BuildCraft Petroleum",
+  "config.buildcraftpetroleum.double_sided_plastic.name": "Double-sided transparent plastic",
+  "config.buildcraftpetroleum.double_sided_plastic.description": "Show the inner faces of transparent plastic in the world.",
+  "config.buildcraftpetroleum.double_sided_plastic.tooltip": "May cause translucent sorting artifacts. Requires a client restart.",
   "block.buildcraftpetroleum.plastic_press_part": "Plastic Press",
   "message.buildcraftpetroleum.plastic_press.not_empty": "Empty the plastic press before dismantling.",
   "block.buildcraftpetroleum.cracking_unit_part": "Cracking Unit",

@@ -148,7 +148,7 @@ class PlasticResourcesTest(unittest.TestCase):
                     if shape == "_pane":
                         self.assertEqual(len(state["multipart"]), 49)
                     if shape == "_slab":
-                        self.assertEqual(state["variants"]["type=double"]["model"], f"buildcraftpetroleum:block/{base}")
+                        self.assertEqual(state["variants"]["type=double"]["model"], f"buildcraftpetroleum:block/{base}" + ("_world" if material in MATERIALS[:2] else ""))
                     if shape == "":
                         texture = (assets / f"textures/block/{base}.png").read_bytes()
                         self.assertEqual(struct.unpack_from(">IIBB", texture, 16)[0:2], (16, 16))

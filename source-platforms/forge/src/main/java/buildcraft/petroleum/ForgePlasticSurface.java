@@ -76,9 +76,36 @@ final class ForgePlasticSurface {
         }
 
         @Override
+        public boolean useAmbientOcclusion() {
+            return !PlasticRenderSettings.doubleSided() && super.useAmbientOcclusion();
+        }
+
+        @Override
+        public boolean useAmbientOcclusion(BlockState state) {
+            return !PlasticRenderSettings.doubleSided() && super.useAmbientOcclusion(state);
+        }
+
+        @Override
+        public boolean useAmbientOcclusion(BlockState state, RenderType renderType) {
+            return !PlasticRenderSettings.doubleSided() && super.useAmbientOcclusion(state, renderType);
+        }
+
+        @Override
         public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData modelData) {
+            // PlasticSurface already removes the occupied half-cell faces of
+            // adjacent transparent plastic. Do not let Forge cull the resulting
+            // shell a second time. In particular, the directional flat-light
+            // path samples the *opaque neighbor's* light for BOTH windings,
+            // even if Block.shouldRenderFace was overridden to return true.
+            // The general list instead computes light per quad from its own
+            // geometry and normal, including the inward-facing surface.
+            boolean enhanced = PlasticRenderSettings.doubleSided();
             var lists = new FaceLists();
-            PlasticSurface.emit(level, pos, state, (face, cell, frame, cull) -> lists.get(cull).add(bank.get(face, cell, frame)));
+            PlasticSurface.emit(level, pos, state, (face, cell, frame, cull) -> {
+                var quads = lists.get(enhanced ? null : cull);
+                quads.add(bank.get(face, cell, frame));
+                if (enhanced) quads.add(bank.getReverse(face, cell, frame));
+            });
             return modelData.derive().with(SURFACE, lists).build();
         }
 
@@ -103,12 +130,15 @@ final class ForgePlasticSurface {
 
     private static final class QuadBank {
         private final BakedQuad[] quads = new BakedQuad[6 * 8 * 16];
+        private final BakedQuad[] reversed = PlasticRenderSettings.doubleSided() ? new BakedQuad[6 * 8 * 16] : null;
 
         QuadBank(TextureAtlasSprite sprite) {
             for (Direction face : Direction.values()) {
                 for (int cell = 0; cell < 8; cell++) {
                     for (int frame = 0; frame < 16; frame++) {
-                        quads[index(face, cell, frame)] = bake(sprite, face, cell, frame);
+                        int index = index(face, cell, frame);
+                        quads[index] = bake(sprite, face, cell, frame);
+                        if (reversed != null) reversed[index] = reverse(quads[index], sprite, face);
                     }
                 }
             }
@@ -116,6 +146,29 @@ final class ForgePlasticSurface {
 
         BakedQuad get(Direction face, int cell, int frame) {
             return quads[index(face, cell, frame)];
+        }
+
+        BakedQuad getReverse(Direction face, int cell, int frame) {
+            return reversed[index(face, cell, frame)];
+        }
+
+        // Reverse the winding and normal while retaining vertex UVs. Move the
+        // inward face 1/1024 block away from the coplanar exterior face.
+        // Both quads are in the geometry-filtered, non-directional list.
+        private static BakedQuad reverse(BakedQuad original, TextureAtlasSprite sprite, Direction face) {
+            int[] source = original.getVertices();
+            int[] vertices = new int[source.length];
+            int stride = source.length / 4;
+            final float inset = 1F / 1024F;
+            for (int vertex = 0; vertex < 4; vertex++) {
+                int offset = vertex * stride;
+                System.arraycopy(source, ((4 - vertex) & 3) * stride, vertices, offset, stride);
+                vertices[offset] = Float.floatToRawIntBits(Float.intBitsToFloat(vertices[offset]) - face.getStepX() * inset);
+                vertices[offset + 1] = Float.floatToRawIntBits(Float.intBitsToFloat(vertices[offset + 1]) - face.getStepY() * inset);
+                vertices[offset + 2] = Float.floatToRawIntBits(Float.intBitsToFloat(vertices[offset + 2]) - face.getStepZ() * inset);
+            }
+            ForgeHooksClient.fillNormal(vertices, face.getOpposite());
+            return new BakedQuad(vertices, -1, face.getOpposite(), sprite, false);
         }
 
         private static int index(Direction face, int cell, int frame) {
@@ -142,7 +195,7 @@ final class ForgePlasticSurface {
                 vertices[offset + 5] = Float.floatToRawIntBits(sprite.getV(minV + (vertex == 1 || vertex == 2 ? 1F : 0F)));
             }
             ForgeHooksClient.fillNormal(vertices, face);
-            return new BakedQuad(vertices, -1, face, sprite, true);
+            return new BakedQuad(vertices, -1, face, sprite, !PlasticRenderSettings.doubleSided());
         }
     }
 }
