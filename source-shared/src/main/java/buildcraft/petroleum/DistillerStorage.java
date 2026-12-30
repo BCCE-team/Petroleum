@@ -107,6 +107,8 @@ abstract class DistillerStorage extends DistillerStoragePersistence {
             return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.LIQUID_PLASTIC;
         if(MachineLayout.of(getBlockState())==MachineLayout.PURIFIER)
             return FuelPurifierProcessing.acceptsFeed(candidate);
+        if(MachineLayout.of(getBlockState())==MachineLayout.VACUUM)
+            return PetroleumFraction.byFluidId(DistillerRegistry.name(candidate))==PetroleumFraction.MAZUT;
         return CrackingUnitProcessing.acceptsFeed(candidate);
     }
     // Purifier sulfur shares the fluid output's persistent inventory; there is no separate item flange.

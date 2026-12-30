@@ -89,7 +89,7 @@ def verify(target, jar):
             prefix + "PolymerizationProcessing.class",
             "assets/buildcraftpetroleum/textures/block/cracking_unit_display_active.png",
             "assets/buildcraftpetroleum/textures/block/polymerization_unit_display_active.png",
-            "assets/buildcraftpetroleum/models/block/cracking_unit/part_037_active.json",
+            "assets/buildcraftpetroleum/models/block/cracking_unit/part_025_active.json",
             "assets/buildcraftpetroleum/models/block/polymerization_unit/part_018_active.json",
             "assets/buildcraftpetroleum/models/block/polymerization_unit/part_019_active.json",
             "assets/buildcraftpetroleum/blockstates/liquid_plastic.json",
@@ -144,6 +144,19 @@ def verify(target, jar):
             *(f"assets/buildcraftpetroleum/models/block/fuel_purifier/part_{part:03d}.json" for part in range(45)),
         }
         require(purifier_assets <= names, target, "fuel purifier resources, menu, processing or sulfur missing")
+        vacuum_assets = {
+            prefix + "VacuumDistillerShapes.class",
+            "assets/buildcraftpetroleum/textures/block/vacuum_distiller.png",
+            "assets/buildcraftpetroleum/textures/block/vacuum_distiller_display_active.png",
+            "assets/buildcraftpetroleum/models/block/vacuum_distiller/part_027_active.json",
+            "assets/buildcraftpetroleum/models/block/vacuum_distiller/part_028_active.json",
+            "assets/buildcraftpetroleum/blockstates/vacuum_distiller_part.json",
+            "assets/buildcraftpetroleum/preview/vacuum_distiller.mesh",
+            "assets/buildcraftpetroleum/models/block/vacuum_distiller/empty.json",
+            *(f"assets/buildcraftpetroleum/models/block/vacuum_distiller/part_{part:03d}.json" for part in range(168)),
+        }
+        require(vacuum_assets <= names, target, "vacuum distiller models, collision or preview missing")
+        require({prefix + "VacuumDistillerMenu.class", prefix + "VacuumDistillerProcessing.class", prefix + "VacuumDistillerScreen.class", "assets/buildcraftpetroleum/textures/gui/vacuum_distiller.png"} <= names, target, "vacuum distiller processing or GUI missing")
         contamination_config = "buildcraftpetroleum.engine.mixins.json"
         contamination_classes = {prefix + "mixin/" + name + ".class" for name in (
             "EngineContaminationMixin", "EngineContaminationPersistenceMixin", "EngineContaminationLedgerMixin")}

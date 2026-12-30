@@ -23,8 +23,8 @@ class FuelPurifierGeometryTest(unittest.TestCase):
    i=int(idx);self.assertEqual([int(n) for n in re.findall(r'\d+',raw)],[v for box in collision[i] for v in box])
    self.assertEqual(json.loads((ASSETS/f'models/block/fuel_purifier/part_{i:03}.json').read_text())['elements'],parts[i])
   states=json.loads((ASSETS/'blockstates/fuel_purifier_part.json').read_text())['variants']
-  self.assertEqual(len(states),1152)
-  for p in range(144):
+  self.assertEqual(len(states),1344)
+  for p in range(168):
    for rot,f in enumerate(FACES):
     for lit in ('false','true'):
      state=states[f'facing={f},lit={lit},part={p}']

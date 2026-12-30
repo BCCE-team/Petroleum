@@ -46,7 +46,7 @@ class MachineTerminalsTest(unittest.TestCase):
                             b=states[f'facing={facing},lit=false,part={i}'];a=states[f'facing={facing},lit=true,part={i}']
                             self.assertEqual(a['model'],b['model']+'_active')
                             self.assertEqual(a.get('y'),b.get('y'))
-                    width,height={'cracking_unit':(10,4),'polymerization_unit':(9,4),'plastic_press':(12,5),'fuel_purifier':(10,6)}[kind]
+                    width,height={'cracking_unit':(10,4),'polymerization_unit':(9,4),'plastic_press':(12,5),'fuel_purifier':(10,6),'vacuum_distiller':(9,4)}[kind]
                     self.assertEqual(faces,{(x,y) for x in range(width) for y in range(height)})
                     for key,state in states.items():
                         part=int(key.rsplit('=',1)[1])
@@ -61,7 +61,7 @@ class MachineTerminalsTest(unittest.TestCase):
             self.assertIn('layout.isTerminalPart(before.getValue(PART))',b)
             self.assertIn('after.getValue(PART).equals(before.getValue(PART))',b)
             self.assertIn('kind.isTerminalPart(part)',read('DistillerConstruction'))
-            for name in ('CrackingUnitProcessing','PolymerizationProcessing'):
+            for name in ('CrackingUnitProcessing','PolymerizationProcessing','VacuumDistillerProcessing'):
                 s=read(name)
                 self.assertIn('DistillerProcessing.terminal(level,origin,facing,layout,process(level,origin,facing,controller))',s)
                 self.assertIn('controller.advanceProgress();return true;',s)

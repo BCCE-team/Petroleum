@@ -7,10 +7,11 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Canonical model grid and connection layout shared by all loaders and the preview. */
 enum MachineLayout {
     DISTILLER(4,4,8,1,8,17),
-    CRACKER(6,3,8,6,3,37),
+    CRACKER(6,4,6,6,3,25),
     POLYMERIZER(5,3,4,12,5,18,19),
     PRESS(5,4,3,17,5,33,34),
-    PURIFIER(5,3,3,12,5,17);
+    PURIFIER(5,3,3,12,5,17),
+    VACUUM(6,4,7,21,6,27,28);
 
     final int width, depth, height, count, energyPart, inputPart;
     final int[] terminalParts;
@@ -54,15 +55,16 @@ enum MachineLayout {
     float rotateZ(float x,float z,Direction facing) {
         return switch(facing) { case EAST -> x; case SOUTH -> depth-z; case WEST -> width-x; default -> z; };
     }
-    Direction energySide() { return this==POLYMERIZER || this==PURIFIER ? Direction.SOUTH : this==PRESS ? Direction.SOUTH : this==CRACKER ? Direction.WEST : Direction.NORTH; }
+    Direction energySide() { return this==VACUUM ? Direction.SOUTH : this==POLYMERIZER || this==PURIFIER ? Direction.SOUTH : this==PRESS ? Direction.SOUTH : this==CRACKER ? Direction.WEST : Direction.NORTH; }
     Direction itemSide(int part) { return this==PRESS && part==9 ? Direction.EAST : this==POLYMERIZER && part==9 ? Direction.EAST : null; }
     Direction itemInputSide(int part) { return this==PRESS && (part==1 || part==3) ? Direction.NORTH : null; }
     Direction fluidSide(int part) {
+        if (this==VACUUM) return part==inputPart ? Direction.WEST : (part==11 || part==23) ? Direction.EAST : null;
         if (this==PRESS) return part==inputPart ? Direction.WEST : null;
         if (this==POLYMERIZER || this==PURIFIER) return part==inputPart ? Direction.WEST : part==9 ? Direction.EAST : null;
         if (this==CRACKER) {
-            // Generated from the physical flange centers: x + 6*z + 18*y.
-            return switch(part) {case 3 -> Direction.NORTH; case 11 -> Direction.EAST; case 15 -> Direction.SOUTH; default -> null;};
+            // Generated from the physical flange centers: x + 6*z + 24*y.
+            return switch(part) {case 3 -> Direction.NORTH; case 11 -> Direction.EAST; case 21 -> Direction.SOUTH; default -> null;};
         }
         return switch(part) {case 8,56,88 -> Direction.WEST; case 43,75,107 -> Direction.EAST; default -> null;};
     }

@@ -18,7 +18,7 @@ def rotate(x, z, turns):
 class AtmosphericDistillerResources(unittest.TestCase):
     def test_exact_model_and_block_states(self):
         states = json.loads((ASSETS / 'blockstates/atmospheric_distiller_part.json').read_text())['variants']
-        self.assertEqual(len(states), 1152)
+        self.assertEqual(len(states), 1344)
         models = ASSETS / 'models/block/atmospheric_distiller'
         self.assertEqual(len(list(models.glob('part_*.json'))), 129)
         faces = fragments = 0
@@ -41,17 +41,17 @@ class AtmosphericDistillerResources(unittest.TestCase):
                     self.assertEqual(state['model'], part['model'] + ('_active' if index == 17 and lit == 'true' else ''))
                     self.assertEqual(state.get('y', 0), 90 * turns)
         self.assertEqual((fragments, faces), (653, 2478))
-        for index in range(128,144):
+        for index in range(128,168):
             for facing in ('north','east','south','west'):
                 for lit in ('false','true'):
                     self.assertEqual(states[f'facing={facing},lit={lit},part={index}']['model'],
                                      'buildcraftpetroleum:block/atmospheric_distiller/part_127')
 
     def test_all_shared_part_states_have_safe_shapes(self):
-        # Forge bakes shape caches for every declared state, including unused distiller parts 128..143.
+        # Forge bakes shape caches for every declared state, including unused distiller parts 128..167.
         shared = ROOT / 'source-shared/src/main/java/buildcraft/petroleum'
         block = (shared / 'AtmosphericDistillerBlock.java').read_text()
-        self.assertIn('Math.max(MachineLayout.DISTILLER.count, MachineLayout.CRACKER.count)', block)
+        self.assertIn('MachineLayout.VACUUM.count', block)
         for name, count in (('AtmosphericDistillerShapes', 128), ('CrackingUnitShapes', 144)):
             source = (shared / f'{name}.java').read_text()
             guard = 'if (part < 0 || part >= BOXES.length) return Shapes.empty();'

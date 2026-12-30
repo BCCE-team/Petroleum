@@ -18,10 +18,12 @@ public final class DistillerPreviewMesh {
     private static final float[] PRESS_VERTICES=load("plastic_press");
     public static final String PURIFIER_TEXTURE = "block/fuel_purifier";
     private static final float[] PURIFIER_VERTICES=load("fuel_purifier");
+    public static final String VACUUM_TEXTURE = "block/vacuum_distiller";
+    private static final float[] VACUUM_VERTICES=load("vacuum_distiller");
     static final float[] PRESS_HEAD=load("plastic_press_head");
     static final float[] PRESS_SHUTTLE=load("plastic_press_shuttle");
     static final float[] PRESS_RAM=load("plastic_press_ram");
-    static float[] vertices(MachineLayout layout) { return switch(layout) {case PRESS -> PRESS_VERTICES; case PURIFIER -> PURIFIER_VERTICES; case POLYMERIZER -> POLYMERIZER_VERTICES; case CRACKER -> CRACKER_VERTICES; case DISTILLER -> VERTICES;}; }
+    static float[] vertices(MachineLayout layout) { return switch(layout) {case VACUUM -> VACUUM_VERTICES; case PRESS -> PRESS_VERTICES; case PURIFIER -> PURIFIER_VERTICES; case POLYMERIZER -> POLYMERIZER_VERTICES; case CRACKER -> CRACKER_VERTICES; case DISTILLER -> VERTICES;}; }
     private DistillerPreviewMesh() {}
 
     private static float[] load(String name) {

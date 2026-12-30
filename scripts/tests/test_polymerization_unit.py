@@ -14,7 +14,7 @@ class PolymerizationUnitTest(unittest.TestCase):
   data=re.findall(r'\{([^{}]*)\},\s*// (\d+)',raw)
   self.assertEqual(len(data),60)
   variants=json.loads((ASSETS/'blockstates/polymerization_unit_part.json').read_text())['variants']
-  self.assertEqual(len(variants),144*4*2)
+  self.assertEqual(len(variants),168*4*2)
   solids=set(); faces=set(); quads=0; ordered_faces=[]
   for nums,idx in data:
    i=int(idx);offset=(i%5*16,i//15*16,i//5%3*16)
@@ -72,7 +72,7 @@ class PolymerizationUnitTest(unittest.TestCase):
     for k in range(3):
      self.assertIn(pos[k],(low[k]/16,high[k]/16))
     self.assertEqual(pos[axis],(high if sign>0 else low)[axis]/16)
-  for i in range(60,144):
+  for i in range(60,168):
    for d in DIRECTIONS:
     for lit in ('false','true'):
      self.assertTrue(variants[f'facing={d},lit={lit},part={i}']['model'].endswith('/empty'))

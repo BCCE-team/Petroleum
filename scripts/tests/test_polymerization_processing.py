@@ -50,7 +50,7 @@ class PolymerizationProcessingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             work=Path(work)
             fixture=Path(__file__).parent/'polymer_fixture'
-            production=[SHARED/(n+'.java') for n in ('DistillerStorage','MachineLayout','PetroleumFraction','CrackingMode','CrackingUnitProcessing','DistillerProcessing','PolymerizationProcessing','PlasticPressRecipes','PlasticPressProcessing','PlasticPressDyes','FuelPurifierProcessing')]
+            production=[SHARED/(n+'.java') for n in ('DistillerStorage','MachineLayout','PetroleumFraction','CrackingMode','CrackingUnitProcessing','DistillerProcessing','PolymerizationProcessing','PlasticPressRecipes','PlasticPressProcessing','PlasticPressDyes','FuelPurifierProcessing','VacuumDistillerProcessing')]
             args=['-d',str(work)]+[str(p) for p in (*production,*fixture.rglob('*.java'))]
             # Some slim JDK module images include javac but omit historical platform symbols.
             # Keep Java 17 source and bytecode targets for isolated fixtures in that case.
@@ -67,5 +67,6 @@ class PolymerizationProcessingTest(unittest.TestCase):
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.CrackingBalanceTest'],check=True)
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.PlasticPressProcessingTest'],check=True)
             subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.FuelPurifierProcessingTest'],check=True)
+            subprocess.run(java+['-cp',str(work),'buildcraft.petroleum.VacuumDistillerIntegrationTest'],check=True)
 
 if __name__=='__main__':unittest.main()

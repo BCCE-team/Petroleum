@@ -9,10 +9,11 @@ from pathlib import Path
 
 ASSETS=Path(__file__).resolve().parents[1]/'source-shared/src/main/resources/assets/buildcraftpetroleum'
 LAYOUT={
-    'cracking_unit':('Screen',(37,)),
+    'cracking_unit':('Screen',(25,)),
     'polymerization_unit':('Display inset',(18,19)),
     'plastic_press':('Terminal active LCD',(33,34)),
     'fuel_purifier':('LCD display',(17,)),
+    'vacuum_distiller':('Controller / Display inset',(27,28)),
 }
 
 def png(path,rows):

@@ -19,7 +19,7 @@ final class DistillerScreen extends AbstractContainerScreen<DistillerMenu> {
         String product=DistillerProcessing.productId(id);
         if(product!=null)return Identifier.fromNamespaceAndPath("buildcraftpetroleum","textures/blocks/fluids/"+product+"/still.png");
         String phase=id.endsWith("_heat_2")?"searing":id.endsWith("_heat_1")?"hot":"cool";
-        return Identifier.fromNamespaceAndPath("buildcraftenergy","textures/blocks/fluids/oil/"+phase+"_still.png");
+        return Identifier.fromNamespaceAndPath("buildcraftenergy",DistillerFluidTextures.bcceStill("oil",phase));
     }
     private void drawPanel(GuiGraphics g){
         g.blit(RenderPipelines.GUI_TEXTURED,TEXTURE,leftPos,topPos,0,0,176,205,256,256);

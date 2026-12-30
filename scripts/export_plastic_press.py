@@ -131,7 +131,7 @@ def write(model):
     (modeldir/'empty.json').write_text(json.dumps({'textures':{'particle':MODEL_TEXTURE},'elements':[]})+'\n')
     # PART property spans the maximum supported multiblock (currently 144).
     states={}
-    for i in range(144):
+    for i in range(168):
         for turn,face in enumerate(('north','east','south','west')):
             for lit in ('false','true'):
                 item={'model':MODEL_TEXTURE+'/'+(f'part_{i:03}' if i<PARTS else 'empty')}

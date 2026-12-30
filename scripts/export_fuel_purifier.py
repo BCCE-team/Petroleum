@@ -37,7 +37,7 @@ def write(model):
             for k in range(3):row[col*channels+k]//=4
     (ASSETS/'textures/block'/f'{ID}.png').write_bytes(encode_png(rows,chunks))
     states={}
-    for i in range(144):
+    for i in range(168):
         for turn,face in enumerate(('north','east','south','west')):
             for lit in ('false','true'):
                 target=f'part_{i:03}' if i<len(parts) else 'empty'

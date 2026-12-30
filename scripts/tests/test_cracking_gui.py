@@ -1,4 +1,4 @@
-"""Layout and registration constraints for the GUI of the 6x3x8 cracking unit."""
+"""Layout and registration constraints for the GUI of the 6x4x6 cracking unit."""
 import json
 import re
 import struct
@@ -26,7 +26,7 @@ class CrackingGuiTest(unittest.TestCase):
         self.assertIn("controller.selectCrackingMode",menu)
         self.assertIn("controller.crackingMode().id",menu)
         processing=(SHARED/"CrackingUnitProcessing.java").read_text()
-        self.assertIn("TANK_PARTS={3,11,15}",processing)
+        self.assertIn("TANK_PARTS={3,11,21}",processing)
         self.assertIn("FUEL_RECIPES=List.of(",processing)
         self.assertIn("POLYMER_RECIPES=List.of(",processing)
         self.assertIn("recipe(controller.crackingMode(),input.fluid())",processing)
@@ -70,8 +70,8 @@ class CrackingGuiTest(unittest.TestCase):
         self.assertIn("controller.prepareCrackingBatch(r.feed().id)",processing)
         storage=(SHARED/"DistillerStorage.java").read_text()
         self.assertIn('progress=0;crackingBatch="";',storage)
-        self.assertIn("crackingBatch=crackingController()&&PetroleumFraction.byId(feed)!=null?feed",storage)
-        self.assertIn("if(crackingController()&&crackingBatch.isEmpty())progress=0",storage)
+        self.assertIn("boolean valid=crackingController()?fraction!=null:purifierController()",storage)
+        self.assertIn("if(batchFeedController()&&crackingBatch.isEmpty())progress=0",storage)
         # The new products are recognized for tank rendering and bucket transfer,
         # but the atmospheric distillation recipe stays exactly as before.
         distillation=(SHARED/"DistillerProcessing.java").read_text()

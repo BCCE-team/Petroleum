@@ -21,9 +21,9 @@ final class NeoDistillerPorts {
     // BCCE's native power pipes still query the legacy connector and receiver capabilities.
 
 
-    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press, Supplier<? extends Block> purifier) {
+    static void register(IEventBus bus, Supplier<? extends Block> block, Supplier<? extends Block> cracker, Supplier<? extends Block> polymerizer, Supplier<? extends Block> press, Supplier<? extends Block> purifier,Supplier<? extends Block> vacuum) {
         var portType = TYPES.register("atmospheric_distiller_port", () ->
-                new BlockEntityType<AtmosphericDistillerPortEntity>(NeoPortEntity::new, Set.of(block.get(),cracker.get(),polymerizer.get(),press.get(),purifier.get())));
+                new BlockEntityType<AtmosphericDistillerPortEntity>(NeoPortEntity::new, Set.of(block.get(),cracker.get(),polymerizer.get(),press.get(),purifier.get(),vacuum.get())));
         AtmosphericDistillerPortEntity.setType(portType);
         TYPES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent event) -> {

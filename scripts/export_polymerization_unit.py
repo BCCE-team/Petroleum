@@ -29,8 +29,9 @@ FACES = {
 }
 
 
-def offset_for(i):
-    return (i % 5 * 16, i // 15 * 16, i // 5 % 3 * 16)
+def offset_for(i, size=SIZE):
+    width, depth = size[0] // 16, size[2] // 16
+    return (i % width * 16, i // (width * depth) * 16, i // width % depth * 16)
 
 
 def pixels(lo, hi):
@@ -109,15 +110,15 @@ def validate(model, size=SIZE):
         assert all(int(x) == x for x in e['from'] + e['to']), e['name']
         assert all(0 <= a < b <= c for a,b,c in zip(e['from'],e['to'],size)), e['name']
         for face, properties in e['faces'].items():
-            assert face in FACES and properties['texture'] == 0 and not properties.get('rotation',0), e['name']
-            assert properties['uv'][0] < properties['uv'][2] and properties['uv'][1] < properties['uv'][3], e['name']
+            assert face in FACES and properties.get('texture') in (0, None) and not properties.get('rotation',0), e['name']
+            if properties.get('texture') is not None:
+                assert properties['uv'][0] < properties['uv'][2] and properties['uv'][1] < properties['uv'][3], e['name']
 
 
 def export(model, size=SIZE):
     validate(model, size)
-    # Both refinery machines have the same 5x3 horizontal footprint.
-    assert size[0] == 80 and size[2] == 48 and size[1] % 16 == 0
-    count = 15 * (size[1] // 16)
+    assert all(v > 0 and v % 16 == 0 for v in size)
+    count = (size[0]//16) * (size[1]//16) * (size[2]//16)
     elems = [e for e in model['elements'] if e.get('export',True)]
     occupied = set().union(*(pixels(e['from'],e['to']) for e in elems))
     resolution = model['resolution']['width'], model['resolution']['height']
@@ -127,7 +128,7 @@ def export(model, size=SIZE):
     seen_solids = set()
     for e in elems:
         for i in range(count):
-            off = offset_for(i)
+            off = offset_for(i, size)
             lo = [max(a,b) for a,b in zip(e['from'],off)]
             hi = [min(a,b+16) for a,b in zip(e['to'],off)]
             if any(a>=b for a,b in zip(lo,hi)):
@@ -137,7 +138,7 @@ def export(model, size=SIZE):
             for box in boxes(solid):
                 collision[i].append(tuple(v-off[j%3] for j,v in enumerate(box)))
             for face,(axis,sign,*_) in FACES.items():
-                if face not in e['faces']:
+                if face not in e['faces'] or e['faces'][face].get('texture') is None:
                     continue
                 plane = (hi if sign > 0 else lo)[axis]
                 if plane != (e['to'] if sign > 0 else e['from'])[axis]:
@@ -172,7 +173,7 @@ def export(model, size=SIZE):
     assert seen_faces == exposed
     mesh=bytearray()
     for i, elements in enumerate(parts):
-        off=offset_for(i)
+        off=offset_for(i, size)
         for e in elements:
             for face, props in e['faces'].items():
                 lo=[x+y for x,y in zip(e['from'],off)]

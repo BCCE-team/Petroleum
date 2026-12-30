@@ -14,7 +14,7 @@ final class CrackingUnitProcessing {
     static final int TICKS=DistillerProcessing.TICKS;
     static final long COST=DistillerProcessing.COST; // initial balance: 800 MJ / 1 bucket / 200 ticks
     // Input (front), primary output (east), secondary output (rear).
-    static final int[] TANK_PARTS={3,11,15};
+    static final int[] TANK_PARTS={3,11,21};
     record Recipe(PetroleumFraction feed,PetroleumFraction primary,int primaryMb,PetroleumFraction secondary,int secondaryMb) {
         Recipe{
             if(feed==null||primary==null||primaryMb<=0||secondaryMb<0||(long)primaryMb+secondaryMb>DistillerStorage.CAPACITY_MB

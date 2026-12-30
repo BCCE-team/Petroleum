@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A part of a protected industrial multiblock. Processing belongs to its energy port. */
 public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock implements EntityBlock {
-    public static final IntegerProperty PART = IntegerProperty.create("part", 0, Math.max(MachineLayout.DISTILLER.count, MachineLayout.CRACKER.count) - 1);
+    public static final IntegerProperty PART = IntegerProperty.create("part", 0, MachineLayout.VACUUM.count - 1);
     public static final Property<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final int ENERGY_PORT_PART = 1;
@@ -57,7 +57,8 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
+        return layout == MachineLayout.VACUUM ? VacuumDistillerShapes.shape(state.getValue(PART),state.getValue(FACING))
+                : layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
                 : layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.PURIFIER ? FuelPurifierShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
@@ -66,7 +67,8 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
+        return layout == MachineLayout.VACUUM ? VacuumDistillerShapes.shape(state.getValue(PART),state.getValue(FACING))
+                : layout == MachineLayout.PRESS ? PlasticPressShapes.shape(state.getValue(PART),state.getValue(FACING))
                 : layout == MachineLayout.POLYMERIZER ? PolymerizationUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.PURIFIER ? FuelPurifierShapes.shape(state.getValue(PART), state.getValue(FACING))
                 : layout == MachineLayout.CRACKER ? CrackingUnitShapes.shape(state.getValue(PART), state.getValue(FACING))
@@ -124,6 +126,7 @@ public final class AtmosphericDistillerBlock extends ProtectedMultiblockBlock im
                 else if(layout==MachineLayout.POLYMERIZER) PolymerizationProcessing.tick(server,pos,actual,controller);
                 else if(layout==MachineLayout.PRESS) PlasticPressProcessing.tick(server,pos,actual,controller);
                 else if(layout==MachineLayout.PURIFIER) FuelPurifierProcessing.tick(server,pos,actual,controller);
+                else if(layout==MachineLayout.VACUUM) VacuumDistillerProcessing.tick(server,pos,actual,controller);
             }
         };
     }

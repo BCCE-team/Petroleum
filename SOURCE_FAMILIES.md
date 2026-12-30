@@ -32,3 +32,14 @@ The fuel purifier forms from a solid 5×3×3 prism of 45 iron blocks using the s
 Combustion engine fuel profiles are registered through BCCE's public API (no duplicate engine logic). Per 1000 mB: petroleum gas 5 MJ/t, 40,000 MJ (8,000 ticks); AI-92 4 MJ/t, 80,000 MJ (20,000 ticks); AI-95 5 MJ/t, 75,000 MJ (15,000 ticks); AI-98 8 MJ/t, 64,000 MJ (8,000 ticks); kerosene 6 MJ/t, 48,000 MJ (8,000 ticks); diesel 2 MJ/t, 120,000 MJ (60,000 ticks); mazut 1 MJ/t, 80,000 MJ (80,000 ticks). The corresponding refined grades inherit their base fuel power and energy. No fouling/residue or independent heat adjustment is specified; use the standard residue-free combustion profile and default heat.
 
 Combustion engine contamination is attached to the existing BCCE iron engine via loader-neutral mixins. It accumulates from actually consumed mB (oil +75%, petroleum gas +10%, AI-92/95/98 +20/+8/+2%, kerosene +15/+6/+1.5%, diesel +30/+12/+3%, mazut +50% per bucket). Fixed-point contamination is saved in engine NBT and synchronized by its existing GUI packets; the power ledger reports contamination and efficiency. Linear segments join (0%,100%), (25%,85%), (50%,60%), (80%,20%) and (100%,0%). Only delivered MJ is reduced; nominal fuel duration and heat stay unchanged. A fully clogged engine cannot consume additional fuel until cleaned. Right-clicking with BCCE's scraper resets the contamination and uses one normal durability point if dirty (creative exempt), respecting interaction permissions.
+
+The vacuum distiller uses a protected 6×4×7 iron-block prism (168 iron blocks), the same five-second wrench assembly/disassembly and four rotations. Canonical ports are mazut input part 6 west, output parts 11 and 23 east, and MJ input part 21 south. All four have native sided storage. Each 200-tick, 800 MJ batch converts 1000 mB mazut into 500 mB vacuum gas oil and 500 mB BCCE hot oil residue. Both products are required to fit before any resource is consumed. The VGO enters the cracking unit, and the BCCE hot residue enters the existing BCCE distiller bitumen recipe. The GUI shows three tanks and split-arrow progress; its LCD lights during production. Its approved Blockbench model is split into legal block-local slices; the same exposed geometry supplies collision and the wrench hologram. Existing machines retain their valid indexed states; unused high indices render empty.
+
+### Cracking unit model revision
+The 6×4×6 cracker uses the same 144 iron blocks as the former 6×3×8 design.
+The part indices use x + 6*z + 24*y: feed 3 (north), primary 11 (east),
+MJ 6 (west), secondary 21 (south), terminal 25. Empty all tanks and dismantle
+any old 6×3×8 cracking units with the wrench **before** upgrading; old placed
+part indices do not describe the new footprint. No processing recipes changed.
+The editable Blockbench model is in `scripts/data/cracking_unit.bbmodel`; run
+`python scripts/export_cracking_unit.py` to regenerate geometry and the preview.

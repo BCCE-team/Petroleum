@@ -26,7 +26,10 @@ final class FabricDistiller {
         String purifierName="fuel_purifier_part";
         var purifierProps=FabricAsphaltIds.blockProperties(purifierName,BlockBehaviour.Properties.of());
         var purifier=Registry.register(BuiltInRegistries.BLOCK,FabricBitumenPlatform.id(purifierName),new AtmosphericDistillerBlock(purifierProps,MachineLayout.PURIFIER));
-        FabricDistillerPorts.register(block,cracker,polymerizer,press,purifier);
+        String vacuumName="vacuum_distiller_part";
+        var vacuumProps=FabricAsphaltIds.blockProperties(vacuumName,BlockBehaviour.Properties.of());
+        var vacuum=Registry.register(BuiltInRegistries.BLOCK,FabricBitumenPlatform.id(vacuumName),new AtmosphericDistillerBlock(vacuumProps,MachineLayout.VACUUM));
+        FabricDistillerPorts.register(block,cracker,polymerizer,press,purifier,vacuum);
         var menu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("atmospheric_distiller"),DistillerMenu.createType());
         DistillerMenu.bind(()->menu);
         var crackingMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("cracking_unit"),CrackingUnitMenu.createType());
@@ -37,6 +40,8 @@ final class FabricDistiller {
         PlasticPressMenu.bind(()->pressMenu);
         var purifierMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("fuel_purifier"),FuelPurifierMenu.createType());
         FuelPurifierMenu.bind(()->purifierMenu);
+        var vacuumMenu=Registry.register(BuiltInRegistries.MENU,FabricBitumenPlatform.id("vacuum_distiller"),VacuumDistillerMenu.createType());
+        VacuumDistillerMenu.bind(()->vacuumMenu);
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
                 !MultiblockIntegrity.isProtected(state));
         UseBlockCallback.EVENT.register((player, level, hand, hit) ->

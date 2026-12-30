@@ -4319,6 +4319,726 @@
     "facing=west,lit=true,part=143": {
       "model": "buildcraftpetroleum:block/fuel_purifier/empty",
       "y": 270
+    },
+    "facing=north,lit=false,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=144": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=145": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=146": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=147": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=148": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=149": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=150": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=151": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=152": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=153": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=154": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=155": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=156": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=157": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=158": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=159": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=160": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=161": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=162": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=163": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=164": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=165": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=166": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=north,lit=false,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=north,lit=true,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty"
+    },
+    "facing=east,lit=false,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=east,lit=true,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 90
+    },
+    "facing=south,lit=false,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=south,lit=true,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 180
+    },
+    "facing=west,lit=false,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
+    },
+    "facing=west,lit=true,part=167": {
+      "model": "buildcraftpetroleum:block/fuel_purifier/empty",
+      "y": 270
     }
   }
 }

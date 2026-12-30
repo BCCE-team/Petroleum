@@ -93,8 +93,8 @@ class PressGeometryTest(unittest.TestCase):
 
     def test_all_blockstates_and_ports(self):
         states=json.loads((ASSETS/'blockstates/plastic_press_part.json').read_text())['variants']
-        self.assertEqual(len(states),1152)
-        for i in range(144):
+        self.assertEqual(len(states),1344)
+        for i in range(168):
             for turn,d in enumerate(DIRECTIONS):
                 for lit in ('false','true'):
                     state=states[f'facing={d},lit={lit},part={i}']

@@ -474,5 +474,8 @@
   "message.buildcraftpetroleum.fuel_purifier.not_empty": "Empty the fuel purifier before dismantling.",
   "gui.buildcraftpetroleum.fuel_purifier.output": "Output",
   "gui.buildcraftpetroleum.engine.contamination": "Contamination:",
-  "gui.buildcraftpetroleum.engine.efficiency": "Efficiency:"
+  "gui.buildcraftpetroleum.engine.efficiency": "Efficiency:",
+  "block.buildcraftpetroleum.vacuum_distiller_part": "Vacuum Distiller",
+  "message.buildcraftpetroleum.vacuum_distiller.not_empty": "Empty the vacuum distiller before dismantling.",
+  "container.buildcraftpetroleum.vacuum_distiller": "Vacuum Distiller"
 }

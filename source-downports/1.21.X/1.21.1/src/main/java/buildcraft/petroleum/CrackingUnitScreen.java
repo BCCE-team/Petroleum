@@ -18,7 +18,7 @@ final class CrackingUnitScreen extends AbstractContainerScreen<CrackingUnitMenu>
         String product=DistillerProcessing.productId(id);
         if(product!=null)return ResourceLocation.fromNamespaceAndPath("buildcraftpetroleum","textures/blocks/fluids/"+product+"/still.png");
         String phase=id.endsWith("_heat_2")?"searing":id.endsWith("_heat_1")?"hot":"cool";
-        return ResourceLocation.fromNamespaceAndPath("buildcraftenergy","textures/blocks/fluids/oil/"+phase+"_still.png");
+        return ResourceLocation.fromNamespaceAndPath("buildcraftenergy",DistillerFluidTextures.bcceStill("oil",phase));
     }
     private void drawPanel(GuiGraphics g,int mx,int my){
         g.blit(TEXTURE,leftPos,topPos,0,0,CrackingUnitMenu.WIDTH,CrackingUnitMenu.HEIGHT,256,256);

@@ -1,0 +1,179 @@
+package buildcraft.petroleum;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import javax.imageio.ImageIO;
+import java.util.*;
+
+final class VacuumDistillerGuiRenderTest {
+    static final ResourceLocation TEXTURE=new ResourceLocation("buildcraftpetroleum","textures/gui/vacuum_distiller.png");
+    static final int leftPos=0,topPos=0;
+    static final class ResourceLocation {
+        final String ns,path;
+        ResourceLocation(String ns,String path){this.ns=ns;this.path=path;}
+        static ResourceLocation fromNamespaceAndPath(String ns,String path){return new ResourceLocation(ns,path);}
+    }
+    static final class Identifier {
+        static ResourceLocation fromNamespaceAndPath(String ns,String path){return new ResourceLocation(ns,path);}
+    }
+    static final class GuiPipeline {static final Object TEXTURED=new Object();}
+    static final class RenderPipelines {static final Object GUI_TEXTURED=new Object();}
+    static final class RenderSystem {
+        static ResourceLocation bound;
+        static void enableBlend(){} static void disableBlend(){} static void defaultBlendFunc(){}
+        static void setShaderTexture(int slot,ResourceLocation texture){bound=texture;}
+    }
+    static final class DistillerStorage {static final int CAPACITY=16000*81;}
+    static final class VacuumDistillerMenu {
+        static final int WIDTH=176,HEIGHT=161,TANK_COUNT=3,FLOW_X=61,FLOW_Y=11,FLOW_W=36,FLOW_H=63;
+        static final int[] X={44,98,98},Y={25,56,12},W={16,34,34},H={38,17,17};
+    }
+    static final class Fluid {final String id;Fluid(String id){this.id=id;}}
+    static final class Fluids {static final Fluid EMPTY=new Fluid("empty");}
+    static final class DistillerRegistry {static String name(Fluid f){return f.id;}static boolean isOil(Fluid f){return false;}}
+    static final class PetroleumFraction {
+        final String id;PetroleumFraction(String id){this.id=id;}
+        static PetroleumFraction byFluidId(String id){return id.equals("empty")||id.startsWith("buildcraftenergy:")?null:new PetroleumFraction(id);}
+        String stillSprite(){return "blocks/fluids/"+id+"/still";}
+        boolean isGas(){return id.equals("petroleum_gas");}
+    }
+    static final class DistillerProcessing {static String productId(String id){return PetroleumFraction.byFluidId(id)==null?null:id;}}
+    static final class VacuumDistillerProcessing {static final String RESIDUE_ID="buildcraftenergy:oil_residue_heat_1";}
+    // Mirror the public BCCE sprite-selection contract. Production calls BCCE directly.
+    static final class ChristmasFluidSprites {
+        static boolean active;
+        static String path(String normal) {
+            return active && normal.startsWith("blocks/fluids/") && !normal.startsWith("blocks/fluids/christmas/")
+                    ? "blocks/fluids/christmas/"+normal.substring("blocks/fluids/".length()) : normal;
+        }
+    }
+    // @SEASONAL_HELPER@
+    // @FLUID_TEXTURE@
+    static final class Data {
+        final int[] amounts={0,0,0};final Fluid[] fluids={new Fluid("mazut"),new Fluid("vacuum_gas_oil"),new Fluid(VacuumDistillerProcessing.RESIDUE_ID)};
+        int amount(int i){return amounts[i];}Fluid fluid(int i){return fluids[i];}int progress;int progress(){return progress;}
+    }
+    static final Data menu=new Data();
+    static File assets;
+    static final Map<String,BufferedImage> cache=new HashMap<>();
+    static BufferedImage texture(ResourceLocation t){
+        return cache.computeIfAbsent(t.ns+":"+t.path,p->{try{
+            if(t.ns.equals("buildcraftenergy")){
+                String expected="textures/blocks/fluids/"+(ChristmasFluidSprites.active?"christmas/":"")+"oil_residue/hot_still.png";
+                check(t.path.equals(expected),"exact BCCE residue still, seasonal state "+ChristmasFluidSprites.active);
+                // Optional real normal and Christmas BCCE textures; otherwise distinct test sprites.
+                String external=System.getenv(ChristmasFluidSprites.active?"BCP_TEST_CHRISTMAS_RESIDUE_TEXTURE":"BCP_TEST_RESIDUE_TEXTURE");
+                if(external!=null)return ImageIO.read(new File(external));
+                BufferedImage sprite=new BufferedImage(16,512,BufferedImage.TYPE_INT_ARGB);
+                for(int yy=0;yy<512;yy++)for(int xx=0;xx<16;xx++)sprite.setRGB(xx,yy,(ChristmasFluidSprites.active?0xffb46000:0xff401000)|(xx*5<<8)|(yy%16*7));
+                return sprite;
+            }
+            return ImageIO.read(new File(assets,t.path));
+        }catch(Exception e){throw new AssertionError(e);}});
+    }
+    static class GuiGraphics {
+        final BufferedImage frame=new BufferedImage(176,161,BufferedImage.TYPE_INT_ARGB);
+        int liquidBlits=0;boolean overlayStarted=false;
+        void blit(ResourceLocation t,int x,int y,int u,int v,int w,int h,int texW,int texH){
+            BufferedImage src=texture(t);
+            check(src.getWidth()==texW&&src.getHeight()==texH,"UV atlas dimensions");
+            if(t.path.endsWith("still.png")){
+                check(!overlayStarted,"fluid must precede scale");
+                check(u==0&&v>=0&&v+h<=16,"samples only the first frame");liquidBlits++;
+            }
+            if(t==TEXTURE&&v==162)overlayStarted=true;
+            Graphics2D g=frame.createGraphics();
+            g.setComposite(AlphaComposite.SrcOver);
+            g.drawImage(src,x,y,x+w,y+h,u,v,u+w,v+h,null);g.dispose();
+        }
+        void blit(Object pipeline,ResourceLocation t,int x,int y,int u,int v,int w,int h,int tw,int th){blit(t,x,y,u,v,w,h,tw,th);}
+        void fill(int x,int y,int X,int Y,int color){Graphics2D g=frame.createGraphics();g.setColor(new Color(color,true));g.fillRect(x,y,X-x,Y-y);g.dispose();}
+        void flush(){} GuiGraphics pose(){return this;} GuiGraphics last(){return this;}
+    }
+    static final class GuiGraphicsExtractor extends GuiGraphics {}
+    static final class PoseStack extends GuiGraphics {}
+    static void blit(PoseStack g,int x,int y,int u,int v,int w,int h){g.blit(RenderSystem.bound,x,y,u,v,w,h,256,256);}
+    static void blit(PoseStack g,int x,int y,int u,int v,int w,int h,int tw,int th){g.blit(RenderSystem.bound,x,y,u,v,w,h,tw,th);}
+    static void fill(PoseStack g,int x,int y,int X,int Y,int color){g.fill(x,y,X,Y,color);}
+    static final class FluidRenderer {
+        static int gases;
+        static void drawFluidForGui(Fluid f,int x,int y,int X,int Y,GuiGraphics g){
+            check(f.id.equals("petroleum_gas"),"ordinary liquid must not pass through the gas/atlas route");
+            check(x<X && y>Y,"gas must fill top-down");gases++;g.fill(x,Y,X,y,0xff531a0e);
+        }
+    }
+    // @DRAW_PANEL@
+    // @GRAPHICS@
+    static int checks;
+    static void check(boolean b,String m){checks++;if(!b)throw new AssertionError(m);}
+    static int over(int front,int back){
+        int a=front>>>24;if(a==0)return back;if(a==255)return front;
+        int result=0xff000000;
+        for(int shift:new int[]{0,8,16}){
+            int f=(front>>>shift)&255,b=(back>>>shift)&255;
+            result|=((f*a+b*(255-a)+127)/255)<<shift;
+        }return result;
+    }
+    static boolean close(int a,int b){
+        for(int i=0;i<32;i+=8)if(Math.abs(((a>>>i)&255)-((b>>>i)&255))>1)return false;
+        return true;
+    }
+
+    public static void main(String[] args)throws Exception{
+        assets=new File(args[0]);var gui=texture(TEXTURE);
+        var m=VacuumDistillerMenu.class;
+        int[][] interior={{44,25,16,38},{98,56,34,17},{98,12,34,17}};
+        for(int[] r:interior)for(int y=r[1];y<r[1]+r[3];y++)for(int x=r[0];x<r[0]+r[2];x++)
+            check(gui.getRGB(x,y)==0xff8b8b8b,"tank interior");
+        for(int row=0;row<4;row++)for(int col=0;col<9;col++){
+            int top=row==3?137:79+row*18,left=8+col*18;
+            for(int y=top;y<top+16;y++)for(int x=left;x<left+16;x++)
+                check(gui.getRGB(x,y)==0xff8b8b8b,"inventory slot");
+        }
+        int[] seasonColor=new int[2];
+        for(int season=0;season<2;season++){
+        ChristmasFluidSprites.active=season==1;
+        for(String family:new String[]{"oil","oil_residue"})for(String phase:new String[]{"cool","hot","searing"})
+            check(DistillerFluidTextures.bcceStill(family,phase).equals("textures/blocks/fluids/"+(season==1?"christmas/":"")+family+"/"+phase+"_still.png"),"exact seasonal path");
+        check(fluidTexture("vacuum_gas_oil").path.equals("textures/blocks/fluids/vacuum_gas_oil/still.png"),"BCP texture unchanged");
+        for(int amount:new int[]{0,1,1000*81,DistillerStorage.CAPACITY/2,DistillerStorage.CAPACITY-1,DistillerStorage.CAPACITY})
+          for(int progress:new int[]{0,1,500,1000}){
+            Arrays.fill(menu.amounts,amount);menu.progress=progress;
+            GuiGraphics g=graphics();int calls=FluidRenderer.gases;
+            new VacuumDistillerGuiRenderTest().drawPanel((GRAPHICS_TYPE)g,0,0);
+            check(FluidRenderer.gases==calls,"liquids use tiled GUI texture");
+            for(int y=0;y<161;y++)for(int x=0;x<176;x++){
+                int expected=gui.getRGB(x,y);
+                for(int i=0;i<3;i++){
+                    int[] r=interior[i];int l=r[0],t=r[1],w=r[2],h=r[3];
+                    if(x<l||x>=l+w||y<t||y>=t+h)continue;
+                    int fill=amount==0?0:Math.max(1,(int)((long)amount*h/DistillerStorage.CAPACITY));
+                    if(y>=t+h-fill){
+                        var tex=texture(fluidTexture(menu.fluids[i].id));
+                        int off=t+h-1-y;
+                        expected=over(tex.getRGB((x-l)%16,15-off%16),expected);
+                    }
+                    expected=over(gui.getRGB((i==0?0:17)+x-l,162+y-t),expected);
+                }
+                int cols=progress*36/1000;
+                if(x>=61&&x<61+cols&&y>=11&&y<74)expected=over(gui.getRGB(220+x-61,y-11),expected);
+                check(close(g.frame.getRGB(x,y),expected),"panel pixel "+x+","+y+" amount "+amount+" progress "+progress);
+            }
+        }
+        Arrays.fill(menu.amounts,0);menu.amounts[2]=1000*81;menu.progress=0;
+        GuiGraphics oneBucket=graphics();new VacuumDistillerGuiRenderTest().drawPanel((GRAPHICS_TYPE)oneBucket,0,0);
+        int changed=0;for(int x=98;x<132;x++)if(oneBucket.frame.getRGB(x,28)!=gui.getRGB(x,28))changed++;
+        check(changed==34,"one thousand mB must show across the entire bottom row");
+        seasonColor[season]=oneBucket.frame.getRGB(100,28);
+        }
+        check(seasonColor[0]!=seasonColor[1],"same open screen switches actual rendered residue palette");
+        // The separate lighter-than-air native renderer is untouched.
+        Arrays.fill(menu.amounts,0);menu.amounts[0]=1000*81;menu.fluids[0]=new Fluid("petroleum_gas");
+        GuiGraphics gas=graphics();int before=FluidRenderer.gases;
+        new VacuumDistillerGuiRenderTest().drawPanel((GRAPHICS_TYPE)gas,0,0);
+        check(FluidRenderer.gases==before+1,"gas still uses BCCE renderer");
+        check(gas.frame.getRGB(55,25)!=gui.getRGB(55,25),"gas rises");
+        System.out.println("VACUUM_RENDER_PASS "+checks);
+    }
+}

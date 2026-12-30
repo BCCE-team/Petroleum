@@ -1,8 +1,1 @@
-{
-  "ambientocclusion": false,
-  "textures": {
-    "all": "buildcraftpetroleum:block/cracking_unit",
-    "particle": "buildcraftpetroleum:block/cracking_unit"
-  },
-  "elements": []
-}
+{"textures":{"all":"buildcraftpetroleum:block/cracking_unit","particle":"buildcraftpetroleum:block/cracking_unit"},"elements":[{"name":"Catalyst lower jacket / east facet","from":[1,0,0],"to":[5,16,16],"faces":{"east":{"texture":"#all","uv":[2.96875,2.359375,3.21875,2.609375]}}}]}

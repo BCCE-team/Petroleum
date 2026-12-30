@@ -20,7 +20,7 @@ final class CrackingBalanceTest {
         final MachineLayout layout=MachineLayout.CRACKER;
         final AtmosphericDistillerBlock block=new AtmosphericDistillerBlock(layout);
         final AtmosphericDistillerPortEntity motor,input,primary,secondary;
-        Rig(Direction d){facing=d;motor=make(layout.energyPart);input=make(3);primary=make(11);secondary=make(15);
+        Rig(Direction d){facing=d;motor=make(layout.energyPart);input=make(3);primary=make(11);secondary=make(CrackingUnitProcessing.TANK_PARTS[2]);
             for(int part:layout.terminalParts)level.states.put(pos(part),new BlockState(block).setValue(AtmosphericDistillerBlock.PART,part).setValue(AtmosphericDistillerBlock.FACING,d).setValue(AtmosphericDistillerBlock.LIT,false));
         }
         BlockPos pos(int part){return origin.offset(layout.offset(part,facing));}
@@ -35,6 +35,18 @@ final class CrackingBalanceTest {
 
     public static void main(String[] args){
         for(Direction dir:new Direction[]{Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST}){
+            Rig topology=new Rig(dir);
+            ok(topology.layout.width==6&&topology.layout.depth==4&&topology.layout.height==6&&topology.layout.count==144,"new footprint and cost");
+            ok(topology.layout.energyPart==6&&topology.layout.inputPart==3&&topology.layout.isTerminalPart(25)&&!topology.layout.isTerminalPart(37),"new terminal");
+            ok(topology.layout.fluidSide(3)==Direction.NORTH&&topology.layout.fluidSide(11)==Direction.EAST&&topology.layout.fluidSide(21)==Direction.SOUTH&&topology.layout.fluidSide(15)==null,"new port topology");
+            java.util.Set<BlockPos> cells=new java.util.HashSet<>();
+            for(int i=0;i<topology.layout.count;i++){
+                BlockPos world=topology.pos(i);
+                ok(cells.add(world)&&topology.layout.contains(topology.origin,world,dir),"unique contained block");
+                ok(topology.layout.originOf(world,i,dir).equals(topology.origin),"inverse offset");
+            }
+            ok(cells.size()==144,"all assembled parts");
+            ok(topology.layout.worldWidth(dir)*topology.layout.worldDepth(dir)==24,"rotated footprint");
             Rig a=new Rig(dir);a.initial(CrackingMode.POLYMER_FEEDSTOCK,NAPHTHA,B+1);
             a.secondary.replaceContents(GAS,C,true);a.primary.replaceContents(FEED,C-2*B+1,true);
             a.ticks(T+20);

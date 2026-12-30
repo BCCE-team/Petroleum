@@ -34,9 +34,11 @@ def role(machine, part, index, element):
         kind, indices = DISTILLER_PORTS.get(part, ('other', ()))
         return kind if index in indices else 'other'
     if machine == 'cracking_unit':
-        # The channel sleeve in part 10 continues the east outlet in part 11.
-        if name.startswith(('Flange rim', 'Sleeve')):
-            return 'gold' if part == 6 else 'copper' if part in (3, 10, 11, 15) else 'other'
+        # Color the actual four flange/collar assemblies, not the nearby piping
+        # and not the dark recessed openings. Match the 6×4×6 canonical ports.
+        prefix={3:'Feed / ',11:'Primary output / ',21:'Secondary output / ',6:'MJ input / '}.get(part)
+        if prefix and name.startswith((prefix+'flange',prefix+'socket collar')):
+            return 'gold' if part==6 else 'copper'
     if machine == 'polymerization_unit':
         if part == 5 and name.startswith(('Feed flange rim', 'Feed coupling')):
             return 'copper'
